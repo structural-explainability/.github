@@ -51,7 +51,11 @@
     "editor.defaultFormatter": "redhat.vscode-yaml"
   },
   "cSpell.words": [
+    "cffconvert",
     "Explainability",
-    "WCAG"
+    "prek",
+    "pyproject",
+    "WCAG",
+    "zizmor"
   ]
 }

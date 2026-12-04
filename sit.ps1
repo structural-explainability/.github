@@ -76,11 +76,4 @@ uvx prek run --all-files
 
 uv run python -m zensical build
 
-# ============================================================
-# D) MARKDOWN LINTING
-# Lint and fix Markdown files.
-# ============================================================
-
-npx markdownlint-cli2 --fix
-
-Write-Host "Done."
+Write-Host "All commands executed successfully."
