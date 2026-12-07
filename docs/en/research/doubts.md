@@ -178,4 +178,5 @@ See also:
 
 - Prakken (2010), [An abstract framework for argumentation with structured arguments](https://doi.org/10.1080/19462160903564592)
 - Pollock (1987), [Defeasible reasoning](https://doi.org/10.1207/s15516709cog1104_4)
-- [Defeasible Reasoning](https://plato.stanford.edu/entries/reasoning-defeasible/), Stanford Encyclopedia of Philosophy
+- [Defeasible Reasoning](https://plato.stanford.edu/entries/reasoning-defeasible/),
+  Stanford Encyclopedia of Philosophy

@@ -102,7 +102,7 @@ Please adhere to the following guidelines.
 ### PR Description
 
 - In the pull request description, link to the issue you were working on.
-- Add any relevant information to the description that you think may help the maintainers review your code.
+- Add any relevant information to the description that may help maintainers review your code.
 - Ensure your branch is compatible with the latest version of the `main` branch.
 - Follow repository-specific requirements for preserving commit history.
 - Make sure all **GitHub Actions checks** pass.

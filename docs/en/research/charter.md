@@ -56,7 +56,7 @@ Every result states which criterion it bears on:
 
 - **Mathematical correctness**: what is proved under the stated assumptions.
 - **Scientific adequacy**: whether real designs can justify those assumptions and satisfy the constraints.
-- **Theoretical contribution**: what the constraints establish beyond existing ontology architecture and knowledge representation.
+- **Theoretical contribution**: what the constraints establish beyond existing knowledge.
 
 Representing attributed claims in an existing technology is not itself a contribution.
 Precise, independently justified conditions that

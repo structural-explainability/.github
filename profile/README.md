@@ -55,6 +55,24 @@ without requiring a single authority, ontology, or interpretation.
 Research priorities, evidence standards, and scope decisions follow the
 [Structural Explainability Research Charter](../docs/en/research/charter.md).
 
+## Literature and Exploration
+
+Active curation, organization, and structural exploration
+of literature across research domains.
+
+[SE Bibliography](https://github.com/structural-explainability/se-bibliography)
+provides reusable, domain-independent tools for bibliography analysis,
+interactive visualization, relationship networks, and knowledge discovery.
+
+| Bibliography                                                                                                     | Focus                                                                        | Repository                                                                             |
+| ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| [⭐ Mathematical Operations](https://structural-explainability.github.io/se-bibliography-math-ops/)              | Mathematical reasoning, abstraction, composition, and cross-domain reuse     | [Source](https://github.com/structural-explainability/se-bibliography-math-ops)        |
+| [Professional Computing Practices](https://structural-explainability.github.io/se-bibliography-cs-professional/) | Authentic learning, professional computing practices, and reproducibility    | [Source](https://github.com/structural-explainability/se-bibliography-cs-professional) |
+| [Professional Security Practices](https://structural-explainability.github.io/se-bibliography-cs-security/)      | Secure software development, supply chain assurance, and computing education | [Source](https://github.com/structural-explainability/se-bibliography-cs-security)     |
+
+Each collection is independently maintained and curated for a specific scope.
+Analysis tooling does not modify source bibliographies.
+
 ## Foundational and Related Theory
 
 Lean 4 formalizations of SE concepts, relationships, and mathematical results.
@@ -146,9 +164,11 @@ of SE concepts against concrete cases and external evidence.
 | [se-pilot-structural-assurability](https://github.com/structural-explainability/se-pilot-structural-assurability)                                         | Applied investigation of assurance claims, evidence capabilities, and evaluation limitations.                       |
 | [se-identity-ops](https://github.com/structural-explainability/se-identity-ops)                                                                           | Experimental language for specifying, executing, and auditing identity-relevant operations under declared criteria. |
 
+<!-- markdownlint-disable MD013 -->
 <!--
 | [se-regimes-pilot-education-math-g8](https://github.com/structural-explainability/se-regimes-pilot-education-math-g8) | Educational domain cases examining regime-relative identity and transformation behavior. |
 -->
+<!-- markdownlint-enable MD013 -->
 
 ## Verification and Executable Research
 
@@ -163,11 +183,13 @@ or domain-specific verification.
 | [se-verification-judicial-record](https://github.com/structural-explainability/se-verification-judicial-record)               | Structural verification for accountable judicial record systems.                     |
 | [se-interpretive-kernel](https://github.com/structural-explainability/se-interpretive-kernel)                                 | Executable finite interpretive-kernel constructions and witnesses.                   |
 
+<!-- markdownlint-disable MD013 -->
 <!--
 | [se-verification-civic-influence-record](https://github.com/structural-explainability/se-verification-civic-influence-record) | Structural verification for civic influence records. |
 | [se-regimes](https://github.com/structural-explainability/se-regimes) | Executable identity-regime registry and transformation-response machinery. |
 | [se-regimes-explorer](https://github.com/structural-explainability/se-regimes-explorer) | Interactive exploration of regime classifications and identity assumptions. |
 -->
+<!-- markdownlint-enable MD013 -->
 
 ## Related Research: Reactive Research
 
@@ -201,6 +223,7 @@ domains and information systems.
 | [se-df](https://github.com/structural-explainability/se-df)                               | Domain formalization toolkit.                                               |
 | [se-mapping-assurance](https://github.com/structural-explainability/se-mapping-assurance) | Structural mappings between assurance frameworks and SE assurance concepts. |
 
+<!-- markdownlint-disable MD013 -->
 <!--
 | [se-mapping-education](https://github.com/structural-explainability/se-mapping-education) | Structural mappings for educational information. |
 | [se-mapping-education-math](https://github.com/structural-explainability/se-mapping-education-math) | Mathematics education mapping models. |
@@ -208,6 +231,7 @@ domains and information systems.
 | [scheduling-semantic-substrate](https://github.com/structural-explainability/scheduling-semantic-substrate) | Semantic substrate for scheduling records and changes. |
 | [schedule-conformance](https://github.com/structural-explainability/schedule-conformance) | Conformance evaluation for scheduling representations. |
 -->
+<!-- markdownlint-enable MD013 -->
 
 Government-source repositories and other domain resources are available
 through the [organization repository index](https://github.com/orgs/structural-explainability/repositories).
@@ -218,7 +242,7 @@ Structural Explainability develops through related but distinct activities:
 
 - **Papers** develop and communicate scientific arguments.
 - **Theory repositories** formalize definitions, assumptions, and mathematical consequences.
-- **Research pilots** investigate whether proposed concepts apply faithfully to independently documented cases.
+- **Research pilots** investigate whether proposed concepts apply to independently documented cases.
 - **Verification repositories** examine specified formal, algorithmic, or implementation properties.
 - **Research protocols** govern source analysis, adversarial review, and scientific acceptance.
 
