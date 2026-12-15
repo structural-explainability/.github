@@ -70,17 +70,18 @@ scientific questions:
 
 ## Projects
 
-| Repository                      | Strategic role                                                                           |
-| ------------------------------- | ---------------------------------------------------------------------------------------- |
-| se-identity-ops                 | Shared computational operations for evidence-based correspondence and identity judgments |
-| se-math-ops                     | Discovery and comparison of mathematical mechanisms, structures, and abstractions        |
-| se-identity-preservation-sbom   | Primary empirical investigation and ChainSEC preparation                                 |
-| se-identity-preservation-cbom   | Cryptographic correspondence, preservation, and legitimate replacement                   |
-| se-identity-preservation-data   | Cross-domain validation through data transformations and migrations                      |
-| se-identity-preservation-models | Behavioral and functional preservation across model transformations                      |
-| se-identity-preservation-proofs | Semantic and logical preservation across formal mathematical representations             |
+| Repository                      | Strategic role                                                                                                                         |
+| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| se-identity-ops                 | Shared computational operations for evidence-based correspondence and identity judgments                                               |
+| se-math-ops                     | Discovery and comparison of mathematical mechanisms, constraints, abstractions, structural correspondence, and opportunities for reuse |
+| se-identity-preservation-sbom   | Primary empirical investigation and ChainSEC preparation                                                                               |
+| se-identity-preservation-cbom   | Cryptographic correspondence, preservation, and legitimate replacement                                                                 |
+| se-identity-preservation-data   | Cross-domain validation through data transformations and migrations                                                                    |
+| se-identity-preservation-models | Behavioral and functional preservation across model transformations                                                                    |
+| se-identity-preservation-proofs | Semantic and logical preservation across formal mathematical representations                                                           |
 
-Identity Ops provides reusable computational mechanisms.
+Identity Ops provides a basis for developing reusable
+computational mechanisms.
 
 Math Ops investigates correspondence among mathematical structures
 and mechanisms, without requiring shared identifiers or a known
@@ -175,7 +176,8 @@ flowchart TD
     linkStyle default stroke:#999,stroke-width:1px
 ```
 
-Identity Ops provides reusable computational mechanisms.
+Identity Ops provides a basis for developing reusable
+computational mechanisms.
 
 Math Ops investigates mathematical mechanisms, structures,
 and correspondence without requiring shared identifiers
@@ -235,6 +237,7 @@ DATAR("Data representations")
     SBOMA("SBOM adapter")
     CBOMA("CBOM adapter")
     DATAA("Data adapter")
+    MATHA("Math Ops adapter")
     REG("Domain-specific registries")
 
     OBS("Evidence observations")
@@ -249,10 +252,12 @@ DATAR("Data representations")
     SBOMR --> SBOMA
     CBOMR --> CBOMA
     DATAR --> DATAA
+    MATHR --> MATHA
 
     SBOMA --> OBS
     CBOMA --> OBS
     DATAA --> OBS
+    MATHA --> OBS
     REG --> OBS
     REG --> IND
 
@@ -269,7 +274,7 @@ DATAR("Data representations")
     PRE --> REC
 
     classDef box fill:#e3f1fc,stroke:#b9d8f2,color:#0b4f8a
-    class SBOMR,CBOMR,DATAR,SBOMA,CBOMA,DATAA,REG,OBS,POL,OPS,COR,IND,PRE,REC box
+    class SBOMR,CBOMR,DATAR,MATHR,SBOMA,CBOMA,DATAA,MATHA,REG,OBS,POL,OPS,COR,IND,PRE,REC box
     linkStyle default stroke:#999,stroke-width:1px
 
 ```
@@ -1897,7 +1902,9 @@ The scientific record distinguishes:
 ## 19. Application Domains
 
 The framework applies wherever transformation assessment requires
-correspondence between input and output entities.
+correspondence between input and output entities, and wherever
+correspondence between independently developed entities
+requires evidence.
 
 It is particularly relevant when the evidence used to establish
 correspondence may itself be affected by the transformation.
@@ -1952,6 +1959,7 @@ flowchart TD
     E --> S[SBOM investigations]
     E --> B[CBOM investigations]
     E --> T[Other transformation domains]
+    E --> MO[Math Ops investigations]
 
     V --> G[Evidence graphs]
     V --> X[Interactive experiments]
@@ -2048,6 +2056,11 @@ CBOM, and Math Ops work.
 Prior experiments provide recorded cases, methodological
 requirements, and opportunities for cross-domain validation.
 
+Initial architecture validation uses SBOM, Data, and Math Ops.
+
+CBOM remains an intended investigation domain
+but is not required for this initial validation.
+
 #### 1. Declare the SBOM evidence registry
 
 Begin with Identity Ops Experiment B rather than
@@ -2143,6 +2156,9 @@ Before executing the new evaluations, declare:
 - Expected outcomes.
 - Evaluation metrics.
 - Criteria for interpreting results.
+- Adversarial cases and failure criteria.
+- Evidence class of each case (foundational, construction,
+  adversarial, independent application).
 - Known limitations.
 
 Commit `expected.toml` before generating results.
@@ -2159,6 +2175,9 @@ Any subsequent revision requires a recorded amendment
 or a new experiment registration.
 
 #### 5. Compute registry-level independence
+
+Record where the computation is implemented and why the
+existing Identity Ops checks are insufficient for it.
 
 Generate the policy-target experiment grid.
 
@@ -2183,10 +2202,29 @@ Use Identity Ops Experiment B as a recorded reference case.
 Experiment B establishes correspondence using SHA-256
 hash evidence and evaluates PURL preservation.
 
-Under appropriately declared semantics and scope,
-the registry should not identify a derivational dependency
-between artifact hash equality and PURL value preservation
-unless additional evidence establishes such a dependency.
+The expected independence classification depends on
+the declared evidence semantics, applicable derivation rules,
+artifact scope, and comparison predicates.
+
+Independence must not be assumed solely because
+content hashes and PURLs are distinct evidence kinds.
+
+The PURL specification permits an optional checksum qualifier
+containing algorithm-specific digest values.
+
+This introduces a potential conditional derivation
+from a PURL to a declared checksum.
+
+Applicability depends on qualifier presence,
+algorithm compatibility, artifact scope,
+and comparison semantics.
+
+Evaluate conditions with and without this derivation
+and declare the expected classifications before computation.
+
+Distinguish potential registry-level dependencies
+from dependencies established through actual observations
+and their provenance.
 
 Evaluate the computed classification against the
 recorded experimental design.
@@ -2246,16 +2284,13 @@ Investigate:
 
 Treat common sources and lineage as potential evidentiary
 dependencies.
-
 Do not count multiple observations derived from the same
 assertion as independent corroboration.
-
 Distinguish shared provenance from demonstrated
 predicate-level dependency.
 
 Retain both registry-level and observation-level
 classifications.
-
 Where provenance is insufficient, retain uncertainty.
 
 #### 8. Analyze and visualize results
@@ -2488,7 +2523,7 @@ It concerns the relationship among:
 The central question is:
 
 **What can we justifiably claim has survived a transformation,
-given the evidence available to us?**
+given the evidence available?**
 
 The objective of Structural Explainability is to expose the
 structure underlying those claims.

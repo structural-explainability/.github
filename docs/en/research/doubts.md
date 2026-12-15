@@ -134,7 +134,7 @@ appropriately situated relative to prior work,
 with claims proportionate to the established results.
 A contribution may be small, conditional, or limited in scope.
 
-## Contributors
+## Recording and Resolving Doubts
 
 A doubt should be recorded when we identify a specific reason
 that a research claim could be incorrect, inapplicable, insufficiently supported, or misunderstood.

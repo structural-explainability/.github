@@ -39,13 +39,13 @@ can be examined independently.
 Structural Explainability encompasses multiple related
 research directions.
 
-| Research direction         | Primary focus                                                                                     |
-| -------------------------- | ------------------------------------------------------------------------------------------------- |
-| Neutral Substrate          | Shared referential records, attributed interpretations, and interpretive non-commitment           |
-| Identity and Individuation | Conditions for distinguishing, identifying, and comparing entities                                |
-| Identity Preservation      | Evidence, correspondence, independence, and preservation under transformation                     |
-| Mathematical Operations    | Mechanisms, constraints, abstractions, structural correspondence, and opportunities for reuse     |
-| Structural Assurability    | Evidentiary capabilities, observational limits, and conditions for establishing structural claims |
+| Research direction         | Primary focus                                                                                                                                |
+| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Neutral Substrate          | Common referential records supporting multiple attributed interpretations without adopting one as foundational (interpretive non-commitment) |
+| Identity and Individuation | Conditions, criteria, and evidence for distinguishing, identifying, and comparing entities                                                   |
+| Identity Preservation      | Evidence, correspondence, independence, and preservation across transformations                                                              |
+| Math Ops                   | Discovery and comparison of mathematical mechanisms, constraints, abstractions, structural correspondence, and opportunities for reuse       |
+| Structural Assurability    | Evidentiary capabilities, observational limits, and conditions under which structural claims and obligations can be supported and evaluated  |
 
 These research directions may share foundations,
 computational mechanisms, and scientific methods.
@@ -139,11 +139,11 @@ of literature across research domains.
 provides reusable, domain-independent tools for bibliography analysis,
 interactive visualization, relationship networks, and knowledge discovery.
 
-| Bibliography                                                                                                     | Focus                                                                        | Repository                                                                             |
-| ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| [⭐se-bibliography-math-ops](https://structural-explainability.github.io/se-bibliography-math-ops/)              | Mathematical reasoning, abstraction, composition, and cross-domain reuse     | [Source](https://github.com/structural-explainability/se-bibliography-math-ops)        |
+| Bibliography                                                                                                    | Focus                                                                        | Repository                                                                             |
+| --------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| [⭐se-bibliography-math-ops](https://structural-explainability.github.io/se-bibliography-math-ops/)             | Mathematical reasoning, abstraction, composition, and cross-domain reuse     | [Source](https://github.com/structural-explainability/se-bibliography-math-ops)        |
 | [se-bibliography-cs-professional](https://structural-explainability.github.io/se-bibliography-cs-professional/) | Authentic learning, professional computing practices, and reproducibility    | [Source](https://github.com/structural-explainability/se-bibliography-cs-professional) |
-| [se-bibliography-cs-security](https://structural-explainability.github.io/se-bibliography-cs-security/)      | Secure software development, supply chain assurance, and computing education | [Source](https://github.com/structural-explainability/se-bibliography-cs-security)     |
+| [se-bibliography-cs-security](https://structural-explainability.github.io/se-bibliography-cs-security/)         | Secure software development, supply chain assurance, and computing education | [Source](https://github.com/structural-explainability/se-bibliography-cs-security)     |
 
 Each collection is independently maintained and curated for a specific scope.
 Analysis tooling does not modify source bibliographies.
@@ -309,16 +309,17 @@ without replacing previously recorded results.
 | [se-pilot-identity-preservation-supply-chain-software](https://github.com/structural-explainability/se-pilot-identity-preservation-supply-chain-software) | Completed exploratory investigation of identity preservation across software supply-chain representations, including SBOM formats. Retained for reference and subsequent investigations. |
 | [se-pilot-structural-assurability](https://github.com/structural-explainability/se-pilot-structural-assurability)                                         | Applied investigation of assurance claims, evidence capabilities, and evaluation limitations.                                                                                            |
 
-<!-- markdownlint-disable MD013 -->
+<!-- markdownlint-disable MD013 line length -->
 <!--
 | [se-regimes-pilot-education-math-g8](https://github.com/structural-explainability/se-regimes-pilot-education-math-g8) | Educational domain cases examining regime-relative identity and transformation behavior. |
 -->
-<!-- markdownlint-enable MD013 -->
 
 ## Verification and Executable Research
 
 These repositories provide executable constructions, independent checks,
 or domain-specific verification.
+
+<!-- markdownlint-disable MD013 line length -->
 
 | Repository                                                                                                                    | Role                                                                                 |
 | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
@@ -328,13 +329,12 @@ or domain-specific verification.
 | [se-verification-judicial-record](https://github.com/structural-explainability/se-verification-judicial-record)               | Structural verification for accountable judicial record systems.                     |
 | [se-interpretive-kernel](https://github.com/structural-explainability/se-interpretive-kernel)                                 | Executable finite interpretive-kernel constructions and witnesses.                   |
 
-<!-- markdownlint-disable MD013 -->
 <!--
 | [se-verification-civic-influence-record](https://github.com/structural-explainability/se-verification-civic-influence-record) | Structural verification for civic influence records. |
 | [se-regimes](https://github.com/structural-explainability/se-regimes) | Executable identity-regime registry and transformation-response machinery. |
 | [se-regimes-explorer](https://github.com/structural-explainability/se-regimes-explorer) | Interactive exploration of regime classifications and identity assumptions. |
 -->
-<!-- markdownlint-enable MD013 -->
+<!-- markdownlint-enable MD013 line length -->
 
 ## Related Research: Reactive Research
 
@@ -346,11 +346,15 @@ It models research objects and their typed relationships so that changes
 to definitions, evidence, implementations, or other research artifacts
 can generate explicit downstream revalidation obligations.
 
+<!-- markdownlint-disable MD013 line length -->
+
 | Repository                                                                                            | Role                                                                                    |
 | ----------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
 | [reactive-research-spec](https://github.com/structural-explainability/reactive-research-spec)         | Defines the research-object model, typed relationships, and change-impact semantics.    |
 | [reactive-research-registry](https://github.com/structural-explainability/reactive-research-registry) | Provides resolvable research objects, provenance, graph snapshots, and impact tracking. |
 | [reactive-research](https://github.com/structural-explainability/reactive-research)                   | Implements extraction, validation, resolution, and impact analysis tools.               |
+
+<!-- markdownlint-enable MD013 line length -->
 
 ## SE Manifest Schema
 
@@ -363,12 +367,13 @@ for the Structural Explainability research program.
 These repositories apply SE structures and mapping concepts to external
 domains and information systems.
 
+<!-- markdownlint-disable MD013 line length -->
+
 | Repository                                                                                | Role                                                                        |
 | ----------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
 | [se-df](https://github.com/structural-explainability/se-df)                               | Domain formalization toolkit.                                               |
 | [se-mapping-assurance](https://github.com/structural-explainability/se-mapping-assurance) | Structural mappings between assurance frameworks and SE assurance concepts. |
 
-<!-- markdownlint-disable MD013 -->
 <!--
 | [se-mapping-education](https://github.com/structural-explainability/se-mapping-education) | Structural mappings for educational information. |
 | [se-mapping-education-math](https://github.com/structural-explainability/se-mapping-education-math) | Mathematics education mapping models. |
@@ -376,6 +381,7 @@ domains and information systems.
 | [scheduling-semantic-substrate](https://github.com/structural-explainability/scheduling-semantic-substrate) | Semantic substrate for scheduling records and changes. |
 | [schedule-conformance](https://github.com/structural-explainability/schedule-conformance) | Conformance evaluation for scheduling representations. |
 -->
+
 <!-- markdownlint-enable MD013 -->
 
 Government-source repositories and other domain resources are available

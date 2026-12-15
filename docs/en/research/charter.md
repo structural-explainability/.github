@@ -37,14 +37,8 @@ any particular implementation technology.
 
 Structural Explainability encompasses multiple related
 research directions.
-
-| Research direction         | Primary focus                                                                                                  |
-| -------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| Neutral Substrate          | Common referential records supporting multiple attributed interpretations without adopting one as foundational |
-| Identity and Individuation | Criteria and evidence for distinguishing, comparing, and identifying entities                                  |
-| Identity Preservation      | Correspondence and preservation across transformations                                                         |
-| Math Ops                   | Discovery and comparison of mathematical mechanisms, constraints, abstractions, and opportunities for reuse    |
-| Structural Assurability    | Conditions under which structural claims and obligations can be supported and evaluated                        |
+The research directions and their primary focus
+are listed in the organization README.
 
 These directions may share mathematical foundations,
 computational mechanisms, and research methods.
