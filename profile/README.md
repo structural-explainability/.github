@@ -141,9 +141,9 @@ interactive visualization, relationship networks, and knowledge discovery.
 
 | Bibliography                                                                                                     | Focus                                                                        | Repository                                                                             |
 | ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| [⭐ Mathematical Operations](https://structural-explainability.github.io/se-bibliography-math-ops/)              | Mathematical reasoning, abstraction, composition, and cross-domain reuse     | [Source](https://github.com/structural-explainability/se-bibliography-math-ops)        |
-| [Professional Computing Practices](https://structural-explainability.github.io/se-bibliography-cs-professional/) | Authentic learning, professional computing practices, and reproducibility    | [Source](https://github.com/structural-explainability/se-bibliography-cs-professional) |
-| [Professional Security Practices](https://structural-explainability.github.io/se-bibliography-cs-security/)      | Secure software development, supply chain assurance, and computing education | [Source](https://github.com/structural-explainability/se-bibliography-cs-security)     |
+| [⭐se-bibliography-math-ops](https://structural-explainability.github.io/se-bibliography-math-ops/)              | Mathematical reasoning, abstraction, composition, and cross-domain reuse     | [Source](https://github.com/structural-explainability/se-bibliography-math-ops)        |
+| [se-bibliography-cs-professional](https://structural-explainability.github.io/se-bibliography-cs-professional/) | Authentic learning, professional computing practices, and reproducibility    | [Source](https://github.com/structural-explainability/se-bibliography-cs-professional) |
+| [se-bibliography-cs-security](https://structural-explainability.github.io/se-bibliography-cs-security/)      | Secure software development, supply chain assurance, and computing education | [Source](https://github.com/structural-explainability/se-bibliography-cs-security)     |
 
 Each collection is independently maintained and curated for a specific scope.
 Analysis tooling does not modify source bibliographies.
