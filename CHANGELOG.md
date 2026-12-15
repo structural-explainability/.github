@@ -11,6 +11,25 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ## [Unreleased]
 
+### Added
+
+- Organization-wide research charter supporting multiple research directions.
+- Dedicated Neutral Substrate research charter.
+- Shared foundations for evidence, correspondence, independence,
+  and preservation.
+- Cross-domain research architecture and experimental plan.
+- Support for identifier-based and non-identifier-based correspondence.
+- Explicit relationships among Identity Ops, Math Ops,
+  and domain-specific Identity Preservation investigations.
+
+### Changed
+
+- Broadened the organization profile to reflect the research program.
+- Updated research evaluation and doubt-recording guidance.
+- Updated repository responsibilities and manifest declarations.
+- Simplified the organization repository README.
+- Synchronized shared repository infrastructure with PUP standards.
+
 ---
 
 ## [0.3.0] - 2026-10-31
@@ -72,20 +91,34 @@ Follow these steps exactly when creating a new release.
 
 ### Task 2. Set up and Validate
 
+1. Update GitHub Actions and pin all action references to immutable SHAs.
+2. Audit the resulting GitHub configuration for security findings.
+   1. Some suppressed is still okay
+3. Validate repository metadata.
+4. Lint Markdown.
+5. Synchronize dependencies and build documentation.
+6. Stage changes and run automated checks.
+7. Repeat if changes were made.
+8. Review staged changes.
+
 ```shell
-# Update GitHub Actions and pin all action references to immutable SHAs.
 uvx gha-tools@latest autoupdate --version-strategy=specific --pin=all --write .github/workflows
 
-# Audit the resulting GitHub configuration for security findings.
 uvx zizmor@latest .github/
-# some suppressed is still okay
 
-# Validate.
 uvx cffconvert --validate
 uvx se-manifest-schema validate-manifest --strict
 
-# Format Markdown.
 npx markdownlint-cli2 --fix
+
+uv lock --upgrade
+uv sync
+uv run zensical build
+
+git add .
+uvx prek run --all-files
+git add .
+uvx prek run --all-files
 ```
 
 Review all generated and modified files before committing.

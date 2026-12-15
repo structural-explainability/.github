@@ -37,7 +37,8 @@ If private reporting is unavailable,
 open a public issue requesting a private reporting channel.
 Do not include vulnerability details, credentials, exploits,
 or other sensitive information in public issues.
-Please include sufficient information
+Once a private reporting channel is established,
+include sufficient information
 to reproduce and evaluate the issue,
 including affected versions and potential impact.
 

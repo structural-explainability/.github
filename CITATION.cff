@@ -11,7 +11,7 @@ cff-version: "1.2.0"
 message: "If you use this work, please cite it using the metadata in CITATION.cff."
 type: software
 
-title: "Structural Explainability Organization Profile"
+title: "Structural Explainability Research Program"
 version: "0.3.0"
 date-released: "2026-10-31"
 
@@ -27,13 +27,19 @@ url: "https://github.com/structural-explainability"
 license: MIT
 
 abstract: >
-  Organization-wide GitHub profile and ecosystem overview
-  for the Structural Explainability repositories.
+  Organization-wide research governance, conceptual foundations,
+  scientific standards, and documentation for Structural Explainability.
+  The research program investigates identity, correspondence,
+  preservation, mathematical mechanisms, interpretive neutrality,
+  and the evidence and constraints that support defensible judgments.
 
 keywords:
   - structural-explainability
-  - repository-governance
   - identity
-  - persistence
-  - interpretive-kernel
-  - public-profile
+  - correspondence
+  - preservation
+  - mathematical-mechanisms
+  - neutral-substrate
+  - structural-assurability
+  - research-governance
+  - scientific-reproducibility

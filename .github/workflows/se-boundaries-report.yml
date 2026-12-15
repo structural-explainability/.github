@@ -1,7 +1,7 @@
 # ============================================================
 # .github/workflows/se-boundaries-report.yml (SE-ORG-ONLY)
 # ============================================================
-# Updated: 2026-11-08
+# Updated: 2026-12-15
 #
 # WHAT: Observe the declared boundaries of every repository linked from the
 #       organization profile README, using Reactive Research.
@@ -63,13 +63,13 @@ jobs:
       # ============================================================
 
       - name: A1) Checkout repository code
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
         # WHY: Provides profile/README.md, the declared list of SE repositories.
 
       - name: A2) Install uv
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           enable-cache: false
           # WHY: This repository has no uv.lock, so there is nothing to key a cache on.
@@ -121,7 +121,7 @@ jobs:
         # WHY: The summary is the review page for this run.
 
       - name: C2) Upload the report and snapshot
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: se-boundaries
           path: boundaries/*

@@ -48,8 +48,10 @@ You may use the issue to discuss possible solutions.
 
 ### Setting up your Environment
 
-For Python projects, follow the general guidelines in the
-[Guide to Professional Python](https://denisecase.github.io/pro-analytics-02/).
+For Python projects, see the
+[Applied Python](https://applied-python.github.io/)
+resources for professional development environments,
+tooling, and repeatable workflows.
 
 #### Configuring Git
 
@@ -86,6 +88,15 @@ documented in the repository.
 Some research repositories preserve finalized scientific records.
 These records MUST NOT be modified or deleted.
 Follow the associated preservation contract when proposing changes.
+
+Research contributions must follow the organization-wide
+[Research Charter](https://structural-explainability.github.io/.github/en/research/charter/)
+and applicable repository-specific research requirements.
+
+Distinguish proposed definitions, hypotheses, observations,
+computed results, interpretations, and established findings.
+
+Preserve registered predictions and finalized scientific records.
 
 ## Pull Requests (PR)
 
