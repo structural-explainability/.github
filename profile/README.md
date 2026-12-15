@@ -5,55 +5,130 @@
 ![Build Status](https://github.com/structural-explainability/.github/actions/workflows/ci-hygiene.yml/badge.svg?branch=main)
 [![Check Links](https://github.com/structural-explainability/.github/actions/workflows/links.yml/badge.svg)](https://github.com/structural-explainability/.github/actions/workflows/links.yml)
 
-> A research program on how records stay the same,
-> or stop being the same, as they change,
-> built on a foundation that
-> makes no causal or normative claims of its own.
+> A research program investigating identity, correspondence,
+> preservation, mathematical mechanisms, and the structures
+> and evidence that support defensible judgments.
 
 ## Overview
 
-Structural Explainability (SE) is a research program on how a record stays the
-same thing, or stops being it, as it changes:
-forks, revisions, merges, replications,
-a body of law like 40 CFR whose parts change while the whole persists.
-People mostly agree on these verdicts in practice.
-The aim is to find out how they decide,
-and to write the rules down explicitly enough that
-two defensible rules can be compared and
-their disagreement traced to specific commitments,
-instead of being buried in an identifier.
+Structural Explainability (SE) investigates the structures,
+mechanisms, constraints, and evidence that support defensible
+judgments about entities, relationships, identity, equivalence,
+interpretation, and transformation.
 
-The foundation is a neutral substrate,
-designed to be pre-causal and pre-normative.
-It makes no causal or normative claims of its own;
-such claims can enter only as attributed assertions with a source.
-Parties who disagree can still share the same records when the stated assumptions hold.
-This foundation is formalized in Lean under stated assumptions.
+Research questions include:
 
-What is open is which kinds of things need distinct identity treatment,
-and why they must differ.
-That remains active research.
-Papers, specifications, and other repositories
-written before this work may use an older inventory of
-kinds and are being revised as the theory settles.
+- What constitutes an entity or distinguishable whole?
+- What evidence establishes correspondence between entities?
+- What remains equivalent as representations change?
+- What mechanisms recur across independently developed constructions?
+- What assumptions and constraints authorize particular judgments?
+- What can be established, and where must judgment be withheld?
+- How can these judgments be made explicit and explainable?
+
+The research combines mathematical formalization,
+computational mechanisms, empirical investigation,
+and visual exploration.
+
+The objective is to develop useful explanations and methods
+whose assumptions, evidence, reasoning, and limitations
+can be examined independently.
+
+## Research Directions
+
+Structural Explainability encompasses multiple related
+research directions.
+
+| Research direction         | Primary focus                                                                                     |
+| -------------------------- | ------------------------------------------------------------------------------------------------- |
+| Neutral Substrate          | Shared referential records, attributed interpretations, and interpretive non-commitment           |
+| Identity and Individuation | Conditions for distinguishing, identifying, and comparing entities                                |
+| Identity Preservation      | Evidence, correspondence, independence, and preservation under transformation                     |
+| Mathematical Operations    | Mechanisms, constraints, abstractions, structural correspondence, and opportunities for reuse     |
+| Structural Assurability    | Evidentiary capabilities, observational limits, and conditions for establishing structural claims |
+
+These research directions may share foundations,
+computational mechanisms, and scientific methods.
+
+They retain distinct research questions,
+assumptions, semantics, and evidentiary requirements.
+
+No single research direction defines the entirety
+of Structural Explainability.
 
 ## Core Statement
 
-SE distinguishes shared structural and referential commitments from
-interpretive claims about identity, transformation, and change.
-The neutral substrate does not adopt those interpretive claims as its own;
-they remain attributed to their sources.
+Structural Explainability seeks to make the basis
+of judgments explicit.
 
-Structural Explainability is not anti-interpretation;
-it is anti-implicit interpretation.
-Interpretation is welcome when it is stated, attributed, and open to dispute,
-so disagreement remains explicit, attributable, and contestable over time.
+Definitions, assumptions, evidence, comparison criteria,
+interpretations, and conclusions should remain distinguishable.
 
-SE supports independently developed accounts of identity and change
-without requiring a single authority, ontology, or interpretation.
+Correspondence does not require shared identifiers
+or a known transformation history.
 
-Research priorities, evidence standards, and scope decisions follow the
+Equivalence at one level of abstraction does not establish
+identity or equivalence at every other level.
+
+Failure to establish a claim does not establish its negation.
+
+Interpretation is welcome when it is stated,
+attributed, and open to dispute.
+
+Disagreement should remain explicit,
+attributable, and examinable.
+
+### Neutral Substrate
+
+One foundational research direction investigates how
+parties with different interpretations can share
+common referential records.
+
+The neutral substrate is designed to be
+pre-causal and pre-normative.
+
+It makes no causal or normative claims of its own;
+such claims may enter as attributed assertions with a source.
+
+Parties who disagree can share the same records
+when the stated assumptions hold.
+
+These foundations are formalized in Lean under
+declared assumptions.
+
+See the
+[Neutral Substrate Research Charter](../docs/en/research/charter-neutral-substrate.md).
+
+### Identity, Correspondence, and Preservation
+
+Identity research investigates what authorizes judgments
+of identity, distinction, correspondence, and preservation.
+
+Evidence may include identifiers, observations,
+relationships, structures, mappings, mathematical invariants,
+constructive witnesses, and proofs.
+
+The research distinguishes correspondence from preservation
+and evaluates dependencies between the evidence used
+to establish one judgment and the property evaluated by another.
+
+See
+[Identity: Evidence, Correspondence, and Preservation](../docs/en/research/identity.md).
+
+### Research Governance
+
+Research priorities, evidence standards, admission rules,
+and scope decisions follow the
 [Structural Explainability Research Charter](../docs/en/research/charter.md).
+
+Research limitations and unresolved questions are evaluated
+using the shared
+[Research Doubts and Open Questions](../docs/en/research/doubts.md)
+criteria.
+
+Individual research repositories maintain their own
+definitions, assumptions, evidence, results, limitations,
+and scientific records.
 
 ## Literature and Exploration
 
@@ -152,17 +227,87 @@ foundations of Structural Explainability.
 Formal claims and their verification should be evaluated against the
 authoritative sources identified within each research repository.
 
+## Computational and Empirical Research
+
+These investigations develop computational mechanisms,
+examine structural correspondence, and evaluate
+evidence-based judgments in concrete domains.
+
+### Identity Ops
+
+[se-identity-ops](https://github.com/structural-explainability/se-identity-ops)
+investigates executable identity-relevant operations
+under explicitly declared criteria.
+Its research includes specifying, executing, comparing,
+and auditing correspondence and identity judgments.
+The project provides a basis for developing reusable
+computational mechanisms for evidence representation,
+correspondence, independence, and preservation.
+Existing capabilities and proposed extensions
+are distinguished in the project documentation.
+
+### Math Ops
+
+[se-math-ops](https://github.com/structural-explainability/se-math-ops)
+investigates mathematical mechanisms, constraints,
+abstractions, and opportunities for cross-domain reuse.
+The research examines independently developed
+mathematical constructions and investigates whether
+they exhibit corresponding structures or mechanisms.
+Correspondence may be supported by structural,
+functional, semantic, relational, or constructive evidence.
+Shared identifiers and transformation histories
+are not required.
+Math Ops complements Identity Preservation
+by investigating correspondence beyond
+transformation-based identity judgments.
+
+### Identity Preservation
+
+Identity Preservation investigates the viability,
+effectiveness, limitations, and methodological dependencies
+of evidence-based correspondence and preservation judgments.
+Domain-specific investigations draw upon shared conceptual
+foundations and reusable computational mechanisms
+while retaining their own evidence semantics,
+experimental designs, and scientific records.
+
+| Repository                                                                                                      | Research domain                                              |
+| --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| [se-identity-preservation-sbom](https://github.com/structural-explainability/se-identity-preservation-sbom)     | Software bills of materials and supply-chain transformations |
+| [se-identity-preservation-cbom](https://github.com/structural-explainability/se-identity-preservation-cbom)     | Cryptographic inventories and migration                      |
+| [se-identity-preservation-data](https://github.com/structural-explainability/se-identity-preservation-data)     | Data transformations and migrations                          |
+| [se-identity-preservation-models](https://github.com/structural-explainability/se-identity-preservation-models) | Scientific and computational model transformations           |
+| [se-identity-preservation-proofs](https://github.com/structural-explainability/se-identity-preservation-proofs) | Formal mathematical representations and translations         |
+
+SBOM, CBOM, and Data constitute the initial
+Identity Preservation investigation domains.
+Math Ops provides an additional opportunity
+for early validation of non-identifier-based correspondence.
+Models and Proofs are candidate future investigation domains.
+Domain generality must be demonstrated rather than inferred
+from domain-neutral terminology.
+Shared mechanisms are evaluated across materially
+different investigation domains.
+
 ## Research Pilots
 
-Research pilots evaluate the applicability, explanatory value, and limitations
-of SE concepts against concrete cases and external evidence.
+Research pilots explore the applicability, explanatory value,
+and limitations of SE concepts against concrete cases
+and external evidence.
+Pilots may establish feasibility, expose limitations,
+inform subsequent investigations, or provide evidence
+against proposed assumptions and mechanisms.
+Completed pilots retain their scientific records.
+Successor investigations may adopt improved methods,
+organization, and computational mechanisms
+without replacing previously recorded results.
 
-| Repository                                                                                                                                                | Research Role                                                                                                       |
-| --------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| [se-pilot-individuation-comparison](https://github.com/structural-explainability/se-pilot-individuation-comparison)                                       | Source-grounded comparison of independently documented individuation accounts.                                      |
-| [se-pilot-identity-preservation-supply-chain-software](https://github.com/structural-explainability/se-pilot-identity-preservation-supply-chain-software) | Identity-preservation conformance across software supply-chain representations, including SBOM formats.             |
-| [se-pilot-structural-assurability](https://github.com/structural-explainability/se-pilot-structural-assurability)                                         | Applied investigation of assurance claims, evidence capabilities, and evaluation limitations.                       |
-| [se-identity-ops](https://github.com/structural-explainability/se-identity-ops)                                                                           | Experimental language for specifying, executing, and auditing identity-relevant operations under declared criteria. |
+| Repository                                                                                                                                                | Research Role                                                                                                                                                                            |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [se-pilot-individuation-comparison](https://github.com/structural-explainability/se-pilot-individuation-comparison)                                       | Source-grounded comparison of independently documented individuation accounts.                                                                                                           |
+| [se-pilot-identity-preservation-supply-chain-software](https://github.com/structural-explainability/se-pilot-identity-preservation-supply-chain-software) | Completed exploratory investigation of identity preservation across software supply-chain representations, including SBOM formats. Retained for reference and subsequent investigations. |
+| [se-pilot-structural-assurability](https://github.com/structural-explainability/se-pilot-structural-assurability)                                         | Applied investigation of assurance claims, evidence capabilities, and evaluation limitations.                                                                                            |
 
 <!-- markdownlint-disable MD013 -->
 <!--
@@ -238,17 +383,62 @@ through the [organization repository index](https://github.com/orgs/structural-e
 
 ## How the Work Connects
 
-Structural Explainability develops through related but distinct activities:
+Structural Explainability develops through related
+but distinct research activities:
 
 - **Papers** develop and communicate scientific arguments.
-- **Theory repositories** formalize definitions, assumptions, and mathematical consequences.
-- **Research pilots** investigate whether proposed concepts apply to independently documented cases.
-- **Verification repositories** examine specified formal, algorithmic, or implementation properties.
-- **Research protocols** govern source analysis, adversarial review, and scientific acceptance.
+- **Theory repositories** formalize definitions, assumptions,
+  and mathematical consequences.
+- **Computational research** develops and evaluates executable
+  mechanisms for investigating research questions.
+- **Research pilots** explore feasibility, applicability,
+  and limitations.
+- **Empirical investigations** evaluate hypotheses,
+  methods, mechanisms, and their consequences.
+- **Mathematical exploration** investigates structures,
+  mechanisms, abstractions, and opportunities for reuse.
+- **Verification repositories** examine specified formal,
+  algorithmic, or implementation properties.
+- **Bibliographies** support source-grounded exploration
+  and comparison with existing knowledge.
+- **Visualizations** expose structures, relationships,
+  evidence, and the consequences of research decisions.
+- **Research protocols** govern source analysis,
+  adversarial review, and scientific acceptance.
 
 For example,
-`se-theory-individuation` develops formal constructions concerning individuation,
-while `se-pilot-individuation-comparison` investigates the
-source-grounded comparison of individuation accounts.
+`se-theory-individuation` develops formal constructions
+concerning individuation,
+while `se-pilot-individuation-comparison` investigates
+the source-grounded comparison of individuation accounts.
+
+Identity Ops investigates executable identity operations.
+Identity Preservation evaluates correspondence
+and preservation judgments in transformation domains.
+Math Ops investigates corresponding mechanisms
+across independently developed mathematical constructions.
+These activities may inform one another
+without requiring a single theoretical foundation,
+implementation, or research methodology.
+
+## Shared Research Principles
+
+- Declare assumptions and evidence semantics.
+- Distinguish correspondence from preservation.
+- Distinguish mathematical proof from empirical support.
+- Make judgment criteria explicit.
+- Preserve uncertainty and counterevidence.
+- Evaluate independence rather than assume it.
+- Preserve observations, results, and interpretations separately.
+- Make results reconstructable and challengeable.
+- Design reusable mechanisms against declared requirements.
+- Demonstrate generality through cross-domain evaluation.
+- Preserve independent scientific records.
+- Make claims proportionate to the evidence.
+
+The organization-wide research charter
+governs these shared research principles.
+Research-specific charters, definitions, and experiment
+registrations govern individual investigations.
 
 <!-- markdownlint-enable MD024 -->

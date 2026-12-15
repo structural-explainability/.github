@@ -74,7 +74,7 @@ Follow these steps exactly when creating a new release.
 
 ```shell
 # Update GitHub Actions and pin all action references to immutable SHAs.
-uvx gha-tools autoupdate --pin=all --write .github/workflows
+uvx gha-tools@latest autoupdate --version-strategy=specific --pin=all --write .github/workflows
 
 # Audit the resulting GitHub configuration for security findings.
 uvx zizmor@latest .github/

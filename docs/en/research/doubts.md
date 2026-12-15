@@ -1,8 +1,12 @@
 # Research Doubts and Open Questions
 
-This document records known
-limitations, unresolved questions, and potential weaknesses
-in the repository theory.
+This document establishes shared criteria and procedures
+for recording limitations, unresolved questions,
+and potential weaknesses in Structural Explainability research.
+
+Individual repositories maintain their own doubts
+concerning theories, assumptions, mechanisms,
+experimental methods, evidence, and research claims.
 
 A doubt is not necessarily an error.
 It's a question worth keeping visible so
@@ -93,8 +97,19 @@ However, a Lean proof does not automatically establish
 that its assumptions describe a real system or that
 the theorem's informal explanation is accurate.
 
-Mathematical correctness requires **correct formal definitions and proofs**,
-**with assumptions and dependencies made explicit**.
+Mathematical correctness requires correct mathematical
+definitions, reasoning, and claimed results,
+with assumptions and dependencies made explicit.
+
+Formal verification provides strong evidence
+of correctness within its declared formal setting.
+
+Computational and empirical evaluations provide
+different forms of evidence and do not substitute
+for proof of a general mathematical claim.
+
+Investigations that do not assert mathematical theorems
+must not be evaluated as though they had made such claims.
 
 ### Criteria 2. Scientific Adequacy
 
