@@ -29,7 +29,6 @@ Research questions include:
 The research combines mathematical formalization,
 computational mechanisms, empirical investigation,
 and visual exploration.
-
 The objective is to develop useful explanations and methods
 whose assumptions, evidence, reasoning, and limitations
 can be examined independently.
@@ -49,10 +48,8 @@ research directions.
 
 These research directions may share foundations,
 computational mechanisms, and scientific methods.
-
 They retain distinct research questions,
 assumptions, semantics, and evidentiary requirements.
-
 No single research direction defines the entirety
 of Structural Explainability.
 
@@ -60,21 +57,15 @@ of Structural Explainability.
 
 Structural Explainability seeks to make the basis
 of judgments explicit.
-
 Definitions, assumptions, evidence, comparison criteria,
 interpretations, and conclusions should remain distinguishable.
-
 Correspondence does not require shared identifiers
 or a known transformation history.
-
 Equivalence at one level of abstraction does not establish
 identity or equivalence at every other level.
-
 Failure to establish a claim does not establish its negation.
-
 Interpretation is welcome when it is stated,
 attributed, and open to dispute.
-
 Disagreement should remain explicit,
 attributable, and examinable.
 
@@ -83,16 +74,12 @@ attributable, and examinable.
 One foundational research direction investigates how
 parties with different interpretations can share
 common referential records.
-
 The neutral substrate is designed to be
 pre-causal and pre-normative.
-
 It makes no causal or normative claims of its own;
 such claims may enter as attributed assertions with a source.
-
 Parties who disagree can share the same records
 when the stated assumptions hold.
-
 These foundations are formalized in Lean under
 declared assumptions.
 
@@ -103,11 +90,9 @@ See the
 
 Identity research investigates what authorizes judgments
 of identity, distinction, correspondence, and preservation.
-
 Evidence may include identifiers, observations,
 relationships, structures, mappings, mathematical invariants,
 constructive witnesses, and proofs.
-
 The research distinguishes correspondence from preservation
 and evaluates dependencies between the evidence used
 to establish one judgment and the property evaluated by another.
@@ -151,7 +136,6 @@ Analysis tooling does not modify source bibliographies.
 ## Foundational and Related Theory
 
 Lean 4 formalizations of SE concepts, relationships, and mathematical results.
-
 Each repository owns its definitions, scientific claims, evidence,
 implementation, documentation, and release information.
 
@@ -159,10 +143,8 @@ implementation, documentation, and release information.
 
 [Mathlib Mini](https://github.com/mathlib-mini/mathlib-mini) is a small,
 unofficial, Mathlib-inspired foundation for Lean 4.
-
 It provides the limited mathematical primitives needed by Structural
 Explainability theory repositories without requiring the full Mathlib library.
-
 Mathlib Mini depends only on Lean core.
 Compatibility with corresponding Mathlib definitions and operations is verified separately.
 
@@ -341,7 +323,6 @@ or domain-specific verification.
 Reactive Research originated within Structural Explainability and is under
 active development as an independently implementable approach for use
 across research programs, disciplines, and organizations.
-
 It models research objects and their typed relationships so that changes
 to definitions, evidence, implementations, or other research artifacts
 can generate explicit downstream revalidation obligations.
