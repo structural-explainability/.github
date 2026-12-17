@@ -9,6 +9,15 @@
 > preservation, mathematical mechanisms, and the structures
 > and evidence that support defensible judgments.
 
+## Explore the Research
+
+| Document                                                                                                             | Purpose                                                                                           |
+| -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| [Research Index](https://github.com/structural-explainability/.github/blob/main/profile/RESEARCH_INDEX.md)           | Locate existing definitions, decisions, methods, implementations, and scientific records.         |
+| [Research Horizons](https://github.com/structural-explainability/.github/blob/main/profile/RESEARCH_HORIZONS.md)     | Explore research questions, emerging connections, and opportunities for investigation.            |
+| [Research Charter](https://github.com/structural-explainability/.github/blob/main/docs/en/research/charter.md)       | Understand research objectives, admission rules, evidence requirements, and scientific standards. |
+| [Shared Foundations](https://github.com/structural-explainability/.github/blob/main/docs/en/research/foundations.md) | Examine shared development principles, interoperability, composition, and evolution.              |
+
 ## Overview
 
 Structural Explainability (SE) investigates the structures,

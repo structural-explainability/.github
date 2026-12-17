@@ -73,11 +73,25 @@ flowchart TD
 Arrows represent conceptual relationships,
 not software or formal theory dependencies.
 
-## Research-Specific Documents
+## Supporting Research Documents
 
 - [Neutral Substrate Research Charter](charter-neutral-substrate.md)
 - [Identity: Evidence, Correspondence, and Preservation](identity.md)
+- [Shared Foundations and Interoperability](foundations.md)
+- [Research Doubts and Open Questions](doubts.md)
 
+The following organization-wide documents support research
+navigation and continuity:
+
+- [Research Index](https://github.com/structural-explainability/.github/blob/main/profile/RESEARCH_INDEX.md)
+  identifies existing definitions, decisions, methods,
+  implementations, and scientific records.
+
+- [Research Horizons](https://github.com/structural-explainability/.github/blob/main/profile/RESEARCH_HORIZONS.md)
+  preserves emerging questions and opportunities for investigation.
+
+These navigation documents confer no additional scientific
+authority or admission status.
 Additional research-specific charters may be established
 when distinct governance or research obligations require them.
 
@@ -358,8 +372,15 @@ and the boundaries index.
 Identify the research direction and investigation
 relevant to the proposed work.
 
+Consult the Research Index for existing definitions,
+decisions, methods, implementations, and scientific records
+relevant to the investigation.
+
 Read any applicable research-specific charter,
 experiment registration, and standing rules.
+
+When considering new research directions, consult
+Research Horizons for related questions and prior motivations.
 
 Check proposed work against the admission rule
 before building it.
