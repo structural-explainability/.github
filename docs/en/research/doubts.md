@@ -62,8 +62,9 @@ between a formal theorem and the scientific claim made about it.
 
 A theorem may be correct while its informal interpretation is too strong.
 
-Some of these doubts are addressed by permanent documentation
-rules rather than additional proofs.
+Concerns addressed by permanent documentation rules
+rather than additional proofs are recorded as standing rules
+in `DECISIONS.md`, not as doubts.
 
 <!-- markdownlint-enable MD024 -->
 
@@ -141,14 +142,17 @@ that a research claim could be incorrect, inapplicable, insufficiently supported
 
 ### Status Values
 
-| Status             | Meaning                                                                    |
-| ------------------ | -------------------------------------------------------------------------- |
-| **Open**           | A substantive question remains unanswered.                                 |
-| **Open, check**    | An existing result may address the question, but has not been verified.    |
-| **Resolved**       | The specific concern has been answered; the entry identifies the evidence. |
-| **Standing rules** | Continuing safeguards against misinterpretation or overclaiming.           |
+| Status          | Meaning                                                                    |
+| --------------- | -------------------------------------------------------------------------- |
+| **Open**        | A substantive question remains unanswered.                                 |
+| **Open, check** | An existing result may address the question, but has not been verified.    |
+| **Resolved**    | The specific concern has been answered; the entry identifies the evidence. |
 
 Resolving a doubt does not necessarily resolve every related scientific question.
+
+Continuing safeguards against misinterpretation or overclaiming
+are not doubts.
+They are recorded as standing rules in `DECISIONS.md`.
 
 ### Recording a New Doubt
 
@@ -157,7 +161,9 @@ Resolving a doubt does not necessarily resolve every related scientific question
 3. Assign the next available ID: `UM`, `RB`, or `UC`.
 4. State the concern in ordinary language.
 5. Explain what the current theory, evidence, or implementation establishes.
-6. Identify what remains unresolved, or the documentation rule that prevents misinterpretation.
+6. Identify what remains unresolved.
+   If a documentation rule, rather than further work, addresses the concern,
+   record it as a standing rule in `DECISIONS.md` instead.
 
 Preserve existing IDs so that references remain stable.
 
@@ -176,8 +182,8 @@ If a previously resolved doubt is reopened by new evidence, document why.
 
 - **Lean source:** Formal definitions, assumptions, and mathematical proofs.
 - **`reference/`:** Registered formal results and traceability information.
-- **`DECISIONS.md`:** Design rationale, methodological choices, and proof boundaries.
-- **`DOUBTS.md`:** Unresolved scientific questions, potential weaknesses, and safeguards against overclaiming.
+- **`DECISIONS.md`:** Design rationale, methodological choices, proof boundaries, and standing rules against misinterpretation or overclaiming.
+- **`DOUBTS.md`:** Unresolved scientific questions and potential weaknesses.
 
 ## Terminology
 

@@ -30,6 +30,38 @@ Structural Explainability research program.
   candidate building blocks, interoperability,
   composition, evolution, and self-application.
 
+## Research Tools
+
+- [Research Tools](https://github.com/structural-explainability/.github/blob/main/profile/RESEARCH_TOOLS.md) -
+  Existing and prospective research tools,
+  their intended roles, and the kinds of evidence they produce.
+
+### Formal Modeling
+
+- [Z3](tools/models/z3.md) -
+  Constraint analysis.
+  Can these commitments be satisfied simultaneously?
+
+- [Alloy](tools/models/alloy.md) -
+  Structural exploration.
+  Does a structure exist that violates this assertion?
+
+- [Refinery](tools/models/refinery.md) -
+  Partial model exploration.
+  Which completions of this partial structure remain possible?
+
+### Formal Proof
+
+- [Lean](tools/proofs/lean.md) -
+  Formal authority.
+  What follows necessarily from the stated assumptions?
+
+### Logic Programming
+
+- [Datalog](tools/logic/datalog.md) -
+  Derivation analysis.
+  What follows from these facts and derivation rules?
+
 ## Research Directions
 
 - [Neutral Substrate Research Charter](research/charter-neutral-substrate.md) -
