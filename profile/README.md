@@ -13,6 +13,7 @@
 
 | Document                                                                                                             | Purpose                                                                                                  |
 | -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| [Research Insights](https://github.com/structural-explainability/.github/blob/main/profile/RESEARCH_INSIGHTS.md)     | Examine emerging observations, structural distinctions, supporting evidence, and verification status.    |
 | [Research Index](https://github.com/structural-explainability/.github/blob/main/profile/RESEARCH_INDEX.md)           | Locate existing definitions, decisions, methods, implementations, and scientific records.                |
 | [Research Horizons](https://github.com/structural-explainability/.github/blob/main/profile/RESEARCH_HORIZONS.md)     | Explore research questions, emerging connections, and opportunities for investigation.                   |
 | [Research Tools](https://github.com/structural-explainability/.github/blob/main/profile/RESEARCH_TOOLS.md)           | Explore tools for formalization, model exploration, automated reasoning, and experimental investigation. |

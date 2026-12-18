@@ -77,7 +77,7 @@ A known limitation is not a failure when accurately identified and respected.
 
 ## Research Criteria
 
-We evaluate Structural Explainability research against three criteria.
+Structural Explainability research is evaluated against three criteria.
 
 | Criterion                       | Asks                                                                                                     |
 | ------------------------------- | -------------------------------------------------------------------------------------------------------- |

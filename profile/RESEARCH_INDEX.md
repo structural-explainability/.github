@@ -1,6 +1,6 @@
 # Structural Explainability Research Index
 
-> Where have we addressed this before?
+> Where has this been addressed?
 
 Structural Explainability research spans multiple repositories,
 mathematical foundations, computational mechanisms, specifications,

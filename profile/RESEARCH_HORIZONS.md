@@ -1,6 +1,6 @@
 # Structural Explainability Research Horizons
 
-> What might we investigate next?
+> What might be investigated next?
 
 Structural Explainability investigates the structures,
 mechanisms, constraints, and evidence that support defensible
