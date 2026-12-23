@@ -21,6 +21,13 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 - Support for identifier-based and non-identifier-based correspondence.
 - Explicit relationships among Identity Ops, Math Ops,
   and domain-specific Identity Preservation investigations.
+- Shared reference section for formal reasoning and mathematics.
+- Reading Lean guide introducing types, propositions, predicates,
+  definitions, and parameters through familiar examples.
+- Mathematical Symbols guide with plain-English readings,
+  visual memory aids, truth tables, and Lean input shortcuts.
+- Links from shared reference pages to interactive SE Explore
+  investigations, beginning with Puzzles.
 
 ### Changed
 
@@ -29,6 +36,8 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 - Updated repository responsibilities and manifest declarations.
 - Simplified the organization repository README.
 - Synchronized shared repository infrastructure with PUP standards.
+- Expanded organization-wide documentation navigation to include
+  shared educational references.
 
 ---
 

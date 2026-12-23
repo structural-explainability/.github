@@ -1,0 +1,257 @@
+# Reading Lean
+
+Lean is a language for writing mathematics in a way
+that a computer can check.
+
+Like English, Lean has words, names, symbols,
+and rules for putting them together.
+
+Some words and symbols have special meanings in Lean.
+We get to choose many names ourselves.
+
+We can read Lean one part at a time.
+
+## Words and Punctuation
+
+| Lean    | Read as         | Meaning                                      |
+| ------- | --------------- | -------------------------------------------- |
+| `def`   | “Define”        | Introduce a definition.                      |
+| `:`     | “is a”          | Tell us what kind of thing something is.     |
+| `Prop`  | “proposition”   | A statement that can be True or False.       |
+| `:=`    | “is defined as” | Introduce the definition or value.           |
+| `(` `)` | Parentheses     | Group related information together.          |
+| `.`     | “'s”            | Access something belonging to a structure.   |
+| `,`     | A pause         | Separate related parts of a statement.       |
+| `--`    | A comment       | An explanation for people that Lean ignores. |
+
+These can help read these examples.
+Some symbols have additional uses in Lean.
+
+## Names We Choose
+
+Imagine we are describing a wooden board puzzle.
+
+We need names for the **kinds of things** we are describing,
+specific **examples** of those things,
+and **statements** we want to make about them.
+
+| Name             | Describes                                      |
+| ---------------- | ---------------------------------------------- |
+| `Piece`          | A **type** of thing, a puzzle piece.           |
+| `Puzzle`         | A **type** of thing, a puzzle.                 |
+| `sunPiece`       | A **particular** piece, the sun piece.         |
+| `housePiece`     | A **particular** piece, the house piece.       |
+| `sunnyDayPuzzle` | A **particular** puzzle, the Sunny Day Puzzle. |
+| `zooTimePuzzle`  | A **particular** puzzle, the Zoo Time Puzzle.  |
+| `piece`          | A piece we are talking about.                  |
+| `puzzle`         | A puzzle we are talking about.                 |
+| `pieces`         | A collection of pieces belonging to a puzzle.  |
+
+Capital letters matter in Lean.
+
+`Puzzle` and `puzzle` are different names.
+
+## Type (Capitalized)
+
+A **type** tells the kind of thing being described.
+
+```lean
+piece : Piece
+```
+
+Read this as “piece is of the type Piece.”
+
+```lean
+puzzle : Puzzle
+```
+
+Read this as “puzzle is of the type Puzzle.”
+
+We could have chosen different names.
+
+```lean
+p : Puzzle
+```
+
+Read this as “p is of the type Puzzle.”
+
+The shorter name means the same thing in this example,
+but the longer name may be easier to understand.
+
+## Proposition (can be True or False)
+
+A **proposition** is a statement that can be True or False.
+
+For example, “The sun piece is in the correct position.”
+
+```lean
+PieceIsInTheCorrectPosition sunPiece
+```
+
+The statement can be True or False,
+depending on where the sun piece is.
+
+Lean uses `Prop` for the sort of propositions.
+
+## Predicates
+
+Consider a sentence with a blank.
+
+> \_\_\_ is in the correct position.
+
+We can fill in the blank with different pieces.
+
+| Lean                                     | English                                     |
+| ---------------------------------------- | ------------------------------------------- |
+| `PieceIsInTheCorrectPosition sunPiece`   | The sun piece is in the correct position.   |
+| `PieceIsInTheCorrectPosition housePiece` | The house piece is in the correct position. |
+| `PieceIsInTheCorrectPosition dogPiece`   | The dog piece is in the correct position.   |
+| `PieceIsInTheCorrectPosition treePiece`  | The tree piece is in the correct position.  |
+
+A predicate is like a sentence with a blank.
+
+Supply the missing information
+and we have a proposition.
+
+Notice that Lean puts the name of the predicate first,
+followed by the thing we are talking about.
+
+## Definitions
+
+We can give a name to an idea
+so we can use it again.
+
+```lean
+def SunnyDayPuzzleIsComplete : Prop :=
+  PieceIsInTheCorrectPosition sunPiece ∧
+  PieceIsInTheCorrectPosition housePiece ∧
+  PieceIsInTheCorrectPosition dogPiece ∧
+  PieceIsInTheCorrectPosition treePiece
+```
+
+Let's read the first line.
+
+| Lean                       | Read as                        |
+| -------------------------- | ------------------------------ |
+| `def`                      | “Define”                       |
+| `SunnyDayPuzzleIsComplete` | “Sunny Day Puzzle is complete” |
+| `:`                        | “is a”                         |
+| `Prop`                     | “proposition”                  |
+| `:=`                       | “is defined as”                |
+
+The symbol `∧` means “and.”
+
+“Sunny Day Puzzle is complete” means:
+
+- The sun piece is in the correct position AND
+- The house piece is in the correct position AND
+- The dog piece is in the correct position AND
+- The tree piece is in the correct position.
+
+All four statements must be True
+for this definition of complete to be satisfied.
+
+## Definitions with Parameters
+
+What if we want one definition
+that works for many different puzzles?
+
+```lean
+def IsComplete (puzzle : Puzzle) : Prop :=
+  ∀ piece ∈ puzzle.pieces,
+    PieceIsInTheCorrectPosition piece
+```
+
+### Line 1 - What Are We Defining?
+
+```lean
+def IsComplete (puzzle : Puzzle) : Prop :=
+```
+
+| Lean         | Read as                                    |
+| ------------ | ------------------------------------------ |
+| `def`        | “Define”                                   |
+| `IsComplete` | “Is complete”                              |
+| `(`          | Begin describing the information we need.  |
+| `puzzle`     | “puzzle”                                   |
+| `:`          | “is a”                                     |
+| `Puzzle`     | “Puzzle”                                   |
+| `)`          | Finish describing the information we need. |
+| `:`          | “is a”                                     |
+| `Prop`       | “proposition”                              |
+| `:=`         | “is defined as”                            |
+
+The name `puzzle` is a parameter.
+It stands for whichever puzzle we supply.
+
+### Line 2 - Which Pieces?
+
+```lean
+∀ piece ∈ puzzle.pieces,
+```
+
+| Lean     | Read as                                  |
+| -------- | ---------------------------------------- |
+| `∀`      | “For all”                                |
+| `piece`  | “piece”                                  |
+| `∈`      | “in”                                     |
+| `puzzle` | “the puzzle”                             |
+| `.`      | “'s”                                     |
+| `pieces` | “pieces”                                 |
+| `,`      | A pause before saying what must be true. |
+
+Read `puzzle.pieces` as “the puzzle's pieces.”
+
+A piece can still belong to a puzzle
+even when it is sitting on the table.
+
+### Line 3 - What Must Be True?
+
+```lean
+PieceIsInTheCorrectPosition piece
+```
+
+Remember our sentence with a blank?
+
+| Lean                          | Read as                              |
+| ----------------------------- | ------------------------------------ |
+| `PieceIsInTheCorrectPosition` | “\_\_\_ is in the correct position.” |
+| `piece`                       | The piece that fills in the blank.   |
+
+### Putting It All Together
+
+A puzzle is complete when every piece
+belonging to the puzzle is in the correct position.
+
+We can now use the same definition with different puzzles.
+
+| Lean                        | English                           |
+| --------------------------- | --------------------------------- |
+| `IsComplete sunnyDayPuzzle` | The Sunny Day Puzzle is complete. |
+| `IsComplete zooTimePuzzle`  | The Zoo Time Puzzle is complete.  |
+
+## Reading Mathematical Symbols
+
+Lean uses many of the same symbols
+that mathematicians use when writing mathematics.
+
+For their meanings, examples, and ways to remember them,
+see [Mathematical Symbols](mathematical-symbols.md).
+
+## Try It Yourself
+
+Would you like to see these ideas in action?
+
+Explore [SE Explore: Puzzles ↗](https://structural-explainability.github.io/se-explore-jigsaw/){ target="_blank" rel="noopener" }
+using interactive wooden board puzzles.
+
+Take pieces out, put them back,
+and see how the English statements,
+Lean expressions, and True and False values correspond.
+
+No installation or programming experience is required.
+
+## Learn More
+
+- [Lean](https://lean-lang.org/)
+- [Theorem Proving in Lean 4](https://lean-lang.org/theorem_proving_in_lean4/)

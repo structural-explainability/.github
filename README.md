@@ -40,7 +40,7 @@ evidence, results, interpretations, and limitations.
 
 ## License
 
-[MIT](./LICENSE)
+[LICENSE](./LICENSE)
 
 ## Repository Manifest
 
