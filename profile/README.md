@@ -20,6 +20,19 @@
 | [Research Charter](https://github.com/structural-explainability/.github/blob/main/docs/en/research/charter.md)       | Understand research objectives, admission rules, evidence requirements, and scientific standards.        |
 | [Shared Foundations](https://github.com/structural-explainability/.github/blob/main/docs/en/research/foundations.md) | Examine shared development principles, interoperability, composition, and evolution.                     |
 
+## Explore and Learn
+
+Investigate **formal reasoning** through familiar examples,
+interactive explorations, and shared references.
+
+No prior experience with programming or formal logic needed.
+
+| Resource                                                                                                                         | Purpose                                                                                    |
+| -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| [SE Explore: Puzzles](https://structural-explainability.github.io/se-explore-jigsaw/)                                            | Investigate definitions, predictions, and logical reasoning using interactive puzzles.     |
+| [Reading Lean](https://github.com/structural-explainability/.github/blob/main/docs/en/reference/reading-lean.md)                 | Learn to read mathematical statements and definitions in Lean, one part at a time.         |
+| [Mathematical Symbols](https://github.com/structural-explainability/.github/blob/main/docs/en/reference/mathematical-symbols.md) | Discover what mathematical symbols mean, how to remember them, and how to read them aloud. |
+
 ## Overview
 
 Structural Explainability (SE) investigates the structures,
