@@ -5,6 +5,10 @@ Mathematical symbols are a short way of writing ideas.
 Many of the ideas are familiar,
 even if the symbols are new.
 
+The examples use wooden pieces from the **Sunny Day Puzzle**
+and the **Zoo Time Puzzle**.
+The name `sunPiece` refers to the wooden piece shaped like the sun.
+
 ## Quick Reference
 
 | Symbol | What it looks like                  | Read as                |
@@ -25,15 +29,21 @@ even if the symbols are new.
 
 **∧** means “and.”
 
-Both statements must be True.
+We can join two statements with “and” to make a new statement.
+
+The combined statement is True exactly when
+**both** individual statements are True.
 
 ```lean
-PieceIsInTheCorrectPosition sun ∧
-PieceIsInTheCorrectPosition house
+IsInTheCorrectPosition sunPiece ∧
+IsInTheCorrectPosition housePiece
 ```
 
-Read this as “The sun is in the correct position
-and the house is in the correct position.”
+Read this as:
+
+“The sun piece is in the correct position”
+**and**
+“The house piece is in the correct position”.
 
 | First statement | Second statement | AND   |
 | --------------- | ---------------- | ----- |
@@ -46,17 +56,24 @@ and the house is in the correct position.”
 
 **∨** means “or.”
 
-At least one statement must be True.
-Both statements may be True.
+We can join two statements with “or” to make a new statement.
+
+The combined statement is True exactly when
+**at least one** of the individual statements is True.
+Both may be True.
 
 ```lean
-PieceIsInTheCorrectPosition sun ∨
-PieceIsInTheCorrectPosition house
+IsInTheCorrectPosition sunPiece ∨
+IsInTheCorrectPosition housePiece
 ```
 
-Read this as “The sun is in the correct position
-or the house is in the correct position,
-or both.”
+Read this as:
+
+“The sun piece is in the correct position”
+**or**
+“The house piece is in the correct position”.
+
+Either statement (or both statements) may be True.
 
 | First statement | Second statement | OR    |
 | --------------- | ---------------- | ----- |
@@ -72,17 +89,14 @@ or both.”
 It looks a little like a minus sign
 with one end bent down.
 
-Read it as “it is not true that.”
+Read this as:
 
-```lean
-¬ PieceIsInTheCorrectPosition sun
-```
+**It is not true that**
+“The sun piece is in the correct position”
 
-Read this as “It is not true that
-the sun is in the correct position.”
+We could also say:
 
-We could also say
-“The sun is not in the correct position.”
+“The sun piece is **not** in the correct position.”
 
 This is called negation.
 
@@ -94,27 +108,31 @@ This is called negation.
 What happens if we negate a statement twice?
 
 ```lean
-¬ ¬ PieceIsInTheCorrectPosition sun
+¬ ¬ IsInTheCorrectPosition sunPiece
 ```
 
-Read this as “It is not true that
-the sun is not in the correct position.”
+Read this as:
 
-Try saying that aloud!
+“It is **not** true that
+the sun piece is **not** in the correct position.”
+
+Which is the same as:
+
+"The sun piece **is** in the correct position".
 
 ## For All
 
 **∀** looks like an upside-down A, for All.
 
-Read it as “for all” or “for every.”
+Read it as “for all”.
 
 ```lean
 ∀ piece ∈ puzzle.pieces,
-  PieceIsInTheCorrectPosition piece
+  IsInTheCorrectPosition piece
 ```
 
-Read this as “For every piece belonging to the puzzle,
-that piece is in the correct position.”
+Read this as “For **all** pieces in the puzzle's pieces
+the piece is in the correct position.”
 
 One piece out of place is enough
 to make this statement False.
@@ -127,14 +145,13 @@ Read it as “there exists at least one.”
 
 ```lean
 ∃ piece ∈ puzzle.pieces,
-  ¬ PieceIsInTheCorrectPosition piece
+  ¬ IsInTheCorrectPosition piece
 ```
 
-Read this as “There exists at least one piece
-belonging to the puzzle
+Read this as “There exists (at least one) piece in the puzzle's pieces
 that is not in the correct position.”
 
-One piece out of place is enough
+**At least one piece out of place** is enough
 to make this statement True.
 
 There could be more than one.
@@ -147,18 +164,18 @@ Read it as “is an element of,”
 “belongs to,” or simply “is in.”
 
 ```lean
-sun ∈ sunnyDay.pieces
+sunPiece ∈ sunnyDayPuzzle.pieces
 ```
 
-Read this as “The sun belongs to
+Read this as “The sun piece belongs to
 the Sunny Day Puzzle's collection of pieces.”
 
 Notice that two different questions are possible.
 
-- Does the sun belong to the puzzle?
-- Is the sun in the correct position?
+- Does the sun piece belong to the puzzle?
+- Is the sun piece in the correct position?
 
-The sun can belong to the puzzle
+The sun piece can belong to the puzzle
 even when it is sitting on the table.
 
 ## Is Not an Element Of
@@ -168,10 +185,10 @@ even when it is sitting on the table.
 The slash changes the meaning of the membership symbol.
 
 ```lean
-sun ∉ zooTime.pieces
+sunPiece ∉ zooTimePuzzle.pieces
 ```
 
-Read this as “The sun does not belong to
+Read this as “The sun piece does not belong to
 the Zoo Time Puzzle's collection of pieces.”
 
 ## Implies
@@ -183,15 +200,15 @@ read it as “implies” or “if ... then ...”
 
 ```lean
 SunnyDayPuzzleIsComplete →
-  PieceIsInTheCorrectPosition sun
+  IsInTheCorrectPosition sunPiece
 ```
 
 Read this as “If the Sunny Day Puzzle is complete,
-then the sun is in the correct position.”
+then the sun piece is in the correct position.”
 
 Does it work in the other direction?
 
-If the sun is in the correct position,
+If the sun piece is in the correct position,
 does that guarantee that the puzzle is complete?
 
 What about the other pieces?
@@ -204,8 +221,8 @@ Read it as “exactly when”
 or “if and only if.”
 
 ```lean
-IsComplete sunnyDay ↔
-  ¬ AtLeastOnePieceIsOut sunnyDay
+IsComplete sunnyDayPuzzle ↔
+  ¬ AtLeastOnePieceIsOut sunnyDayPuzzle
 ```
 
 Read this as “The Sunny Day Puzzle is complete
@@ -268,7 +285,7 @@ You can also copy and paste the symbols.
 
 Would you like to see these ideas in action?
 
-Explore [SE Explore: Puzzles ↗](https://structural-explainability.github.io/se-explore-jigsaw/){ target="_blank" rel="noopener" }
+Explore [SE Explore: Puzzles ↗](https://structural-explainability.github.io/se-explore-jigsaw/){ target="\_blank" rel="noopener" }
 using interactive wooden board puzzles.
 
 Take pieces out, put them back,
