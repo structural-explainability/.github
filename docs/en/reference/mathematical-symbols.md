@@ -21,7 +21,7 @@ The name `sunPiece` refers to the wooden piece shaped like the sun.
 | `∈`    | A rounded E                         | “is an element of”     |
 | `∉`    | An element symbol with a slash      | “is not an element of” |
 | `→`    | An arrow pointing to the right      | “implies”              |
-| `↔`    | An arrow pointing both ways         | “exactly when”         |
+| `↔`    | An arrow pointing both ways         | “if and only if”       |
 | `=`    | Two parallel lines                  | “is equal to”          |
 | `≠`    | An equal sign with a slash          | “is not equal to”      |
 
@@ -91,7 +91,7 @@ with one end bent down.
 
 Read this as:
 
-**It is not true that**
+**It is not the case that**
 “The sun piece is in the correct position”
 
 We could also say:
@@ -113,7 +113,7 @@ What happens if we negate a statement twice?
 
 Read this as:
 
-“It is **not** true that
+“It is **not** the case that
 the sun piece is **not** in the correct position.”
 
 Which is the same as:
@@ -131,7 +131,7 @@ Read it as “for all”.
   IsInTheCorrectPosition piece
 ```
 
-Read this as “For **all** pieces in the puzzle's pieces
+Read this as “For **all** pieces in the puzzle's collection of pieces,
 the piece is in the correct position.”
 
 One piece out of place is enough
@@ -148,7 +148,7 @@ Read it as “there exists at least one.”
   ¬ IsInTheCorrectPosition piece
 ```
 
-Read this as “There exists (at least one) piece in the puzzle's pieces
+Read this as “There exists (at least one) piece in the puzzle's collection of pieces
 that is not in the correct position.”
 
 **At least one piece out of place** is enough
@@ -213,12 +213,11 @@ does that guarantee that the puzzle is complete?
 
 What about the other pieces?
 
-## Exactly When
+## If and Only If
 
 **↔** is an arrow pointing in both directions.
 
-Read it as “exactly when”
-or “if and only if.”
+Read it as “if and only if.”
 
 ```lean
 IsComplete sunnyDayPuzzle ↔
@@ -226,7 +225,7 @@ IsComplete sunnyDayPuzzle ↔
 ```
 
 Read this as “The Sunny Day Puzzle is complete
-exactly when it is not true
+if and only if it is not the case
 that at least one piece is out.”
 
 We can reason in both directions.

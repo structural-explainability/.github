@@ -11,6 +11,10 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ## [Unreleased]
 
+---
+
+## [0.4.0] - 2026-12-24
+
 ### Added
 
 - Organization-wide research charter supporting multiple research directions.
@@ -100,34 +104,25 @@ Follow these steps exactly when creating a new release.
 
 ### Task 2. Set up and Validate
 
-1. Update GitHub Actions and pin all action references to immutable SHAs.
-2. Audit the resulting GitHub configuration for security findings.
-   1. Some suppressed is still okay
-3. Validate repository metadata.
-4. Lint Markdown.
-5. Synchronize dependencies and build documentation.
-6. Stage changes and run automated checks.
-7. Repeat if changes were made.
-8. Review staged changes.
+Required. Update GitHub Actions and
+pin all action references to specific vx.y.z SHAs.
+Then audit the resulting GitHub configuration
+for security findings.
+Informational/ignored and some suppressed are fine.
 
 ```shell
-uvx gha-tools@latest autoupdate --version-strategy=specific --pin=all --write .github/workflows
-
+uvx gha-tools@latest autoupdate --pin=all -s specific --write .github/workflows
 uvx zizmor@latest .github/
+```
 
+Get situated for release.
+On macOS and Linux, the setup command is `bash sit.sh`.
+
+```shell
+./sit.ps1
 uvx cffconvert --validate
+uvx --with packaging validate-pyproject pyproject.toml
 uvx se-manifest-schema validate-manifest --strict
-
-npx markdownlint-cli2 --fix
-
-uv lock --upgrade
-uv sync
-uv run zensical build
-
-git add .
-uvx prek run --all-files
-git add .
-uvx prek run --all-files
 ```
 
 Review all generated and modified files before committing.
@@ -160,7 +155,8 @@ git push origin :refs/tags/vX.Y.Z
 
 ## Links
 
-[Unreleased]: https://github.com/structural-explainability/.github/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/structural-explainability/.github/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/structural-explainability/.github/releases/tag/v0.4.0
 [0.3.0]: https://github.com/structural-explainability/.github/releases/tag/v0.3.0
 [0.2.0]: https://github.com/structural-explainability/.github/releases/tag/v0.2.0
 [0.1.0]: https://github.com/structural-explainability/.github/releases/tag/v0.1.0
