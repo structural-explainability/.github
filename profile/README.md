@@ -22,14 +22,18 @@
 
 ## Explore and Learn
 
-Investigate **formal reasoning** through familiar examples,
-interactive explorations, and shared references.
+Investigate structural reasoning, identity, correspondence,
+and evidence through interactive explorations and shared references.
 
-No prior experience with programming or formal logic needed.
+| Resource                                                                              | Repository                                                                          | Purpose                                                                                                                                                 |
+| ------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [SE Explore: Puzzles](https://structural-explainability.github.io/se-explore-jigsaw/) | [se-explore-jigsaw](https://github.com/structural-explainability/se-explore-jigsaw) | Investigate definitions, identity, completeness, and logical reasoning using interactive puzzles.                                                       |
+| [SE Explore: SBOM](https://structural-explainability.github.io/se-explore-sbom/)      | [se-explore-sbom](https://github.com/structural-explainability/se-explore-sbom)     | Investigate component correspondence, structural relationships, evidence, and the consequences of assumptions in software bill of materials conversion. |
+
+### Learning Resources
 
 | Resource                                                                                                                         | Purpose                                                                                    |
 | -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| [SE Explore: Puzzles](https://structural-explainability.github.io/se-explore-jigsaw/)                                            | Investigate definitions, predictions, and logical reasoning using interactive puzzles.     |
 | [Reading Lean](https://github.com/structural-explainability/.github/blob/main/docs/en/reference/reading-lean.md)                 | Learn to read mathematical statements and definitions in Lean, one part at a time.         |
 | [Mathematical Symbols](https://github.com/structural-explainability/.github/blob/main/docs/en/reference/mathematical-symbols.md) | Discover what mathematical symbols mean, how to remember them, and how to read them aloud. |
 
@@ -147,13 +151,6 @@ of literature across research domains.
 [SE Bibliography](https://github.com/structural-explainability/se-bibliography)
 provides reusable, domain-independent tools for bibliography analysis,
 interactive visualization, relationship networks, and knowledge discovery.
-
-| Bibliography                                                                                                    | Focus                                                                        | Repository                                                                             |
-| --------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| [⭐se-bibliography-math-ops](https://structural-explainability.github.io/se-bibliography-math-ops/)             | Mathematical reasoning, abstraction, composition, and cross-domain reuse     | [Source](https://github.com/structural-explainability/se-bibliography-math-ops)        |
-| [se-bibliography-cs-professional](https://structural-explainability.github.io/se-bibliography-cs-professional/) | Authentic learning, professional computing practices, and reproducibility    | [Source](https://github.com/structural-explainability/se-bibliography-cs-professional) |
-| [se-bibliography-cs-security](https://structural-explainability.github.io/se-bibliography-cs-security/)         | Secure software development, supply chain assurance, and computing education | [Source](https://github.com/structural-explainability/se-bibliography-cs-security)     |
-
 Each collection is independently maintained and curated for a specific scope.
 Analysis tooling does not modify source bibliographies.
 
@@ -175,17 +172,23 @@ Compatibility with corresponding Mathlib definitions and operations is verified 
 - **Repository:** [mathlib-mini/mathlib-mini](https://github.com/mathlib-mini/mathlib-mini)
 - **Documentation:** [Mathlib Mini](https://mathlib-mini.github.io/mathlib-mini/)
 
+Legend: Current research focus:
+
+- ⭐⭐ Primary investigation
+- ⭐ Active supporting theory
+- Unmarked: maintained and available for ongoing investigation
+
 ### Independent Theories
 
 Independent (leaf) theories require no other SE theory repository.
 Deps indicates a direct dependency on MM=MathlibMini or "-" for none.
 
-| Deps | Repository                                                                                                          | Role in Structural Explainability                                                                                                                  |
-| ---- | ------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| -    | [se-theory-transformation](https://github.com/structural-explainability/se-theory-transformation)                   | Structural transformation vocabulary, operators, and intrinsic change semantics.                                                                   |
-| MM   | [se-theory-neutral-substrate](https://github.com/structural-explainability/se-theory-neutral-substrate)             | Neutral structural and referential foundations, admissibility, and interpretive boundaries.                                                        |
-| MM   | [se-theory-persistence](https://github.com/structural-explainability/se-theory-persistence)                         | Identity survival and breakage under change, and the commitment calculus (consistency, required, forbidden, undetermined) other theories build on. |
-| MM   | [se-theory-structural-assurability](https://github.com/structural-explainability/se-theory-structural-assurability) | Claim-relative evidentiary capabilities, observational limits, and conditions for resolving or failing to resolve claims about systems.            |
+| Deps | Repository                                                                                                              | Role in Structural Explainability                                                                                                                  |
+| ---- | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| -    | ⭐[se-theory-transformation](https://github.com/structural-explainability/se-theory-transformation)                     | Structural transformation vocabulary, operators, and intrinsic change semantics.                                                                   |
+| MM   | [se-theory-neutral-substrate](https://github.com/structural-explainability/se-theory-neutral-substrate)                 | Neutral structural and referential foundations, admissibility, and interpretive boundaries.                                                        |
+| MM   | ⭐⭐[se-theory-persistence](https://github.com/structural-explainability/se-theory-persistence)                         | Identity survival and breakage under change, and the commitment calculus (consistency, required, forbidden, undetermined) other theories build on. |
+| MM   | ⭐⭐[se-theory-structural-assurability](https://github.com/structural-explainability/se-theory-structural-assurability) | Claim-relative evidentiary capabilities, observational limits, and conditions for resolving or failing to resolve claims about systems.            |
 
 ### Dependent and Integrative Theories
 
@@ -198,16 +201,16 @@ sem: identifies additional required semantic dependencies
 declared in SE_MANIFEST.toml,
 opt: identifies optional semantic dependencies.
 
-| Deps          | Repository                                                                                                                | Role in Structural Explainability                                                                                           |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| MM+NS         | [se-theory-common-ground](https://github.com/structural-explainability/se-theory-common-ground)                           | Conditions under which a bounded referential fragment is compatible with a class of interpretive frameworks.                |
-| MM+NS+PS      | [se-theory-individuation](https://github.com/structural-explainability/se-theory-individuation)                           | Conditions under which a presentation picks out one whole, and same-unit and distinct-unit judgments between presentations. |
-| NS+PS sem:IND | [se-theory-coreference](https://github.com/structural-explainability/se-theory-coreference)                               | Context-indexed co-reference judgments, the identity they generate, and the distinct-commitments kept separate from them.   |
-| PS+TR         | [se-theory-transformation-persistence](https://github.com/structural-explainability/se-theory-transformation-persistence) | Connections between transformation classifications and persistence semantics.                                               |
-| NS+PS         | [se-theory-identity-regimes](https://github.com/structural-explainability/se-theory-identity-regimes)                     | Regime-relative identity criteria and their relationships to transformations.                                               |
-| PS            | [se-theory-operational-identity](https://github.com/structural-explainability/se-theory-operational-identity)             | Relationships between declared identity semantics and identity behavior induced by implementations.                         |
-| opt:NS,TR     | [se-theory-interpretive-kernel](https://github.com/structural-explainability/se-theory-interpretive-kernel)               | Equivalence relationships and interpretation across distinct carriers.                                                      |
-| NS+IR         | [se-theory-structural-explainability](https://github.com/structural-explainability/se-theory-structural-explainability)   | Integration of foundational SE concepts and their structural relationships.                                                 |
+| Deps          | Repository                                                                                                                  | Role in Structural Explainability                                                                                           |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| MM+NS         | [se-theory-common-ground](https://github.com/structural-explainability/se-theory-common-ground)                             | Conditions under which a bounded referential fragment is compatible with a class of interpretive frameworks.                |
+| MM+NS+PS      | ⭐⭐[se-theory-individuation](https://github.com/structural-explainability/se-theory-individuation)                         | Conditions under which a presentation picks out one whole, and same-unit and distinct-unit judgments between presentations. |
+| NS+PS sem:IND | ⭐⭐[se-theory-coreference](https://github.com/structural-explainability/se-theory-coreference)                             | Context-indexed co-reference judgments, the identity they generate, and the distinct-commitments kept separate from them.   |
+| PS+TR         | ⭐[se-theory-transformation-persistence](https://github.com/structural-explainability/se-theory-transformation-persistence) | Connections between transformation classifications and persistence semantics.                                               |
+| NS+PS         | [se-theory-identity-regimes](https://github.com/structural-explainability/se-theory-identity-regimes)                       | Regime-relative identity criteria and their relationships to transformations (ongoing development).                         |
+| PS            | ⭐[se-theory-operational-identity](https://github.com/structural-explainability/se-theory-operational-identity)             | Relationships between declared identity semantics and identity behavior induced by implementations.                         |
+| opt:NS,TR     | ⭐[se-theory-interpretive-kernel](https://github.com/structural-explainability/se-theory-interpretive-kernel)               | Equivalence relationships and interpretation across distinct carriers.                                                      |
+| NS+IR         | [se-theory-structural-explainability](https://github.com/structural-explainability/se-theory-structural-explainability)     | Integration of foundational SE concepts and their structural relationships.                                                 |
 
 ### Theory Infrastructure
 
