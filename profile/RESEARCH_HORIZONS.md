@@ -255,6 +255,12 @@ What makes an explanation useful, examinable, and defensible?
   to recognize from a formal representation alone?
 - Can explanations remain useful across audiences with different
   backgrounds and objectives?
+- How can source-linked mathematical readings support navigation
+  through definitions, types, assumptions, and theorems?
+- Can interactive investigations reveal why a formal definition
+  accepts or excludes a particular situation?
+- Which structural reasoning mechanisms can be embodied in
+  reusable, cross-domain illuminators?
 
 Related work:
 
@@ -293,16 +299,18 @@ Related work:
 
 Which findings generalize across independently developed systems?
 
-| Domain                   | Initial investigation opportunities                                 |
-| ------------------------ | ------------------------------------------------------------------- |
-| Software                 | Component correspondence, dependency changes, and SBOM conversion   |
-| Cryptographic migration  | Preservation of declared evidence and security-relevant judgments   |
-| Data                     | Entity resolution, schema changes, units, and transformations       |
-| Models                   | Model identity, lineage, behavior, and replacement                  |
-| Mathematics              | Theorem correspondence, mechanisms, proofs, and reuse               |
-| Knowledge representation | Ontologies, mappings, interpretation, and semantic interoperability |
-| Scientific research      | Evidence, revisions, provenance, and dependent conclusions          |
-| SE ecosystem             | Repository identity, evolving contracts, and scientific continuity  |
+| Domain                   | Initial investigation opportunities                                             |
+| ------------------------ | ------------------------------------------------------------------------------- |
+| Software                 | Component correspondence, dependency changes, and SBOM conversion               |
+| Cryptographic migration  | Preservation of declared evidence and security-relevant judgments               |
+| Data                     | Entity resolution, schema changes, units, and transformations                   |
+| Models                   | Model identity, lineage, behavior, and replacement                              |
+| Mathematics              | Theorem correspondence, mechanisms, proofs, and reuse                           |
+| Knowledge representation | Ontologies, mappings, interpretation, and semantic interoperability             |
+| Scientific research      | Evidence, revisions, provenance, and dependent conclusions                      |
+| SE ecosystem             | Repository identity, evolving contracts, and scientific continuity              |
+| Puzzles                  | Individuation, connectivity, completeness, orientation, and partial observation |
+| Energy systems           | Claim settlement and decision sensitivity under uncertain future conditions     |
 
 Questions include:
 

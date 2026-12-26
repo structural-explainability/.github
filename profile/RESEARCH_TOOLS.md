@@ -23,6 +23,12 @@ Official links provide access to external documentation.
 | --------------------------------------- | -------------------------------------------------------- | -------------------------------------- | ---------------- |
 | [Lean](../docs/en/tools/proofs/lean.md) | [Reference](https://lean-lang.org/doc/reference/latest/) | Definitions, theorems, verified proofs | Formal authority |
 
+## Formal Reading Tools
+
+| Tool                                                                       | Documentation                                                                  | Produces                                            | Role                 |
+| -------------------------------------------------------------------------- | ------------------------------------------------------------------------------ | --------------------------------------------------- | -------------------- |
+| [Leanguish](https://github.com/structural-explainability/se-leanguish-kit) | [Documentation](https://structural-explainability.github.io/se-leanguish-kit/) | Source-linked English readings of Lean declarations | Mathematical reading |
+
 ## Logic Programming Tools
 
 | Tool                                                   | Official                                            | Produces                                   | Role                |
@@ -31,13 +37,14 @@ Official links provide access to external documentation.
 
 ## Research Questions
 
-| Tool     | Representative question                                      |
-| -------- | ------------------------------------------------------------ |
-| Z3       | Can these commitments be satisfied simultaneously?           |
-| Alloy    | Does a structure exist that violates this assertion?         |
-| Refinery | Which completions of this partial structure remain possible? |
-| Lean     | What follows necessarily from the stated assumptions?        |
-| Datalog  | What follows from these facts and derivation rules?          |
+| Tool      | Representative question                                      |
+| --------- | ------------------------------------------------------------ |
+| Z3        | Can these commitments be satisfied simultaneously?           |
+| Alloy     | Does a structure exist that violates this assertion?         |
+| Refinery  | Which completions of this partial structure remain possible? |
+| Lean      | What follows necessarily from the stated assumptions?        |
+| Leanguish | What does this formal mathematical statement mean?           |
+| Datalog   | What follows from these facts and derivation rules?          |
 
 ## Scope and Purpose
 
@@ -78,6 +85,22 @@ theorems, and machine-checked proofs.
 
 Lean source files remain authoritative for SE formal theory semantics.
 
+### Leanguish
+
+**Leanguish** generates structured English readings from
+supported Lean expressions and declarations.
+
+Readings preserve correspondence with the formal source.
+Readers may inspect referenced definitions and types to
+develop their understanding of a mathematical statement.
+
+A reading communicates meaning.
+It does not establish truth, prove a theorem,
+or independently validate scientific assumptions.
+
+Human-maintained descriptions, generated readings,
+and interpretive explanations remain distinguishable.
+
 ### Datalog
 
 Datalog represents facts and rules and derives
@@ -104,18 +127,18 @@ the Lean theories they investigate.
 
 ### Theory Repositories
 
-| Location                          | Purpose                                       |
-| --------------------------------- | --------------------------------------------- |
-| `SE/`                             | Authoritative Lean theory sources             |
-| `src/<package>/`                  | Python package: reusable implementations      |
-| `src/<package>/models/z3/`        | Z3Py and SMT-LIB models                       |
-| `src/<package>/models/alloy/`     | Alloy models                                  |
-| `src/<package>/models/refinery/`  | Refinery models                               |
-| `src/<package>/models/datalog/`   | Datalog programs                              |
-| `tests/`                          | Automated tests                               |
-| `reference/`                      | Theory reference specifications               |
-| `refs/`                           | Research literature                           |
-| `refs/models/`                    | Model-associated research literature          |
+| Location                         | Purpose                                  |
+| -------------------------------- | ---------------------------------------- |
+| `SE/`                            | Authoritative Lean theory sources        |
+| `src/<package>/`                 | Python package: reusable implementations |
+| `src/<package>/models/z3/`       | Z3Py and SMT-LIB models                  |
+| `src/<package>/models/alloy/`    | Alloy models                             |
+| `src/<package>/models/refinery/` | Refinery models                          |
+| `src/<package>/models/datalog/`  | Datalog programs                         |
+| `tests/`                         | Automated tests                          |
+| `reference/`                     | Theory reference specifications          |
+| `refs/`                          | Research literature                      |
+| `refs/models/`                   | Model-associated research literature     |
 
 Code lives under `src/`.
 `<package>` is the repository's Python package name,

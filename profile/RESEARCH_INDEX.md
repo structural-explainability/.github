@@ -113,6 +113,9 @@ and judged to persist across change?
 | Policy evaluation                                 | [Policy Evaluation](../docs/en/research/identity.md#16-policy-evaluation)                                           |
 | Executable identity criteria and operations       | [se-identity-ops](https://github.com/structural-explainability/se-identity-ops)                                     |
 | Individuation comparison                          | [se-pilot-individuation-comparison](https://github.com/structural-explainability/se-pilot-individuation-comparison) |
+| Whole formation and connectivity                  | [Individuation Theory](https://github.com/structural-explainability/se-theory-individuation)                        |
+| Identity commitments and persistence              | [Persistence Theory](https://github.com/structural-explainability/se-theory-persistence)                            |
+| Context-relative co-reference                     | [Coreference Theory](https://github.com/structural-explainability/se-theory-coreference)                            |
 
 ## 6. Mapping and Correspondence
 
@@ -148,35 +151,41 @@ recur across mathematical developments?
 | Reference graph interpretation                      | [Reading Reference Graphs](https://github.com/structural-explainability/se-math-ops/blob/main/docs/en/methodology.md#reading-reference-graphs)                |
 | Existing cross-library research                     | [Prior Work](https://github.com/structural-explainability/se-math-ops/blob/main/docs/en/methodology.md#prior-work-on-comparing-formal-libraries)              |
 | Investigation within shared foundations             | [Math Ops Development Cases](../docs/en/research/foundations.md#math-ops)                                                                                     |
+| Comparing mathematical proofs across libraries      | [Math Ops Interactive Investigations](https://structural-explainability.github.io/se-math-ops/en/explore/basel/)                                              |
 
 ## 8. Formal Theory and Verification
 
 Which mathematical structures, assumptions, and formal results
 support the research?
 
-| Subject                                | Location                                                                                                          |
-| -------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Foundational and related theories      | [Theory Overview](README.md#foundational-and-related-theory)                                                      |
-| Independent theories                   | [Independent Theories](README.md#independent-theories)                                                            |
-| Dependent and integrative theories     | [Dependent and Integrative Theories](README.md#dependent-and-integrative-theories)                                |
-| Shared Lean infrastructure             | [Theory Infrastructure](README.md#theory-infrastructure)                                                          |
-| Mathematical and scientific evaluation | [Three Criteria](../docs/en/research/charter.md#three-criteria)                                                   |
-| Executable research and verification   | [Verification and Executable Research](README.md#verification-and-executable-research)                            |
-| Structural assurability investigations | [se-pilot-structural-assurability](https://github.com/structural-explainability/se-pilot-structural-assurability) |
+| Subject                                              | Location                                                                                                                                                                               |
+| ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Foundational and related theories                    | [Theory Overview](README.md#foundational-and-related-theory)                                                                                                                           |
+| Independent theories                                 | [Independent Theories](README.md#independent-theories)                                                                                                                                 |
+| Dependent and integrative theories                   | [Dependent and Integrative Theories](README.md#dependent-and-integrative-theories)                                                                                                     |
+| Shared Lean infrastructure                           | [Theory Infrastructure](README.md#theory-infrastructure)                                                                                                                               |
+| Mathematical and scientific evaluation               | [Three Criteria](../docs/en/research/charter.md#three-criteria)                                                                                                                        |
+| Executable research and verification                 | [Verification and Executable Research](README.md#verification-and-executable-research)                                                                                                 |
+| Structural assurability investigations               | [se-pilot-structural-assurability](https://github.com/structural-explainability/se-pilot-structural-assurability)                                                                      |
+| Source-linked English readings of formal mathematics | [Leanguish Kit](https://github.com/structural-explainability/se-leanguish-kit)                                                                                                         |
+| Reading individual SE theories                       | [Foundational and Related Theory](README.md#foundational-and-related-theory)                                                                                                           |
+| Claim settlement and observational limitations       | [Structural Assurability: Settlement](https://github.com/structural-explainability/se-theory-structural-assurability/blob/main/SE/StructuralAssurability/Layer30_Core/Settlement.lean) |
+| Interactive investigations of formal reasoning       | [Jigsaw Puzzle Explorer](https://structural-explainability.github.io/se-explore-jigsaw/en/)                                                                                            |
 
 ## 9. Empirical Investigations and Application Domains
 
 Where have research questions been investigated in concrete systems?
 
-| Subject                                     | Location                                                                                                                             |
-| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| Research pilots                             | [Research Pilots](README.md#research-pilots)                                                                                         |
-| Software supply chain and SBOM preservation | [Software Supply Chain Pilot](https://github.com/structural-explainability/se-pilot-identity-preservation-supply-chain-software)     |
-| Cryptographic migration                     | [Cryptographic Migration Pilot](https://github.com/structural-explainability/se-pilot-identity-preservation-cryptographic-migration) |
-| Identity-relevant operations across domains | [IdentityOps](https://github.com/structural-explainability/se-identity-ops)                                                          |
-| Transition from the original SBOM pilot     | [Transition from the Original SBOM Pilot](../docs/en/research/identity.md#21-transition-from-the-original-sbom-pilot)                |
-| Proposed next SBOM investigation            | [Next Empirical Investigation](../docs/en/research/identity.md#22-next-empirical-investigation)                                      |
-| Additional application domains              | [Application Domains](../docs/en/research/identity.md#19-application-domains)                                                        |
+| Subject                                                          | Location                                                                                                                             |
+| ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Research pilots                                                  | [Research Pilots](README.md#research-pilots)                                                                                         |
+| Software supply chain and SBOM preservation                      | [Software Supply Chain Pilot](https://github.com/structural-explainability/se-pilot-identity-preservation-supply-chain-software)     |
+| Cryptographic migration                                          | [Cryptographic Migration Pilot](https://github.com/structural-explainability/se-pilot-identity-preservation-cryptographic-migration) |
+| Identity-relevant operations across domains                      | [IdentityOps](https://github.com/structural-explainability/se-identity-ops)                                                          |
+| Transition from the original SBOM pilot                          | [Transition from the Original SBOM Pilot](../docs/en/research/identity.md#21-transition-from-the-original-sbom-pilot)                |
+| Proposed next SBOM investigation                                 | [Next Empirical Investigation](../docs/en/research/identity.md#22-next-empirical-investigation)                                      |
+| Additional application domains                                   | [Application Domains](../docs/en/research/identity.md#19-application-domains)                                                        |
+| Interactive component correspondence and evidence investigations | [SBOM Explorer](https://structural-explainability.github.io/se-explore-sbom/en/)                                                     |
 
 ## 10. Research Infrastructure and Self-Application
 
