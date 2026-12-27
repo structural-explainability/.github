@@ -160,6 +160,8 @@ Lean 4 formalizations of SE concepts, relationships, and mathematical results.
 Each repository owns its definitions, scientific claims, evidence,
 implementation, documentation, and release information.
 
+- [⭐SE Theory Introduction](https://structural-explainability.github.io/se-leanguish-kit/en/introduction/)
+
 ### Mathlib Mini (MM)
 
 [Mathlib Mini](https://github.com/mathlib-mini/mathlib-mini) is a small,
