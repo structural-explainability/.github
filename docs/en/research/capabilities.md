@@ -5,6 +5,7 @@
 This page connects declarations in the Structural Explainability theories
 to the programs that carry them out.
 It was written from the source of each repository on 2026-12-27.
+Capabilities PS-6 and PS-7 were added the same day.
 
 It records what exists.
 It does not authorize new repositories, components, or experiments.
@@ -44,13 +45,12 @@ It is not a proof about either one.
 - Verified procedures decide whether a system's treatment is faithful
   to a declared relation, and whether an identity criterion is coherent
   with an interpretation.
+  They also compute the consistency of recorded commitments
+  and the required, forbidden, or undetermined status of a pair.
   Others decide questions about the fixed list of transformation operators.
-- The required, forbidden, and undetermined statuses of Persistence
-  are computed in Python and in Z3.
-  No Lean program computes them.
-- Continuous integration (CI) never compares the answers of an operational program
-  with those of compiled Lean.
-  The generated Lean vectors for Operational Identity are the nearest case.
+- Continuous integration (CI) compares an operational program with compiled Lean
+  in one place: the pair statuses of IdentityOps.
+  The generated Lean vectors for Operational Identity are not compiled yet.
 - Neutral Substrate and Common Ground have no operational implementation.
 
 ## Capabilities by Theory
@@ -59,13 +59,15 @@ It is not a proof about either one.
 
 ### Persistence
 
-| ID   | Capability                                                  | Declarations                                          | Implementation                                                                                                         | Relationship                 | Support                                                                      | CI  |
-| ---- | ----------------------------------------------------------- | ----------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ---------------------------- | ---------------------------------------------------------------------------- | --- |
-| PS-1 | Status of a pair under recorded commitments                 | `Consistent`, `Required`, `Forbidden`, `Undetermined` | [se-identity-ops](https://github.com/structural-explainability/se-identity-ops): `src/se_identity_ops/relation.py`     | Reimplemented                | Exhaustive test for 3 and 4 items; sampled test for 5 and 6                  | Yes |
-| PS-2 | Meaning of a program that judges, proposes, and applies     | The declarations of PS-1, with `Extend`               | [se-identity-ops](https://github.com/structural-explainability/se-identity-ops): `SE/IdentityOps/Semantics.lean`       | Imported, Persistence v0.6.1 | General proof about the semantics; `status`, `step`, and `run` cannot be run | Yes |
-| PS-3 | Program interpreter with explanations                       | None directly; follows PS-2                           | [se-identity-ops](https://github.com/structural-explainability/se-identity-ops): `src/se_identity_ops/interpreter.py`  | Reimplemented                | Sampled test; exhaustive test end to end for 3 items                         | Yes |
-| PS-4 | Status by satisfiability, with an optional limit on classes | The declarations of PS-1, with `AdmitsClasses`        | [se-theory-persistence](https://github.com/structural-explainability/se-theory-persistence): `models/z3/encoding.py`   | Reimplemented                | Bounded model                                                                | Yes |
-| PS-5 | Search for examples and counterexamples                     | Commitment and status declarations                    | [se-theory-persistence](https://github.com/structural-explainability/se-theory-persistence): Alloy and Refinery models | Reimplemented                | Bounded model                                                                | Yes |
+| ID   | Capability                                                         | Declarations                                                              | Implementation                                                                                                         | Relationship                       | Support                                                                               | CI  |
+| ---- | ------------------------------------------------------------------ | ------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ---------------------------------- | ------------------------------------------------------------------------------------- | --- |
+| PS-1 | Status of a pair under recorded commitments                        | `Consistent`, `Required`, `Forbidden`, `Undetermined`                     | [se-identity-ops](https://github.com/structural-explainability/se-identity-ops): `src/se_identity_ops/relation.py`     | Reimplemented                      | Exhaustive test for 3 and 4 items, also against PS-7; sampled test for 5 and 6        | Yes |
+| PS-2 | Meaning of a program that judges, proposes, and applies            | The declarations of PS-1, with `Extend`                                   | [se-identity-ops](https://github.com/structural-explainability/se-identity-ops): `SE/IdentityOps/Semantics.lean`       | Imported, Persistence at `87c41c0` | General proof about the semantics; `step` and `run` cannot be run                     | Yes |
+| PS-3 | Program interpreter with explanations                              | None directly; follows PS-2                                               | [se-identity-ops](https://github.com/structural-explainability/se-identity-ops): `src/se_identity_ops/interpreter.py`  | Reimplemented                      | Sampled test; exhaustive test end to end for 3 items                                  | Yes |
+| PS-4 | Status by satisfiability, with an optional limit on classes        | The declarations of PS-1, with `AdmitsClasses`                            | [se-theory-persistence](https://github.com/structural-explainability/se-theory-persistence): `models/z3/encoding.py`   | Reimplemented                      | Bounded model                                                                         | Yes |
+| PS-5 | Search for examples and counterexamples                            | Commitment and status declarations                                        | [se-theory-persistence](https://github.com/structural-explainability/se-theory-persistence): Alloy and Refinery models | Reimplemented                      | Bounded model                                                                         | Yes |
+| PS-6 | Consistency, and status of a pair, for finite lists of commitments | `consistentCheck`, `requiredCheck`, `forbiddenCheck`, `undeterminedCheck` | [se-theory-persistence](https://github.com/structural-explainability/se-theory-persistence): `Commitment/Finite.lean`  | Lean                               | Verified procedure: `forbiddenCheck_eq_true_iff` and one theorem for each other check | Yes |
+| PS-7 | One status for a pair, including `inconsistent`                    | The checks of PS-6                                                        | [se-identity-ops](https://github.com/structural-explainability/se-identity-ops): `SE/IdentityOps/Finite.lean`          | Imported, PS-6                     | Verified procedure: `statusCheck_eq_status`; compiled and run in tests                | Yes |
 
 ### Operational Identity
 
@@ -213,8 +215,8 @@ Persistence, Structural Assurability, and Transformation Persistence.
 - **Direct and indirect sharing.** SC-3 and SC-6 require a direct shared hash.
   PS-1 also joins items through intermediate items.
   These are different relations, and results should not be exchanged between them.
-- **Older versions.** IdentityOps uses Persistence v0.6.1.
-  Self Similarity uses v0.5.0. The current version is v0.9.0.
+- **Older versions.** Self Similarity uses Persistence v0.5.0.
+  The current version is v0.9.0.
 - **Renamed modules.** OI-4 uses module names from v0.1.0 of OI-2.
   Those modules have since been renamed.
 
@@ -222,7 +224,7 @@ Persistence, Structural Assurability, and Transformation Persistence.
 
 | Result                                                           | Declaration                                                     | What is missing                                |
 | ---------------------------------------------------------------- | --------------------------------------------------------------- | ---------------------------------------------- |
-| Status of a pair, for any finite set of commitments              | `Required`, `Forbidden`, `Undetermined`                         | A verified procedure                           |
+| State after a program that judges, proposes, and applies         | `step`, `run`                                                   | A computable form                              |
 | Whether answering certain questions must settle a pair           | `GuaranteesSettlement`, `guaranteesSettlement_iff_exists_joins` | Any program                                    |
 | Least identifications that a criterion forces                    | `liftRel`, `threshold`                                          | A verified procedure                           |
 | Co-reference statuses in a context                               | `ContextConsistent`                                             | A program beyond the bounded models            |
@@ -235,7 +237,7 @@ Persistence, Structural Assurability, and Transformation Persistence.
 - **Generated equivalence.** PS-1, OI-2, and IK-3 each compute the smallest
   equivalence relation that contains given pairs.
   Persistence owns the definition, `Generated`.
-  One verified procedure there could serve as a reference for all three.
+  PS-6 computes it and could serve as a reference for all three.
 - **Separate implementations have value.** The differential tests in OI-2 and IK-2
   depend on independence. Shared code would remove that support.
 - **Correspondence by shared evidence.** SC-3, SC-5, and SC-6 each contain it.
