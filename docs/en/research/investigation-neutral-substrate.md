@@ -27,8 +27,9 @@ or the relative merits of competing standards or tools.
    is compatible with every framework of that kind.
    The record that also states a verdict is not.
 3. **Consistency alone is not enough to select frameworks.**
-   "Every cited party is right" is a consistent position,
+   Endorsing every cited party is a consistent position,
    and it conflicts with a record of two opposed assertions.
+   It is kept as a counterexample that marks the boundary of the guarantee.
 4. **The preserved SBOM evidence contains no vulnerability statement.**
    Case 1 needs its assertions from another source.
 5. **An identity question comes before the neutrality question.**
@@ -38,17 +39,21 @@ or the relative merits of competing standards or tools.
 6. **The preserved hash policies do not disagree.**
    One supports a correspondence and the other is silent.
    Case 2 needs a party that asserts difference.
+7. **Neutrality and common ground coincide under the foundational restriction.**
+   Neutrality is also the same condition as extension stability,
+   with no further assumption.
+   These connect existing concepts, and no claim of novelty is made.
 
 ## Kinds of Support
 
 These answer different questions.
 One does not stand in for another.
 
-| Kind                                 | Question that it answers                                | Status here                                       |
-| ------------------------------------ | ------------------------------------------------------- | ------------------------------------------------- |
-| Mathematically verified computation  | Does the program's answer follow from the definition?   | None yet; three general statements proved in Lean |
-| Tested implementation conformance    | Does this program agree with an independent one?        | None yet                                          |
-| Scientific justification of criteria | Are these the right statements, frameworks, and claims? | Open; people must supply it, and no test can      |
+| Kind                                 | Question that it answers                                | Status here                                      |
+| ------------------------------------ | ------------------------------------------------------- | ------------------------------------------------ |
+| Mathematically verified computation  | Does the program's answer follow from the definition?   | None yet; five general statements proved in Lean |
+| Tested implementation conformance    | Does this program agree with an independent one?        | None yet                                         |
+| Scientific justification of criteria | Are these the right statements, frameworks, and claims? | Open; people must supply it, and no test can     |
 
 The charter's three criteria still apply.
 The findings above bear on mathematical correctness,
@@ -70,14 +75,14 @@ is neutral, because it does not decide what the supplier said.
 
 ## Conditions
 
-| Condition                                                                 | What a program can check                                                             | What is proved                                                                     | What people must justify                                                                     |
-| ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| Referential fixing: `ReferentialFixing`                                   | The document's hash, one entry at the stated location, and links that resolve        | Nothing about a real record                                                        | That these facts settle what is being discussed                                              |
-| Permitted attribution: `PermittedAttributionProposition`                  | Each assertion names a source document, its hash, a location, and an asserting party | A permitted attribution commits the record to "A asserted this" and not to "this"  | That the document really expresses that party's assertion                                    |
-| Foundational restriction: `FoundationalLayerRestrictedToPermittedClasses` | Each recorded statement is of a permitted kind, or follows from those that are       | With common ground, restriction gives neutrality                                   | That the permitted kinds are the right ones                                                  |
-| Common ground: `ReferentialCommonGround`                                  | Each declared framework is compatible with the record                                | It holds for every framework that is neutral on the record statements              | That frameworks outside that class may be set aside                                          |
-| Contestability: `Contestability`                                          | For each listed contested claim, one admissible framework refutes it                 | Such a framework rules out every design-time guarantee that the claim is invariant | That the list holds every contested claim, and that each refuting framework is well grounded |
-| Extension stability: `ExtensionStability`                                 | The record stays consistent with each declared framework                             | It holds for the whole neutral class, and it implies interpretive non-commitment   | The same class decision as for common ground                                                 |
+| Condition                                                                 | What a program can check                                                             | What is proved                                                                                            | What people must justify                                                                        |
+| ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| Referential fixing: `ReferentialFixing`                                   | The document's hash, one entry at the stated location, and links that resolve        | Nothing about a real record                                                                               | That these facts settle what is being discussed                                                 |
+| Permitted attribution: `PermittedAttributionProposition`                  | Each assertion names a source document, its hash, a location, and an asserting party | A permitted attribution commits the record to "A asserted this" and not to "this"                         | That the document really expresses that party's assertion                                       |
+| Foundational restriction: `FoundationalLayerRestrictedToPermittedClasses` | Each recorded statement is of a permitted kind, or follows from those that are       | Under restriction, neutrality and common ground are equivalent                                            | That the permitted kinds are the right ones                                                     |
+| Common ground: `ReferentialCommonGround`                                  | Each declared framework is compatible with the record                                | It holds for every framework that is neutral on the record statements, and it is necessary for neutrality | How the admissible framework class is described, including frameworks outside the neutral class |
+| Contestability: `Contestability`                                          | For each listed contested claim, one admissible framework refutes it                 | Such a framework rules out every design-time guarantee that the claim is invariant                        | That the list holds every contested claim, and that each refuting framework is well grounded    |
+| Extension stability: `ExtensionStability`                                 | The record stays consistent with each declared framework                             | It holds for the whole neutral class, and it is equivalent to neutrality                                  | The same class decision as for common ground                                                    |
 
 ### Distinctions
 
@@ -92,6 +97,37 @@ is neutral, because it does not decide what the supplier said.
 Checking a list of frameworks shows compatibility with that list.
 It does not show neutrality for frameworks that nobody listed.
 Only the general proof reaches those, and only within its hypotheses.
+
+### Neutrality, Common Ground, and Extension Stability
+
+Neutral Substrate proves that foundational restriction and
+Referential Common Ground together give neutrality.
+The converse also holds: every neutral record satisfies common ground.
+Two equivalences follow:
+
+- **Under the foundational restriction,**
+  a record is neutral exactly when Referential Common Ground holds.
+- **Without further assumptions,**
+  a record is neutral exactly when it is extension stable.
+
+The restriction cannot be dropped from the first.
+In the small model below, the referential part of the record that states a verdict
+is compatible with all 6,561 neutral frameworks.
+The whole record is compatible with 4,374 of them.
+
+The second equivalence states what a program would need to establish:
+the whole record stays consistent with every admissible framework.
+The first helps to explain a result,
+because it traces neutrality to what is referentially fixed.
+
+**The open difficulty is the word "every."**
+A program can check a finite selection of frameworks.
+Compatibility with the entire admissible class needs a general proof,
+and a justified description of that class.
+
+Neither equivalence establishes neutrality by design.
+
+### Design-Time Support
 
 A record format could support neutrality by design.
 If a format admits only record statements that can always hold together,
@@ -217,13 +253,41 @@ Declared frameworks give these results:
 | Relies on B                   | Yes               | Does not apply             | Conflict                |
 | Judges that the claim applies | Yes               | Applies                    | Applies                 |
 | Judges that it does not       | Yes               | Does not apply             | Conflict                |
-| Every cited party is right    | No                | Conflict                   | Conflict                |
+| Endorses every cited party    | No                | Conflict                   | Conflict                |
 | Denies that B asserted it     | No                | Conflict                   | Conflict                |
 
 The same record supports opposite judgments, and the record does not change.
 The last two frameworks show where that stops.
 They are consistent, so consistency alone does not exclude them.
 This agrees with `compatible_bare_iff_valid` in Common Ground.
+
+### Recording, Endorsing, and Establishing
+
+| Activity     | Meaning                                                        | Where it belongs                                                             |
+| ------------ | -------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| Recording    | Stating, with its source, that a party made an assertion.      | The shared record                                                            |
+| Endorsing    | Accepting the asserted proposition under an interpretive rule. | A framework                                                                  |
+| Establishing | Justifying a conclusion using evidence under stated criteria.  | Open; the theory has only an abstract condition that a framework be grounded |
+
+Endorsement is not inherently incompatible with neutrality.
+The model shows where the conflict arises:
+
+| Endorsement rule                             | Only A asserts | Only B asserts | Both assert |
+| -------------------------------------------- | -------------- | -------------- | ----------- |
+| Endorse A only                               | Applies        | Open           | Applies     |
+| Endorse everyone                             | Applies        | Does not apply | Conflict    |
+| Endorse everyone, and A prevails in conflict | Applies        | Does not apply | Applies     |
+
+The first and third rules are neutral frameworks. The second is not.
+It moves from attribution to truth for every party,
+and it has no rule for opposed assertions.
+The record itself makes no such move and stays consistent.
+
+This framework is not declared inadmissible because it prevents the result.
+If it is admissible, the record of both assertions is not neutral
+for a class that contains it.
+A report would state the class for which neutrality holds,
+name this framework as incompatible, and give the reason.
 
 ### Effect of the Foundational Restriction
 
@@ -295,9 +359,8 @@ Each step can stop the next one.
 2. **Find the pair of assertions for Case 1.**
    Both must address the same precisely stated claim.
    Write the results that would count against the obligations first.
-3. **Consider the three Lean statements below for the theories.**
-   The first belongs with Common Ground, which already depends on Neutral Substrate.
-   The other two belong with Neutral Substrate.
+3. **Discuss separately whether the Lean statements below belong in the theories.**
+   This page does not decide it.
 4. **State a finite check in Lean** for `NeutralOn` and for compatibility,
    over a finite list of statements, with a theorem that its answer is correct.
    Persistence's `Commitment/Finite.lean` is the pattern.
@@ -311,17 +374,17 @@ Each step can stop the next one.
 
 ## Prerequisites
 
-| Prerequisite                                                      | Kind of support it serves | State                                                        |
-| ----------------------------------------------------------------- | ------------------------- | ------------------------------------------------------------ |
-| Two documented, opposed judgments of one claim                    | Scientific justification  | Not found in the preserved evidence                          |
-| Evidence that both references concern the same component          | Scientific justification  | Undetermined; may be investigated under a declared criterion |
-| A stated reason for setting aside frameworks that are not neutral | Scientific justification  | Open; Common Ground UM-002                                   |
-| A stated reason for the permitted kinds of statement              | Scientific justification  | Open; Neutral Substrate UM-003                               |
-| General statements in the owning theories                         | Verified computation      | Proofs compile; not yet proposed for release                 |
-| A finite check with a correctness theorem                         | Verified computation      | Does not exist                                               |
-| An independent implementation and comparison                      | Tested conformance        | Does not exist                                               |
-| Independently asserted difference for Case 2                      | Scientific justification  | Not found                                                    |
-| A location for the experiment                                     | None                      | Deferred until requirements are demonstrated                 |
+| Prerequisite                                              | Kind of support it serves | State                                                        |
+| --------------------------------------------------------- | ------------------------- | ------------------------------------------------------------ |
+| Two documented, opposed judgments of one claim            | Scientific justification  | Not found in the preserved evidence                          |
+| Evidence that both references concern the same component  | Scientific justification  | Undetermined; may be investigated under a declared criterion |
+| A justified description of the admissible framework class | Scientific justification  | Open; Common Ground UM-002                                   |
+| A stated reason for the permitted kinds of statement      | Scientific justification  | Open; Neutral Substrate UM-003                               |
+| General statements in the owning theories                 | Verified computation      | Proofs compile; not yet proposed for release                 |
+| A finite check with a correctness theorem                 | Verified computation      | Does not exist                                               |
+| An independent implementation and comparison              | Tested conformance        | Does not exist                                               |
+| Independently asserted difference for Case 2              | Scientific justification  | Not found                                                    |
+| A location for the experiment                             | None                      | Deferred until requirements are demonstrated                 |
 
 The vulnerability matching repository holds public validation fixtures
 and a prospective corpus.
@@ -330,8 +393,8 @@ Neither is proposed here, and the prospective corpus was not opened.
 
 ## Questions for Review
 
-- Should "every cited party is right" be set aside as a framework?
-  If it is reasonable, a record of opposed assertions is not common ground.
+- How should the admissible framework class be described,
+  so that compatibility with all of it can be established?
 - What evidence, beyond matching reference texts, would support correspondence
   between the component occurrences and their use in the product?
   A PURL-based correspondence may be investigated under a declared criterion.
@@ -341,9 +404,9 @@ Neither is proposed here, and the prospective corpus was not opened.
 
 ### General Statements
 
-All three proofs compile with Common Ground v0.2.1, Neutral Substrate v0.13.0,
+All five proofs compile with Common Ground v0.2.1, Neutral Substrate v0.13.0,
 and Lean 4.35.0.
-They use at most Lean's three standard axioms, and the third uses none.
+They use at most Lean's three standard axioms, and two of them use none.
 They are recorded here as evidence and are not part of either theory.
 
 ```lean
@@ -421,17 +484,37 @@ theorem contestability_of_refuted
   exact not_entails_neg_of_frameworkInvariantProposition
     (holds_of_guaranteedAtDesignTime hg) hf hneg
 
+/-- Under the foundational restriction, neutrality is Referential Common Ground. -/
+theorem neutral_iff_commonGround_of_restricted
+    {L : PropositionalLanguage.{u}} {R : ReferentCarriers.{v}}
+    {C : ConsequenceSystem L} {S : SubstrateSystem.{u, v, w} L R}
+    {F : ReferentialFixing L R} {A : SE.NeutralSubstrate.Attribution.AttributionSystem.{u, x} L}
+    {B : SE.NeutralSubstrate.Attribution.AttributionalBasisFixing C A} {s : S.Carrier}
+    {M : FrameworkSystem.{u, y} L.carrier}
+    (hr : FoundationalLayerRestrictedToPermittedClasses C S F A B s) :
+    Neutral C S s M ↔ ReferentialCommonGround C S F A B s M :=
+  ⟨commonGround_of_neutral, neutral_of_restricted_of_commonGround hr⟩
+
+/-- Neutrality is extension stability. -/
+theorem neutral_iff_extensionStability
+    {L : PropositionalLanguage.{u}} {R : ReferentCarriers.{v}}
+    {C : ConsequenceSystem L} {S : SubstrateSystem.{u, v, w} L R} {s : S.Carrier}
+    {M : FrameworkSystem.{u, y} L.carrier} :
+    Neutral C S s M ↔ ExtensionStability C S s M :=
+  ⟨extensionStability_of_neutral, fun h =>
+    neutral_iff.mpr ⟨interpretiveNonCommitment_of_extensionStability h, h⟩⟩
+
 #print axioms neutral_of_neutralOn
 #print axioms commonGround_of_neutral
 #print axioms contestability_of_refuted
+#print axioms neutral_iff_commonGround_of_restricted
+#print axioms neutral_iff_extensionStability
 ```
 
-The second does not need classical propositional logic.
-It shows that every neutral record satisfies Referential Common Ground,
-so common ground is necessary for neutrality.
+Only the first is limited to classical propositional logic.
+The others hold for any consequence system that Neutral Substrate allows.
 
 The first concludes `Neutral`, not `NeutralByDesign`.
-It is stated for classical propositional logic.
 It does not carry over to first-order logic with equality.
 That matters for Case 2, where criteria may use equality.
 
@@ -469,6 +552,23 @@ for name, record in (("attributed", ATTRIBUTED), ("verdict", VERDICT)):
 ENTAILED = [p for p in range(1 << 16) if p & ATTRIBUTED == ATTRIBUTED]
 IN_VOCABULARY = [p for p in ENTAILED if all(p & s in (0, s) for s in RECORD_STATES)]
 print("entailed", len(ENTAILED), "in record vocabulary", len(IN_VOCABULARY))
+
+VERDICT_REFERENTIAL = sum(state for state in RECORD_STATES if state & VERDICT)
+print("verdict, referential part", sum(1 for f in NEUTRAL if f & VERDICT_REFERENTIAL))
+
+RULES = {
+    "endorse A only": lambda c, a, b, q: not a or q,
+    "endorse everyone": lambda c, a, b, q: (not a or q) and (not b or not q),
+    "endorse everyone, A prevails": lambda c, a, b, q: (not a or q) and (not b or a or not q),
+}
+RECORDS = {"only A": (True, True, False), "only B": (True, False, True), "both": (True, True, True)}
+JUDGMENTS = {(): "conflict", (False,): "does not apply", (True,): "applies", (False, True): "open"}
+for name, rule in RULES.items():
+    row = []
+    for label, state in RECORDS.items():
+        claims = tuple(sorted({w[3] for w in WORLDS if w[:3] == state and rule(*w)}))
+        row.append(f"{label}: {JUDGMENTS[claims]}")
+    print(name, "|", ", ".join(row))
 ```
 
 It prints:
@@ -478,6 +578,10 @@ frameworks 65535 neutral 6561
 attributed 49152 6561
 verdict 32768 4374
 entailed 16384 in record vocabulary 128
+verdict, referential part 6561
+endorse A only | only A: applies, only B: open, both: applies
+endorse everyone | only A: applies, only B: does not apply, both: conflict
+endorse everyone, A prevails | only A: applies, only B: does not apply, both: applies
 ```
 
 It has no independent implementation and no correctness theorem.
