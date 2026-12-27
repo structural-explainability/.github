@@ -9,6 +9,12 @@ It was written on 2026-12-27 under the
 It creates no repository and authorizes no experiment.
 No frozen experiment was changed or rerun.
 
+## Scope
+
+This investigation evaluates the structural properties of evidence representations.
+It does not assess the security of any product, the reliability of any vendor,
+or the relative merits of competing standards or tools.
+
 ## Findings
 
 1. **One condition does most of the work.**
@@ -49,13 +55,13 @@ except for findings 4 to 6, which bear on scientific adequacy.
 
 ## Terms
 
-| Term              | Meaning here                                                                                |
-| ----------------- | ------------------------------------------------------------------------------------------- |
-| Record            | The shared foundational representation. It is the same bytes for every party.               |
-| Record statements | What the record can say: which component entry it holds, and which party asserted what.     |
-| Claim             | What the parties judge, such as "CVE-2020-25649 applies to this component in this product." |
-| Framework         | One party's position: its own commitments, combined with the record to reach a judgment.    |
-| Neutral framework | A framework that leaves the record statements open. This is `NeutralOn` in Common Ground.   |
+| Term              | Meaning here                                                                                        |
+| ----------------- | --------------------------------------------------------------------------------------------------- |
+| Record            | The shared foundational representation. It is the same bytes for every party.                       |
+| Record statements | What the record can say: which component entry it holds, and which party asserted what.             |
+| Claim             | What the parties judge, such as "CVE-2020-25649 applies to this component as used in this product." |
+| Framework         | One party's position: its own commitments, combined with the record to reach a judgment.            |
+| Neutral framework | A framework that leaves the record statements open. This is `NeutralOn` in Common Ground.           |
 
 A neutral framework may use the record.
 "If the supplier says that the claim does not apply, then it does not apply"
@@ -95,7 +101,21 @@ That choice is not made here.
 ## Case 1. One Component, Different Judgments
 
 The component is fixed.
-Two parties judge differently whether a vulnerability applies to it.
+Two parties may judge differently whether a vulnerability applies to it.
+The question is one of applicability:
+
+> Does CVE-2020-25649 apply to this component as used in this product?
+
+The record holds each party's answer with its source.
+It gives no answer of its own.
+
+### Source Terminology
+
+Each source's original term is kept.
+CycloneDX includes the term `exploitable`, OpenVEX includes `affected`,
+and CSAF includes `known_affected`.
+Treating such terms as equivalent is itself an interpretation,
+so any mapping between them is recorded with its author and its reason.
 
 ### Evidence
 
@@ -113,6 +133,7 @@ The public statement is therefore an addition, and it is cited rather than copie
 The statement covers CVE-2020-25649.
 Its analysis says `not_affected`, because the vulnerable code is not reachable.
 Its recommendation is to upgrade to 2.10.5.1 or higher.
+The product, `com.example/example-app`, is fictional.
 
 Three limits apply:
 
@@ -122,7 +143,8 @@ Three limits apply:
   The package URL matches and the link does not.
   Fixing the component by package URL is a decision, and it must be recorded as one.
 - **The two parts may not disagree.**
-  "This version contains the flaw" and "the flaw can be exploited in this product"
+  "The vulnerability is reported for this component version" and
+  "the vulnerability applies to the component as used in this product"
   are different claims. Both can hold.
   The case needs two parties who judge the same claim.
 - **It is a published example.**
@@ -264,8 +286,6 @@ Neither is proposed here, and the prospective corpus was not opened.
   If it is reasonable, a record of opposed assertions is not common ground.
 - Is a matching package URL enough to fix the component
   when the document link does not resolve?
-- Which vulnerability claim should Case 1 use:
-  presence of the flaw, or exploitability in the product?
 
 ## Evidence for the Findings
 
