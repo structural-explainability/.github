@@ -123,7 +123,12 @@ There is no operational implementation.
   `neutral_of_neutralOn` covers every framework that is neutral on a vocabulary.
 - The [Neutral Substrate Investigation](investigation-neutral-substrate.md)
   records which conditions a program could check, and what that requires.
-- Structural Explainability declares no definitions or theorems of its own yet.
+- Structural Explainability proves that Persistence and Structural Assurability agree
+  on when answers to sameness queries settle a claim
+  (`guaranteesSettlement_iff_claimResolvedBy`).
+  It also proves which queries resolve an open claim (`claimResolvedBy_iff_exists_joins`).
+  These are [general proofs](https://github.com/structural-explainability/se-theory-structural-explainability/blob/main/SE/StructuralExplainability/PersistenceAssurability.lean),
+  not programs. They are not yet in a release.
 
 ### Structural Assurability
 
