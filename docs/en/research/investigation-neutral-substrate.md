@@ -380,7 +380,7 @@ Each step can stop the next one.
 | Evidence that both references concern the same component  | Scientific justification  | Undetermined; may be investigated under a declared criterion |
 | A justified description of the admissible framework class | Scientific justification  | Open; Common Ground UM-002                                   |
 | A stated reason for the permitted kinds of statement      | Scientific justification  | Open; Neutral Substrate UM-003                               |
-| General statements in the owning theories                 | Verified computation      | Added on 2026-12-27; not yet in a release                    |
+| General statements in the owning theories                 | Verified computation      | In Neutral Substrate v0.14.0 and Common Ground v0.3.0        |
 | A finite check with a correctness theorem                 | Verified computation      | Does not exist                                               |
 | An independent implementation and comparison              | Tested conformance        | Does not exist                                               |
 | Independently asserted difference for Case 2              | Scientific justification  | Not found                                                    |
