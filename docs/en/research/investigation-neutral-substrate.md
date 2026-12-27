@@ -31,9 +31,10 @@ or the relative merits of competing standards or tools.
    and it conflicts with a record of two opposed assertions.
 4. **The preserved SBOM evidence contains no vulnerability statement.**
    Case 1 needs its assertions from another source.
-5. **A shared component must be established, even in the simple case.**
+5. **An identity question comes before the neutrality question.**
    The public statement that accompanies one preserved SBOM
    links to a different SBOM serial number.
+   Whether both refer to the same component is undetermined.
 6. **The preserved hash policies do not disagree.**
    One supports a correspondence and the other is silent.
    Case 2 needs a party that asserts difference.
@@ -100,7 +101,8 @@ That choice is not made here.
 
 ## Case 1. One Component, Different Judgments
 
-The component is fixed.
+The case was planned with a fixed component.
+The evidence does not yet fix it, so identity is the first step.
 Two parties may judge differently whether a vulnerability applies to it.
 The question is one of applicability:
 
@@ -133,15 +135,14 @@ The public statement is therefore an addition, and it is cited rather than copie
 The statement covers CVE-2020-25649.
 Its analysis says `not_affected`, because the vulnerable code is not reachable.
 Its recommendation is to upgrade to 2.10.5.1 or higher.
-The product, `com.example/example-app`, is fictional.
+The product named in the SBOM, `com.example/example-app`, is fictional.
 
 Three limits apply:
 
-- **The link does not resolve.**
+- **The link names another SBOM.**
   The statement refers to SBOM serial number `3e671687-395b-41f5-a30f-a58921a69b79`.
   The SBOM beside it is `5f0f0da9-c03d-47d8-b38d-009e6df67094`.
-  The package URL matches and the link does not.
-  Fixing the component by package URL is a decision, and it must be recorded as one.
+  The next section describes what this leaves open.
 - **The two parts may not disagree.**
   "The vulnerability is reported for this component version" and
   "the vulnerability applies to the component as used in this product"
@@ -150,6 +151,50 @@ Three limits apply:
 - **It is a published example.**
   It was constructed by its authors to illustrate the format.
   It was not constructed for this investigation, and it is not a real dispute.
+
+### Identity Before Neutrality
+
+The statement's `affects` field identifies the component only by a link.
+Its prose names the library and does not say which occurrence it means.
+The link holds an SBOM serial number and an entry reference.
+The entry reference has the spelling of a package URL (PURL).
+The statement has no field declared to contain a PURL, and it records no hash.
+In the SBOM, the same text appears both as the entry reference
+and in the field declared to contain a PURL.
+
+Four things are kept apart:
+
+- The reference texts match.
+- The SBOM serial numbers differ.
+  This does not establish that the components are distinct.
+- A coordinate-based interpretation may support correspondence
+  under stated assumptions.
+- Correspondence between the particular component occurrences,
+  and their use in the product, remains undetermined.
+
+Whether a matching PURL is sufficient depends on what is being identified.
+
+| Intended referent                          | Is a matching PURL sufficient?        | What this evidence offers                                |
+| ------------------------------------------ | ------------------------------------- | -------------------------------------------------------- |
+| Package coordinate                         | Potentially, under a stated criterion | Matching text, read as a PURL                            |
+| Exact binary artifact                      | Not necessarily                       | Hashes in the SBOM, and none in the statement to compare |
+| Particular component occurrence in an SBOM | Not necessarily                       | Different SBOM serial numbers                            |
+| Particular component deployed in a product | Not necessarily                       | Nothing direct                                           |
+
+Two reviewers can then work from the same record with different objectives:
+
+- **Reviewer 1 investigates correspondence by PURL.**
+  The criterion is declared, and every result is conditional on it.
+  Reaching the applicability question also needs a stated premise
+  that connects the coordinate with its use in the product.
+- **Reviewer 2 investigates component matching evidence.**
+  On this evidence, correspondence is undetermined.
+  That is not a finding that the components are different.
+
+The record keeps both references and does not say that they correspond.
+Each criterion belongs to the reviewer who declares it.
+The reviewers are constructed to show the method.
+They are not independent sources that disagree.
 
 ### Small Model
 
@@ -244,36 +289,39 @@ Policies declared by an analyst are not independent systems that disagree.
 
 Each step can stop the next one.
 
-1. **Decide the claim and the pair of assertions for Case 1.**
-   Both must address one precisely stated claim about one component.
+1. **State the identity question for Case 1.**
+   Name the intended referent, the criterion, and its assumptions.
+   Label every result that depends on them as conditional.
+2. **Find the pair of assertions for Case 1.**
+   Both must address the same precisely stated claim.
    Write the results that would count against the obligations first.
-2. **Consider the three Lean statements below for the theories.**
+3. **Consider the three Lean statements below for the theories.**
    The first belongs with Common Ground, which already depends on Neutral Substrate.
    The other two belong with Neutral Substrate.
-3. **State a finite check in Lean** for `NeutralOn` and for compatibility,
+4. **State a finite check in Lean** for `NeutralOn` and for compatibility,
    over a finite list of statements, with a theorem that its answer is correct.
    Persistence's `Commitment/Finite.lean` is the pattern.
-4. **Write an independent program** that reads the record and the frameworks,
+5. **Write an independent program** that reads the record and the frameworks,
    and compare its results with the Lean check.
-5. **Run Case 1** on the preserved SBOM, with adversarial records and frameworks.
-   Include a stated verdict, a missing source, a link that does not resolve,
+6. **Run Case 1** on the preserved SBOM, with adversarial records and frameworks.
+   Include a stated verdict, a missing source, a link that names another SBOM,
    and a framework that is not neutral.
-6. **Ask for domain review** of the claims, attributions, and framework class.
-7. **Return to Case 2** when an independent source asserts that two entries differ.
+7. **Ask for domain review** of the claims, attributions, and framework class.
+8. **Return to Case 2** when an independent source asserts that two entries differ.
 
 ## Prerequisites
 
-| Prerequisite                                                      | Kind of support it serves | State                                        |
-| ----------------------------------------------------------------- | ------------------------- | -------------------------------------------- |
-| Two documented, opposed judgments of one claim                    | Scientific justification  | Not found in the preserved evidence          |
-| A rule for fixing the component when a link does not resolve      | Scientific justification  | Needs a decision                             |
-| A stated reason for setting aside frameworks that are not neutral | Scientific justification  | Open; Common Ground UM-002                   |
-| A stated reason for the permitted kinds of statement              | Scientific justification  | Open; Neutral Substrate UM-003               |
-| General statements in the owning theories                         | Verified computation      | Proofs compile; not yet proposed for release |
-| A finite check with a correctness theorem                         | Verified computation      | Does not exist                               |
-| An independent implementation and comparison                      | Tested conformance        | Does not exist                               |
-| Independently asserted difference for Case 2                      | Scientific justification  | Not found                                    |
-| A location for the experiment                                     | None                      | Deferred until requirements are demonstrated |
+| Prerequisite                                                      | Kind of support it serves | State                                                        |
+| ----------------------------------------------------------------- | ------------------------- | ------------------------------------------------------------ |
+| Two documented, opposed judgments of one claim                    | Scientific justification  | Not found in the preserved evidence                          |
+| Evidence that both references concern the same component          | Scientific justification  | Undetermined; may be investigated under a declared criterion |
+| A stated reason for setting aside frameworks that are not neutral | Scientific justification  | Open; Common Ground UM-002                                   |
+| A stated reason for the permitted kinds of statement              | Scientific justification  | Open; Neutral Substrate UM-003                               |
+| General statements in the owning theories                         | Verified computation      | Proofs compile; not yet proposed for release                 |
+| A finite check with a correctness theorem                         | Verified computation      | Does not exist                                               |
+| An independent implementation and comparison                      | Tested conformance        | Does not exist                                               |
+| Independently asserted difference for Case 2                      | Scientific justification  | Not found                                                    |
+| A location for the experiment                                     | None                      | Deferred until requirements are demonstrated                 |
 
 The vulnerability matching repository holds public validation fixtures
 and a prospective corpus.
@@ -284,8 +332,10 @@ Neither is proposed here, and the prospective corpus was not opened.
 
 - Should "every cited party is right" be set aside as a framework?
   If it is reasonable, a record of opposed assertions is not common ground.
-- Is a matching package URL enough to fix the component
-  when the document link does not resolve?
+- What evidence, beyond matching reference texts, would support correspondence
+  between the component occurrences and their use in the product?
+  A PURL-based correspondence may be investigated under a declared criterion.
+  This does not decide that the correspondence holds.
 
 ## Evidence for the Findings
 
