@@ -11,6 +11,12 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ## [Unreleased]
 
+### Added
+
+- Operational capability map connecting theory declarations with the programs
+  that carry them out, and the kind of support that each one has.
+- Research Index entry for the capability map.
+
 ---
 
 ## [0.4.0] - 2026-12-24
