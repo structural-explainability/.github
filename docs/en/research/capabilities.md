@@ -127,8 +127,13 @@ There is no operational implementation.
   on when answers to sameness queries settle a claim
   (`guaranteesSettlement_iff_claimResolvedBy`).
   It also proves which queries resolve an open claim (`claimResolvedBy_iff_exists_joins`).
-  These are [general proofs](https://github.com/structural-explainability/se-theory-structural-explainability/blob/main/SE/StructuralExplainability/PersistenceAssurability.lean),
-  not programs. They are not yet in a release.
+- It proves the same agreement for Operational Identity's judgments from observed values.
+  Looking at the values of any chosen records is guaranteed to resolve sameness
+  exactly when the commitments do not leave it undetermined
+  (`claimResolvedBy_values_iff_not_undetermined`).
+- These are general proofs, not programs, in Structural Explainability v0.5.0:
+  [Persistence](https://github.com/structural-explainability/se-theory-structural-explainability/blob/main/SE/StructuralExplainability/PersistenceAssurability.lean) and
+  [Operational Identity](https://github.com/structural-explainability/se-theory-structural-explainability/blob/main/SE/StructuralExplainability/OperationalIdentityAssurability.lean).
 
 ### Structural Assurability
 
