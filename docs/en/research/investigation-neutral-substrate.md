@@ -21,7 +21,7 @@ or the relative merits of competing standards or tools.
    If the record's statements are consistent, and every framework leaves
    the record's own statements open, then the record is neutral
    for all of those frameworks.
-   Lean accepts a proof of this. It is not yet part of a theory.
+   This is proved in Common Ground as `neutral_of_neutralOn`.
 2. **Keeping the verdict out of the record matters.**
    In a small exhaustive model, the record that says who asserted what
    is compatible with every framework of that kind.
@@ -51,7 +51,7 @@ One does not stand in for another.
 
 | Kind                                 | Question that it answers                                | Status here                                      |
 | ------------------------------------ | ------------------------------------------------------- | ------------------------------------------------ |
-| Mathematically verified computation  | Does the program's answer follow from the definition?   | None yet; five general statements proved in Lean |
+| Mathematically verified computation  | Does the program's answer follow from the definition?   | None yet; five general statements proved in the theories |
 | Tested implementation conformance    | Does this program agree with an independent one?        | None yet                                         |
 | Scientific justification of criteria | Are these the right statements, frameworks, and claims? | Open; people must supply it, and no test can     |
 
@@ -359,8 +359,8 @@ Each step can stop the next one.
 2. **Find the pair of assertions for Case 1.**
    Both must address the same precisely stated claim.
    Write the results that would count against the obligations first.
-3. **Discuss separately whether the Lean statements below belong in the theories.**
-   This page does not decide it.
+3. **Record the general statements in the owning theories.**
+   This is done; they are listed below.
 4. **State a finite check in Lean** for `NeutralOn` and for compatibility,
    over a finite list of statements, with a theorem that its answer is correct.
    Persistence's `Commitment/Finite.lean` is the pattern.
@@ -380,7 +380,7 @@ Each step can stop the next one.
 | Evidence that both references concern the same component  | Scientific justification  | Undetermined; may be investigated under a declared criterion |
 | A justified description of the admissible framework class | Scientific justification  | Open; Common Ground UM-002                                   |
 | A stated reason for the permitted kinds of statement      | Scientific justification  | Open; Neutral Substrate UM-003                               |
-| General statements in the owning theories                 | Verified computation      | Proofs compile; not yet proposed for release                 |
+| General statements in the owning theories                 | Verified computation      | Added on 2026-12-27; not yet in a release                    |
 | A finite check with a correctness theorem                 | Verified computation      | Does not exist                                               |
 | An independent implementation and comparison              | Tested conformance        | Does not exist                                               |
 | Independently asserted difference for Case 2              | Scientific justification  | Not found                                                    |
@@ -404,117 +404,22 @@ Neither is proposed here, and the prospective corpus was not opened.
 
 ### General Statements
 
-All five proofs compile with Common Ground v0.2.1, Neutral Substrate v0.13.0,
-and Lean 4.35.0.
+The proofs are in the theories.
+They add no definitions and no assumptions to them.
 They use at most Lean's three standard axioms, and two of them use none.
-They are recorded here as evidence and are not part of either theory.
 
-```lean
-import SE.CommonGround
-import SE.NeutralSubstrate
+| Statement                                                               | Declaration                              | Module                                                                                                                                                                         |
+| ----------------------------------------------------------------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Neutrality is extension stability                                       | `neutral_iff_extensionStability`         | [Neutral Substrate: PropertyRelation](https://github.com/structural-explainability/se-theory-neutral-substrate/blob/main/SE/NeutralSubstrate/Neutrality/PropertyRelation.lean) |
+| Neutrality implies common ground                                        | `commonGround_of_neutral`                | [Neutral Substrate: Necessity](https://github.com/structural-explainability/se-theory-neutral-substrate/blob/main/SE/NeutralSubstrate/Neutrality/Necessity.lean)               |
+| They are equivalent under foundational restriction                      | `neutral_iff_commonGround_of_restricted` | [Neutral Substrate: Necessity](https://github.com/structural-explainability/se-theory-neutral-substrate/blob/main/SE/NeutralSubstrate/Neutrality/Necessity.lean)               |
+| Refuting frameworks establish contestability                            | `contestability_of_refuted`              | [Neutral Substrate: Contestability](https://github.com/structural-explainability/se-theory-neutral-substrate/blob/main/SE/NeutralSubstrate/Assumptions/Contestability.lean)    |
+| A record is neutral for every framework that leaves its statements open | `neutral_of_neutralOn`                   | [Common Ground: Neutrality](https://github.com/structural-explainability/se-theory-common-ground/blob/main/SE/CommonGround/Result/Neutrality.lean)                             |
 
-open SE.Framework SE.Logic SE.Logic.Language SE.Logic.Theory SE.Referent SE.Substrate
-open SE.NeutralSubstrate SE.NeutralSubstrate.FrameworkRelative
-open SE.NeutralSubstrate.Neutrality SE.NeutralSubstrate.Assumptions
-open SE.NeutralSubstrate.Classification
-open SE.CommonGround.Logic SE.CommonGround.Scope SE.CommonGround.Result
-
-set_option autoImplicit false
-
-universe u v w x y z
-
-/-- A satisfiable record over `V` is neutral for frameworks neutral on `V`. -/
-theorem neutral_of_neutralOn
-    {Atom : Type u} {R : ReferentCarriers.{v}}
-    {S : SubstrateSystem.{u, v, w} (language Atom) R} {s : S.Carrier}
-    {M : FrameworkSystem.{u, x} (language Atom).carrier}
-    {V : Vocabulary Atom}
-    (hV : TheoryIn V (S.commitments s))
-    (hsat : ∃ v : Valuation Atom, Satisfies v (S.commitments s))
-    (hM : ∀ F, F ∈ FrameworkClass (semanticConsequenceSystem Atom) M →
-      NeutralOn V (M.commitments F)) :
-    Neutral (semanticConsequenceSystem Atom) S s M := by
-  have h : ExtensionStability (semanticConsequenceSystem Atom) S s M := by
-    apply extensionStability_iff.mpr
-    intro F hF
-    rw [substrateFrameworkCommitments_eq]
-    obtain ⟨w, hw⟩ := neutralOn_iff_compatible.mp (hM F hF) _ hV hsat
-    exact consistent_iff_satisfiable.mpr
-      ⟨w, satisfies_combine_iff.mpr (satisfies_union_iff.mp hw)⟩
-  exact neutral_iff.mpr ⟨interpretiveNonCommitment_of_extensionStability h, h⟩
-
-/-- A neutral record satisfies Referential Common Ground. -/
-theorem commonGround_of_neutral
-    {L : PropositionalLanguage.{u}} {R : ReferentCarriers.{v}}
-    {C : ConsequenceSystem L} {S : SubstrateSystem.{u, v, w} L R}
-    {F : ReferentialFixing L R} {A : SE.NeutralSubstrate.Attribution.AttributionSystem.{u, x} L}
-    {B : SE.NeutralSubstrate.Attribution.AttributionalBasisFixing C A} {s : S.Carrier}
-    {M : FrameworkSystem.{u, y} L.carrier}
-    (h : Neutral C S s M) :
-    ReferentialCommonGround C S F A B s M := by
-  apply SE.NeutralSubstrate.Attribution.referentialCommonGround_of_frameworkCompatibleCommitmentSet
-  apply frameworkCompatibleCommitmentSet_iff.mpr
-  intro f hf
-  apply consistent_of_not_entailsBottom
-  intro hbot
-  refine not_entailsBottom_of_consistent
-    (extensionStability_iff.mp (extensionStability_of_neutral h) f hf) ?_
-  apply C.cut (U := combine (ReferentialCommitments C S F s) (M.commitments f)) ?_ hbot
-  intro q hq
-  rcases mem_combine_iff.mp hq with hq | hq
-  · exact entails_substrateFrameworkCommitments_of_substrateCommitment
-      (substrateCommitment_of_mem_referentialCommitments hq)
-  · rw [substrateFrameworkCommitments_eq]
-    exact C.entailsOfMem (mem_combine_iff.mpr (Or.inr hq))
-
-/-- Contestability follows when some admissible framework refutes each contested claim. -/
-theorem contestability_of_refuted
-    {L : PropositionalLanguage.{u}} {R : ReferentCarriers.{v}}
-    {C : ConsequenceSystem L} {K : CausalNormativeClassification.{u, x} L} {c : K.Context}
-    {G : InterpretiveStatusFixing.{u, x} L K.Context}
-    {S : SubstrateSystem.{u, v, w} L R} {F : ReferentialFixing L R} {s : S.Carrier}
-    {M : FrameworkSystem.{u, y} L.carrier} {D : DesignTimeGuaranteeSystem.{z}}
-    (h : ∀ p, p ∈ ContestedCausalOrNormativeClass C K c G S F s →
-      ∃ f, f ∈ FrameworkClass C M ∧
-        C.entails (SubstrateFrameworkCommitments S s M f) (L.neg p)) :
-    Contestability C K c G S F s M D := by
-  apply contestability_iff.mpr
-  intro p hp hg
-  obtain ⟨f, hf, hneg⟩ := h p hp
-  exact not_entails_neg_of_frameworkInvariantProposition
-    (holds_of_guaranteedAtDesignTime hg) hf hneg
-
-/-- Under the foundational restriction, neutrality is Referential Common Ground. -/
-theorem neutral_iff_commonGround_of_restricted
-    {L : PropositionalLanguage.{u}} {R : ReferentCarriers.{v}}
-    {C : ConsequenceSystem L} {S : SubstrateSystem.{u, v, w} L R}
-    {F : ReferentialFixing L R} {A : SE.NeutralSubstrate.Attribution.AttributionSystem.{u, x} L}
-    {B : SE.NeutralSubstrate.Attribution.AttributionalBasisFixing C A} {s : S.Carrier}
-    {M : FrameworkSystem.{u, y} L.carrier}
-    (hr : FoundationalLayerRestrictedToPermittedClasses C S F A B s) :
-    Neutral C S s M ↔ ReferentialCommonGround C S F A B s M :=
-  ⟨commonGround_of_neutral, neutral_of_restricted_of_commonGround hr⟩
-
-/-- Neutrality is extension stability. -/
-theorem neutral_iff_extensionStability
-    {L : PropositionalLanguage.{u}} {R : ReferentCarriers.{v}}
-    {C : ConsequenceSystem L} {S : SubstrateSystem.{u, v, w} L R} {s : S.Carrier}
-    {M : FrameworkSystem.{u, y} L.carrier} :
-    Neutral C S s M ↔ ExtensionStability C S s M :=
-  ⟨extensionStability_of_neutral, fun h =>
-    neutral_iff.mpr ⟨interpretiveNonCommitment_of_extensionStability h, h⟩⟩
-
-#print axioms neutral_of_neutralOn
-#print axioms commonGround_of_neutral
-#print axioms contestability_of_refuted
-#print axioms neutral_iff_commonGround_of_restricted
-#print axioms neutral_iff_extensionStability
-```
-
-Only the first is limited to classical propositional logic.
+Only the last is limited to classical propositional logic.
 The others hold for any consequence system that Neutral Substrate allows.
 
-The first concludes `Neutral`, not `NeutralByDesign`.
+The last concludes `Neutral`, not `NeutralByDesign`.
 It does not carry over to first-order logic with equality.
 That matters for Case 2, where criteria may use equality.
 

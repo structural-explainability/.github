@@ -118,6 +118,9 @@ There is no operational implementation.
   and `FoundationalLayerRestrictedToPermittedClasses` are stated and used in proofs.
 - Common Ground's `NeutralOn` and `Permits` are stated for classical propositional logic.
   A finite check appears feasible there, and none exists.
+- General proofs state what a check would need to establish.
+  Neutrality is extension stability (`neutral_iff_extensionStability`).
+  `neutral_of_neutralOn` covers every framework that is neutral on a vocabulary.
 - The [Neutral Substrate Investigation](investigation-neutral-substrate.md)
   records which conditions a program could check, and what that requires.
 - Structural Explainability declares no definitions or theorems of its own yet.
