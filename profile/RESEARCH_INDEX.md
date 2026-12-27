@@ -86,6 +86,7 @@ interpretations?
 | Obligations under investigation   | [Obligations Under Test](../docs/en/research/charter-neutral-substrate.md#obligations-under-test)       |
 | Frozen foundational commitments   | [Frozen Foundations](../docs/en/research/charter-neutral-substrate.md#frozen-foundations)               |
 | Formal theory                     | [se-theory-neutral-substrate](https://github.com/structural-explainability/se-theory-neutral-substrate) |
+| Investigation and prerequisites   | [Neutral Substrate Investigation](../docs/en/research/investigation-neutral-substrate.md)               |
 
 ## 5. Identity, Individuation, and Preservation
 

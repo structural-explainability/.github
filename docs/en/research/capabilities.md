@@ -118,6 +118,8 @@ There is no operational implementation.
   and `FoundationalLayerRestrictedToPermittedClasses` are stated and used in proofs.
 - Common Ground's `NeutralOn` and `Permits` are stated for classical propositional logic.
   A finite check appears feasible there, and none exists.
+- The [Neutral Substrate Investigation](investigation-neutral-substrate.md)
+  records which conditions a program could check, and what that requires.
 - Structural Explainability declares no definitions or theorems of its own yet.
 
 ### Structural Assurability

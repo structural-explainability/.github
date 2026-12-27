@@ -16,6 +16,9 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 - Operational capability map connecting theory declarations with the programs
   that carry them out, and the kind of support that each one has.
 - Research Index entry for the capability map.
+- Neutral Substrate investigation: which conditions a program can check,
+  first findings from preserved SBOM evidence, and prerequisites.
+- Research Index entry for the investigation.
 
 ---
 
