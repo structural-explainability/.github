@@ -5,7 +5,7 @@
 This page connects declarations in the Structural Explainability theories
 to the programs that carry them out.
 It was written from the source of each repository on 2026-12-27.
-Capabilities PS-6 and PS-7 were added the same day.
+PS-6, PS-7, and the compiled vectors of OI-3 were added the same day.
 
 It records what exists.
 It does not authorize new repositories, components, or experiments.
@@ -48,9 +48,9 @@ It is not a proof about either one.
   They also compute the consistency of recorded commitments
   and the required, forbidden, or undetermined status of a pair.
   Others decide questions about the fixed list of transformation operators.
-- Continuous integration (CI) compares an operational program with compiled Lean
-  in one place: the pair statuses of IdentityOps.
-  The generated Lean vectors for Operational Identity are not compiled yet.
+- Continuous integration (CI) compares operational programs with compiled Lean
+  in two places: the pair statuses of IdentityOps,
+  and the generated vectors for Operational Identity.
 - Neutral Substrate and Common Ground have no operational implementation.
 
 ## Capabilities by Theory
@@ -59,15 +59,15 @@ It is not a proof about either one.
 
 ### Persistence
 
-| ID   | Capability                                                         | Declarations                                                              | Implementation                                                                                                         | Relationship                       | Support                                                                               | CI  |
-| ---- | ------------------------------------------------------------------ | ------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ---------------------------------- | ------------------------------------------------------------------------------------- | --- |
-| PS-1 | Status of a pair under recorded commitments                        | `Consistent`, `Required`, `Forbidden`, `Undetermined`                     | [se-identity-ops](https://github.com/structural-explainability/se-identity-ops): `src/se_identity_ops/relation.py`     | Reimplemented                      | Exhaustive test for 3 and 4 items, also against PS-7; sampled test for 5 and 6        | Yes |
-| PS-2 | Meaning of a program that judges, proposes, and applies            | The declarations of PS-1, with `Extend`                                   | [se-identity-ops](https://github.com/structural-explainability/se-identity-ops): `SE/IdentityOps/Semantics.lean`       | Imported, Persistence v0.10.0        | General proof about the semantics; `step` and `run` cannot be run                     | Yes |
-| PS-3 | Program interpreter with explanations                              | None directly; follows PS-2                                               | [se-identity-ops](https://github.com/structural-explainability/se-identity-ops): `src/se_identity_ops/interpreter.py`  | Reimplemented                      | Sampled test; exhaustive test end to end for 3 items                                  | Yes |
-| PS-4 | Status by satisfiability, with an optional limit on classes        | The declarations of PS-1, with `AdmitsClasses`                            | [se-theory-persistence](https://github.com/structural-explainability/se-theory-persistence): `models/z3/encoding.py`   | Reimplemented                      | Bounded model                                                                         | Yes |
-| PS-5 | Search for examples and counterexamples                            | Commitment and status declarations                                        | [se-theory-persistence](https://github.com/structural-explainability/se-theory-persistence): Alloy and Refinery models | Reimplemented                      | Bounded model                                                                         | Yes |
-| PS-6 | Consistency, and status of a pair, for finite lists of commitments | `consistentCheck`, `requiredCheck`, `forbiddenCheck`, `undeterminedCheck` | [se-theory-persistence](https://github.com/structural-explainability/se-theory-persistence): `Commitment/Finite.lean`  | Lean                               | Verified procedure: `forbiddenCheck_eq_true_iff` and one theorem for each other check | Yes |
-| PS-7 | One status for a pair, including `inconsistent`                    | The checks of PS-6                                                        | [se-identity-ops](https://github.com/structural-explainability/se-identity-ops): `SE/IdentityOps/Finite.lean`          | Imported, PS-6                     | Verified procedure: `statusCheck_eq_status`; compiled and run in tests                | Yes |
+| ID   | Capability                                                         | Declarations                                                              | Implementation                                                                                                         | Relationship                  | Support                                                                               | CI  |
+| ---- | ------------------------------------------------------------------ | ------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------- | ------------------------------------------------------------------------------------- | --- |
+| PS-1 | Status of a pair under recorded commitments                        | `Consistent`, `Required`, `Forbidden`, `Undetermined`                     | [se-identity-ops](https://github.com/structural-explainability/se-identity-ops): `src/se_identity_ops/relation.py`     | Reimplemented                 | Exhaustive test for 3 and 4 items, also against PS-7; sampled test for 5 and 6        | Yes |
+| PS-2 | Meaning of a program that judges, proposes, and applies            | The declarations of PS-1, with `Extend`                                   | [se-identity-ops](https://github.com/structural-explainability/se-identity-ops): `SE/IdentityOps/Semantics.lean`       | Imported, Persistence v0.10.0 | General proof about the semantics; `step` and `run` cannot be run                     | Yes |
+| PS-3 | Program interpreter with explanations                              | None directly; follows PS-2                                               | [se-identity-ops](https://github.com/structural-explainability/se-identity-ops): `src/se_identity_ops/interpreter.py`  | Reimplemented                 | Sampled test; exhaustive test end to end for 3 items                                  | Yes |
+| PS-4 | Status by satisfiability, with an optional limit on classes        | The declarations of PS-1, with `AdmitsClasses`                            | [se-theory-persistence](https://github.com/structural-explainability/se-theory-persistence): `models/z3/encoding.py`   | Reimplemented                 | Bounded model                                                                         | Yes |
+| PS-5 | Search for examples and counterexamples                            | Commitment and status declarations                                        | [se-theory-persistence](https://github.com/structural-explainability/se-theory-persistence): Alloy and Refinery models | Reimplemented                 | Bounded model                                                                         | Yes |
+| PS-6 | Consistency, and status of a pair, for finite lists of commitments | `consistentCheck`, `requiredCheck`, `forbiddenCheck`, `undeterminedCheck` | [se-theory-persistence](https://github.com/structural-explainability/se-theory-persistence): `Commitment/Finite.lean`  | Lean                          | Verified procedure: `forbiddenCheck_eq_true_iff` and one theorem for each other check | Yes |
+| PS-7 | One status for a pair, including `inconsistent`                    | The checks of PS-6                                                        | [se-identity-ops](https://github.com/structural-explainability/se-identity-ops): `SE/IdentityOps/Finite.lean`          | Imported, PS-6                | Verified procedure: `statusCheck_eq_status`; compiled and run in tests                | Yes |
 
 ### Operational Identity
 
@@ -75,7 +75,7 @@ It is not a proof about either one.
 | ---- | ------------------------------------------------- | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- | -------------------------------------------------------------------- | --- |
 | OI-1 | Faithfulness, a divergence witness, and a verdict | `faithfulCheck`, `findWitness`, `audit`  | [se-theory-operational-identity](https://github.com/structural-explainability/se-theory-operational-identity): `Finite.lean`, `Verdict.lean`                           | Lean                         | Verified procedure: `faithfulCheck_eq_true_iff`, `audit_eq_pass_iff` | Yes |
 | OI-2 | Audit by three separate methods                   | `Faithful`, `DivergenceWitness`, `audit` | [se-verification-operational-identity](https://github.com/structural-explainability/se-verification-operational-identity): `audit_oracle`, `audit_fast`, `audit_edges` | Reimplemented from the paper | Exhaustive test for 3 and 4 records; sampled test; planted faults    | Yes |
-| OI-3 | Python audits restated as Lean theorems           | `audit` and the divergence positions     | [se-verification-operational-identity](https://github.com/structural-explainability/se-verification-operational-identity): `audit_lean.py`                             | Generated for the theory     | The generator is tested; the generated Lean file is not compiled     | No  |
+| OI-3 | Python audits restated as Lean theorems           | `audit` and the divergence positions     | [se-verification-operational-identity](https://github.com/structural-explainability/se-verification-operational-identity): `audit_lean.py`                             | Generated for the theory     | 48 selected vectors for 3 and 4 records compile against v0.2.0       | Yes |
 | OI-4 | Audit of a Grype result                           | The same declarations as OI-2            | [se-verification-vulnerability-matching](https://github.com/structural-explainability/se-verification-vulnerability-matching): `data/validation/demo/`                 | Imported, OI-2 v0.1.0        | A demonstration that is run by hand                                  | No  |
 
 ### Interpretive Kernel
