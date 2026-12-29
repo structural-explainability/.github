@@ -42,14 +42,13 @@ env:
   UV_FROZEN: "1"            # WHY: Deployment MUST use uv.lock without updating it.
 
 jobs:
-  docs:
-    name: Deploy Documentation site
+  build-docs:
+    name: Build Documentation site
     runs-on: ubuntu-latest
     timeout-minutes: 30 # WHY: Fail fast if a step hangs unexpectedly.
     permissions:
       contents: read # WHY: Needed to checkout code.
-      id-token: write # WHY: Required by deploy-pages for OIDC authentication.
-      pages: write # WHY: Required to deploy to GitHub Pages.
+      pages: read # WHY: Needed by configure-pages to read the Pages settings.
 
     steps:
       # ============================================================
@@ -311,18 +310,40 @@ jobs:
         # WHY: Confirm both documentation surfaces exist before deployment.
 
       # ============================================================
-      # D) DEPLOY
+      # C) COLLECT: Upload the site for the deploy job
       # ============================================================
 
-      - name: D1) Upload Pages artifact
+      - name: C1) Upload Pages artifact
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: site
         # WHY: Packages the built static site for the deploy-pages action.
         # OBS: path must match the output directory
 
+  deploy-docs:
+    name: Deploy Documentation to GitHub Pages
+    needs: build-docs # WHY: Deploy only the artifact uploaded by the build-docs job.
+    # WHY: Use a separate job because, right after an upload in the same job,
+    #      deploy-pages sometimes does not find the artifact. This happened to
+    #      Persistence on 2026-12-29.
+    # WHY: "Re-run failed jobs" repeats only this job. In one job, it uploads the
+    #      site again, and deploy-pages refuses a run that has two copies.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10 # WHY: Fail fast if a step hangs unexpectedly.
+    permissions:
+      id-token: write # WHY: Required by deploy-pages for OIDC authentication.
+      pages: write # WHY: Required to deploy to GitHub Pages.
+
+    steps:
+      # ============================================================
+      # D) DEPLOY
+      # ============================================================
+
+      - name: D1) Wait for the artifact to be available
+        run: sleep 10
+        # WHY: A second safeguard against the problem described above.
+
       - name: D2) Deploy to GitHub Pages
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
         # WHY: Publishes the uploaded artifact to GitHub Pages.
-        # OBS: Requires pages: write and id-token: write permissions (set above).
         # OBS: The deployed URL is shown in the Actions log after this step completes.
