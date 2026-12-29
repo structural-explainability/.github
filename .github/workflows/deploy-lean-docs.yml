@@ -1,0 +1,328 @@
+# ============================================================
+# .github/workflows/deploy-lean-docs.yml (SHARED BY SE LEAN REPOS)
+# ============================================================
+# Updated: 2026-12-29
+#
+# WHAT: Builds and deploys the documentation site of one SE Lean repository.
+#       The site has the Zensical pages, the Leanguish pages, and the Lean API.
+# WHY: One copy here replaces about 280 lines in each Lean repository.
+#
+# HOW: Each repository has a short deploy-zensical-lean.yml that calls this file.
+#      The caller is tools/templates/deploy-zensical-lean.yml in this repository.
+#      tools/update-stack.ps1 copies it and sets the commit to call.
+# WHY: Each caller names one exact commit of this file. A change here reaches a
+#      repository only when that repository is updated, so a mistake here
+#      cannot stop every site at once.
+#
+# REQ: This file MUST NOT need any setting from the caller.
+# WHY: The package, the library, and the SE theories it depends on are read
+#      from the calling repository, so every caller is the same.
+# REQ: Repo Settings -> Pages -> Build and deployment -> Source:
+#      GitHub Actions
+# WHY: Without this setting, the deploy-pages action will fail with a 403.
+# REQ: Repository MUST contain .python-version, uv.lock, and zensical.toml.
+# REQ: Deployment MUST use the committed uv.lock without updating it.
+# OBS: This workflow uses no caches, on purpose. The reasons are at each setting.
+#      Read them before turning a cache on to save time.
+# OBS: Releases do not wait for this workflow. It publishes pages and does not
+#      check the theory.
+
+# Name shown in the repo Actions tab.
+name: Shared Lean Docs Deploy
+
+on:
+  workflow_call: # WHY: Runs only when a Lean repository calls it.
+
+permissions:
+  contents: read # WHY: Needed to checkout code.
+
+env:
+  PYTHONUNBUFFERED: "1" # WHY: Real-time log output in CI.
+  PYTHONIOENCODING: "utf-8" # WHY: Consistent encoding across platforms.
+  UV_FROZEN: "1"            # WHY: Deployment MUST use uv.lock without updating it.
+
+jobs:
+  docs:
+    name: Deploy Documentation site
+    runs-on: ubuntu-latest
+    timeout-minutes: 30 # WHY: Fail fast if a step hangs unexpectedly.
+    permissions:
+      contents: read # WHY: Needed to checkout code.
+      id-token: write # WHY: Required by deploy-pages for OIDC authentication.
+      pages: write # WHY: Required to deploy to GitHub Pages.
+
+    steps:
+      # ============================================================
+      # A) ASSEMBLE: Checkout code and set up environment
+      # ============================================================
+
+      - name: A1) Checkout repository code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+        # WHY: Required so all subsequent steps can access repo files.
+        # OBS: This gets the calling repository, not the one that holds this file.
+
+      - name: A1b) Require this to be the only docs deploy
+        run: |
+          if [ -f ".github/workflows/deploy-zensical.yml" ]; then
+            echo "::error title=Two docs deploys::Remove .github/workflows/deploy-zensical.yml. deploy-zensical-lean.yml publishes this site, including the Lean docs."
+            exit 1
+          fi
+        # WHY: Both workflows publish the whole site, and deploy-zensical.yml
+        #      publishes it without the Lean docs.
+        # OBS: deploy-zensical.yml is standard in every Zensical repository
+        #      and does not know about this file, so the check belongs here.
+
+      - name: A2) Configure GitHub Pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+        # WHY: Sets Pages metadata used by upload-pages-artifact and deploy-pages.
+        # OBS: Must run before the build step so base URL is available if needed.
+
+      - name: A3) Install uv (without a cache)
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: false
+          # WHY: Docs deploys use no caches. Old cached files have broken builds before,
+          #      and a slower build is better than publishing out-of-date pages.
+
+      - name: A4) Install project Python
+        run: uv python install
+        # WHY: Ensures the Python version declared in .python-version is available.
+        # OBS: uv manages the interpreter locally in the CI environment.
+
+      - name: A5) Install dependencies from committed lockfile
+        run: uv sync --frozen
+        # WHY: Install all configured dependency groups exactly from uv.lock.
+        # REQ: Deployment MUST fail rather than update a stale lockfile.
+
+      - name: A6) Show tool versions
+        run: |
+          uv --version
+          uv run python --version
+          if [ -f "zensical.toml" ]; then
+            uv run python -m zensical --version
+          fi
+        # WHY: Version output makes deployment logs easier to debug when tools change.
+
+      # ============================================================
+      # AA) ASSEMBLE LEAN ENVIRONMENT
+      # ============================================================
+
+      - name: AA1) Set up Lean
+        uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1.8.0
+        with:
+          build: false
+          test: false
+          lint: false
+          use-github-cache: false
+          # WHY: A restored build keeps compiled files for renamed or deleted modules,
+          #      so the site could publish pages for things that no longer exist.
+        # WHY: Install the repository's declared Lean toolchain for API docs.
+        # OBS: Build, test, and lint are handled by the Lean CI workflow.
+
+      - name: AA2) Install native build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes build-essential
+        # WHY: Lean API documentation generation requires native build tooling
+        # on the Linux GitHub Actions runner.
+
+      - name: AA3) Show lean tool versions
+        run: |
+          lean --version
+          lake --version
+          # WHY: Version output makes Lean documentation failures easier to diagnose.
+
+      # ============================================================
+      # B) BUILD ZENSICAL SITE
+      # ============================================================
+
+      - name: B1) Build docs with Zensical
+        run: |
+          if [ ! -f "zensical.toml" ]; then
+            echo "zensical.toml not found; refusing to deploy." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          uv run python -m zensical build
+        # WHY: Hard-fail if zensical.toml is missing rather than deploying nothing.
+        # OBS: In CI (ci-python-zensical.yml) the missing config is a soft skip.
+        #      Here it is a hard failure because a deploy without docs is wrong.
+
+      - name: B2) Verify site output exists
+        run: |
+          if [ ! -d "site" ]; then
+            echo "## Documentation build output missing" >> "$GITHUB_STEP_SUMMARY"
+            echo "Expected directory 'site/' was not created." >> "$GITHUB_STEP_SUMMARY"
+            echo "Check the Zensical build step and zensical.toml configuration." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+        # WHY: Catch a silent build failure before attempting to upload an empty artifact.
+        # OBS: Zensical outputs to site/ by default; update this path if zensical.toml
+        #      configures a different output directory.
+
+      # ============================================================
+      # BL) BUILD LEANGUISH PAGES (if the repository has them)
+      # ============================================================
+
+      - name: BL1) Build Leanguish pages
+        if: hashFiles('reference/leanguish.toml') != ''
+        run: |
+          lake build
+          uvx se-leanguish-kit@latest . --pages site/leanguish
+        # WHY: Publish a reading page for each Lean file under /leanguish/.
+        # REQ: Lean definitions MUST be built before they are read.
+        # OBS: Run before the Lean API steps, which can change the compiled library folders.
+
+      - name: BL2) Verify Leanguish pages
+        if: hashFiles('reference/leanguish.toml') != ''
+        run: |
+          test -f site/leanguish/index.html
+          test -f site/leanguish/entries.js
+          echo "- Leanguish pages: site/leanguish/index.html" \
+            >> "$GITHUB_STEP_SUMMARY"
+        # WHY: Stop before deployment if the pages are missing.
+
+      # ============================================================
+      # BB) BUILD LEAN API DOCUMENTATION
+      # ============================================================
+
+      - name: BB1) Read the package and library names
+        id: lean
+        run: |
+          uv run --no-project python - <<'EOF' >> "$GITHUB_OUTPUT"
+          import tomllib
+          from pathlib import Path
+
+          lakefile = tomllib.loads(Path("lakefile.toml").read_text(encoding="utf-8"))
+          print(f"package={lakefile['name']}")
+          print(f"library={lakefile['defaultTargets'][0]}")
+          EOF
+        # WHY: Read these from lakefile.toml, so that no caller has to state them.
+        # REQ: The first default target MUST be the public Lean library.
+
+      - name: BB2) Prepare Lean API documentation build
+        env:
+          PACKAGE: ${{ steps.lean.outputs.package }}
+        run: |
+          LEAN_TOOLCHAIN="$(tr -d '\r\n' < lean-toolchain)"
+          LEAN_TAG="${LEAN_TOOLCHAIN##*:}"
+
+          mkdir -p docbuild
+          cp lean-toolchain docbuild/lean-toolchain
+
+          cat > docbuild/lakefile.toml <<EOF
+          name = "docbuild"
+          reservoir = false
+          packagesDir = "../.lake/packages"
+
+          [[require]]
+          name = "${PACKAGE}"
+          path = "../"
+
+          [[require]]
+          scope = "leanprover"
+          name = "doc-gen4"
+          rev = "${LEAN_TAG}"
+          EOF
+
+          echo "Lean toolchain: ${LEAN_TOOLCHAIN}"
+          echo "doc-gen4 revision: ${LEAN_TAG}"
+
+      - name: BB3) Build the Lean library
+        working-directory: docbuild
+        env:
+          PACKAGE: ${{ steps.lean.outputs.package }}
+          LIBRARY: ${{ steps.lean.outputs.library }}
+        run: |
+          MATHLIB_NO_CACHE_ON_UPDATE=1 lake update doc-gen4
+          lake update "$PACKAGE"
+          lake build "$LIBRARY"
+        # WHY: Build first so the .olean files exist.
+
+      - name: BB4) Let each SE theory see the others
+        run: |
+          # Each SE theory owns modules below the shared SE.* namespace.
+          #
+          # Lean resolves an import by the first search-path entry that has a
+          # directory named after the module's first component, so expose each
+          # package's SE tree inside the other lib dirs before doc-gen4 runs.
+          LIBS=("$GITHUB_WORKSPACE/.lake/build/lib/lean")
+          for lib in "$GITHUB_WORKSPACE"/.lake/packages/se-theory-*/.lake/build/lib/lean; do
+            [ -d "$lib" ] || continue
+            LIBS+=("$lib")
+            echo "Uses $lib"
+          done
+
+          merge_se() {
+            src="$1"
+            dst="$2"
+
+            mkdir -p "$dst/SE"
+
+            for f in "$src"/SE/* "$src"/SE.*; do
+              [ -e "$f" ] || continue
+              rel="${f#"$src"/}"
+              [ -e "$dst/$rel" ] || [ -L "$dst/$rel" ] || ln -s "$f" "$dst/$rel"
+            done
+          }
+
+          for src in "${LIBS[@]}"; do
+            for dst in "${LIBS[@]}"; do
+              [ "$src" = "$dst" ] || merge_se "$src" "$dst"
+            done
+          done
+        # WHY: Find the theories in .lake/packages, so that no one keeps a list.
+        # OBS: A repository that uses no SE theory has nothing to share, and
+        #      this step changes nothing.
+
+      - name: BB5) Build Lean API documentation
+        working-directory: docbuild
+        env:
+          LIBRARY: ${{ steps.lean.outputs.library }}
+        run: lake build "$LIBRARY:docs"
+
+      - name: BB6) Verify Lean API output
+        run: |
+          if [ ! -f "docbuild/.lake/build/doc/index.html" ]; then
+            echo "## Lean API output missing" >> "$GITHUB_STEP_SUMMARY"
+            echo "Expected docbuild/.lake/build/doc/index.html was not created." \
+              >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+
+      - name: BB7) Add Lean API documentation to site
+        run: |
+          rm -rf site/lean
+          mkdir -p site/lean
+          cp -R docbuild/.lake/build/doc/. site/lean/
+        # WHY: Publish generated Lean API documentation under /lean/.
+
+      - name: BB8) Verify combined documentation site
+        run: |
+          test -f site/index.html
+          test -f site/lean/index.html
+
+          echo "## Documentation Site" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Zensical site: site/index.html" \
+            >> "$GITHUB_STEP_SUMMARY"
+          echo "- Lean API reference: site/lean/index.html" \
+            >> "$GITHUB_STEP_SUMMARY"
+        # WHY: Confirm both documentation surfaces exist before deployment.
+
+      # ============================================================
+      # D) DEPLOY
+      # ============================================================
+
+      - name: D1) Upload Pages artifact
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: site
+        # WHY: Packages the built static site for the deploy-pages action.
+        # OBS: path must match the output directory
+
+      - name: D2) Deploy to GitHub Pages
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        # WHY: Publishes the uploaded artifact to GitHub Pages.
+        # OBS: Requires pages: write and id-token: write permissions (set above).
+        # OBS: The deployed URL is shown in the Actions log after this step completes.

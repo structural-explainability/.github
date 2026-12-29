@@ -15,6 +15,7 @@
 - [Neutral Substrate Research Charter](./docs/en/research/charter-neutral-substrate.md)
 - [Identity: Evidence, Correspondence, and Preservation](./docs/en/research/identity.md)
 - [Research Doubts and Open Questions](./docs/en/research/doubts.md)
+- [Maintenance Tools](./tools/README.md)
 
 ## Repository Responsibilities
 
