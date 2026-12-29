@@ -18,7 +18,7 @@ OBS: It stops at a frozen repository. See $Frozen below.
 
 STEPS FOR EACH REPOSITORY:
   1. Stop if there is uncommitted work.
-  2. Run pup-up to update the shared files.
+  2. Run pup-clean to delete disposable files, and pup-up to update the shared files.
   3. Run gha-tools to update GitHub Actions in every workflow,
      including those that pup-up does not manage.
   4. Delete .pre-commit-config.yaml, which prek.toml replaces.
@@ -39,7 +39,7 @@ EXAMPLES:
 WHAT TO DO NEXT:
   1. ./check-stack.ps1 se-theory/se-theory-coreference
   2. Review the changes with git diff.
-  3. Follow README.md in this folder to release, or commit and push.
+  3. Follow CONTRIBUTING.md in this repository to release, or commit and push.
 
 TO UNDO (before committing), in the repository:
     git restore .
@@ -161,6 +161,8 @@ foreach ($name in $Repo) {
         git fetch --quiet
         if ((git rev-parse HEAD) -ne (git rev-parse '@{u}')) { throw "$name is not level with GitHub." }
 
+        uvx pup-clean@latest --delete | Out-Null
+        if ($LASTEXITCODE -ne 0) { throw 'pup-clean did not finish.' }
         uvx pup-up@latest --write --templates-path $templates
         if ($LASTEXITCODE -ne 0) { throw 'pup-up did not finish.' }
 

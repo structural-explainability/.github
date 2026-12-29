@@ -10,7 +10,7 @@ WHY:   One script replaces the steps that were copied into each CHANGELOG.md.
 WHERE: Run it from any folder. The repository folder is relative to the folder
        that holds .github (for example, C:\Repos\se).
 
-HOW TO RELEASE (README.md in this folder has the full steps):
+HOW TO RELEASE (CONTRIBUTING.md in this repository has the full steps):
 
   1. Set the version and date in the repository's files.
   2. Run the checks:

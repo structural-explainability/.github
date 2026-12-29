@@ -21,8 +21,10 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 - Research Index entry for the investigation.
 - `deploy-lean-docs.yml`: one shared workflow that builds the documentation site
   of each Lean repository. It uses no caches.
-- `tools/`: maintenance scripts, a generated list of versions, and one release
-  procedure for every theory.
+- `tools/`: maintenance scripts and a generated list of versions.
+- `CONTRIBUTING.md`: one release procedure for every theory.
+- `monthly-report.yml`: an issue on day 4 of each month that lists which
+  repositories are behind.
 
 ---
 

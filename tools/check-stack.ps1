@@ -15,7 +15,7 @@ OBS: Two checks can change files. "update" writes lake-manifest.json,
      and "hooks" can fix formatting, so it runs again after a fix.
 OBS: A check runs only if the repository has the file it needs.
 OBS: This is for a quick answer. It does not replace the release procedure
-     in README.md, and it does not run the Z3 models.
+     in CONTRIBUTING.md, and it does not run the Z3 models.
 
 EXAMPLES:
 
@@ -68,6 +68,7 @@ $checks = @(
     , @('models', 'src/*/models', '.', "java -jar '$ModelKit' check --out '$logRoot/models'")
     , @('reference', 'reference/theory-reference.toml', '.', "$kit export --check && $kit catalog --check && $kit validate --strict")
     , @('hooks', 'prek.toml', '.', 'uvx prek run --files @files || uvx prek run --files @files')
+    , @('pup-check', 'pyproject.toml', '.', 'uvx pup-check@latest')
     , @('python', 'tests', '.', 'uv run python -m pytest')
     , @('site', 'zensical.toml', '.', 'uv run python -m zensical build')
     , @('markdown', '.markdownlint-cli2.yaml', '.', 'npx --yes markdownlint-cli2')

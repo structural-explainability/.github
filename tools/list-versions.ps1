@@ -62,6 +62,7 @@ $repos = foreach ($folder in Get-Item ($places | ForEach-Object { Join-Path $roo
     [pscustomobject]@{
         Name    = $folder.Name
         Folder  = [IO.Path]::GetRelativePath($root, $folder.FullName).Replace('\', '/')
+        Url     = (git -C $folder.FullName remote get-url origin) -replace '\.git$', ''
         Version = Get-NewestTag $folder.FullName
         Group   = 0
         Uses    = $uses
@@ -108,6 +109,7 @@ $list = [ordered]@{
             [ordered]@{
                 name    = $name
                 folder  = $_.Folder
+                url     = $_.Url
                 version = $_.Version
                 group   = $_.Group
                 usedBy  = @($repos | Where-Object { $_.Uses.Contains($name) } | ForEach-Object Name)

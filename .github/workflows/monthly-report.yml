@@ -1,0 +1,89 @@
+# ============================================================
+# .github/workflows/monthly-report.yml (ORG REPO ONLY)
+# ============================================================
+# Updated: 2026-12-29
+#
+# WHAT: Reports which Lean repositories are behind, and opens one issue.
+# WHY: Remind maintainers of the monthly update, without using anyone's computer.
+# HOW: tools/report_versions.py writes the report. Read its first lines.
+#      To run it at any time: Actions tab > Monthly Stack Report > Run workflow.
+#
+# REQ: This workflow MUST NOT change any repository. It only reads them.
+# REQ: A person decides what to update. The steps are in tools/README.md.
+# OBS: While the issue is open, a new run updates it and adds a comment.
+#      A run that finds everything current closes it.
+# ============================================================
+
+name: Monthly Stack Report
+
+on:
+  schedule:
+    - cron: "23 11 4 * *" # WHY: Day 4 at 11:23 UTC. Many jobs start on day 1 and on the hour.
+  workflow_dispatch: # WHY: Allow a report at any time from the Actions tab.
+
+permissions:
+  contents: read # WHY: Establish least-privilege defaults.
+
+concurrency:
+  group: monthly-report
+  cancel-in-progress: false
+  # WHY: Let a run finish, so that two runs cannot open two issues.
+
+env:
+  PYTHONUNBUFFERED: "1" # WHY: Real-time logging.
+  PYTHONIOENCODING: "utf-8" # WHY: Consistent encoding across platforms.
+
+jobs:
+  report:
+    name: Report what is behind
+    runs-on: ubuntu-latest
+    timeout-minutes: 15 # WHY: Prevent a slow remote from hanging the job.
+    permissions:
+      contents: read # WHY: Needed to checkout code.
+      issues: write # WHY: Needed to open, update, and close the report issue.
+
+    steps:
+      - name: A1) Checkout repository code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+        # WHY: Provides the script and the list of repositories.
+
+      - name: A2) Install uv (without a cache)
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: false
+          # WHY: The report MUST use the newest tools, and it runs once a month.
+
+      - name: B1) Write the report
+        id: report
+        run: |
+          code=0
+          uv run --no-project python tools/report_versions.py report.md || code=$?
+          # OBS: 0 means that everything is current. 3 means that something is behind.
+          if [ "$code" -ne 0 ] && [ "$code" -ne 3 ]; then
+            exit "$code"
+          fi
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: B2) Open, update, or close the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          CODE: ${{ steps.report.outputs.code }}
+          TITLE: Monthly stack report
+        run: |
+          number="$(gh issue list --state open --search "$TITLE in:title" \
+            --json number,title --jq ".[] | select(.title == \"$TITLE\") | .number" | head -n 1)"
+
+          if [ "$CODE" = "3" ] && [ -z "$number" ]; then
+            gh issue create --title "$TITLE" --body-file report.md
+          elif [ "$CODE" = "3" ]; then
+            gh issue edit "$number" --body-file report.md
+            gh issue comment "$number" --body "The report above has new results."
+          elif [ -n "$number" ]; then
+            gh issue close "$number" --comment "Everything is current."
+          fi
+        # WHY: One issue keeps the reminder in one place. GitHub notifies people
+        #      who watch this repository.

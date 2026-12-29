@@ -6,6 +6,7 @@
     {
       "name": "mathlib-mini",
       "folder": "../mathlib-mini",
+      "url": "https://github.com/mathlib-mini/mathlib-mini",
       "version": "v0.3.0",
       "group": 1,
       "usedBy": [
@@ -19,6 +20,7 @@
     {
       "name": "se-explore-jigsaw",
       "folder": "se-explores/se-explore-jigsaw",
+      "url": "https://github.com/structural-explainability/se-explore-jigsaw",
       "version": "v0.2.0",
       "group": 1,
       "usedBy": []
@@ -26,6 +28,7 @@
     {
       "name": "se-theory-interpretive-kernel",
       "folder": "se-theory/se-theory-interpretive-kernel",
+      "url": "https://github.com/structural-explainability/se-theory-interpretive-kernel",
       "version": "v0.2.0",
       "group": 1,
       "usedBy": []
@@ -33,6 +36,7 @@
     {
       "name": "se-theory-transformation",
       "folder": "se-theory/se-theory-transformation",
+      "url": "https://github.com/structural-explainability/se-theory-transformation",
       "version": "v0.7.0",
       "group": 1,
       "usedBy": [
@@ -42,6 +46,7 @@
     {
       "name": "se-theory-neutral-substrate",
       "folder": "se-theory/se-theory-neutral-substrate",
+      "url": "https://github.com/structural-explainability/se-theory-neutral-substrate",
       "version": "v0.15.0",
       "group": 2,
       "usedBy": [
@@ -56,6 +61,7 @@
     {
       "name": "se-theory-persistence",
       "folder": "se-theory/se-theory-persistence",
+      "url": "https://github.com/structural-explainability/se-theory-persistence",
       "version": "v0.11.0",
       "group": 2,
       "usedBy": [
@@ -72,6 +78,7 @@
     {
       "name": "se-theory-structural-assurability",
       "folder": "se-theory/se-theory-structural-assurability",
+      "url": "https://github.com/structural-explainability/se-theory-structural-assurability",
       "version": "v0.6.0",
       "group": 2,
       "usedBy": [
@@ -81,6 +88,7 @@
     {
       "name": "se-identity-ops",
       "folder": "se-identity-ops",
+      "url": "https://github.com/structural-explainability/se-identity-ops",
       "version": "v0.1.0",
       "group": 3,
       "usedBy": []
@@ -88,6 +96,7 @@
     {
       "name": "se-theory-common-ground",
       "folder": "se-theory/se-theory-common-ground",
+      "url": "https://github.com/structural-explainability/se-theory-common-ground",
       "version": "v0.4.0",
       "group": 3,
       "usedBy": []
@@ -95,6 +104,7 @@
     {
       "name": "se-theory-coreference",
       "folder": "se-theory/se-theory-coreference",
+      "url": "https://github.com/structural-explainability/se-theory-coreference",
       "version": "v0.6.0",
       "group": 3,
       "usedBy": [
@@ -104,6 +114,7 @@
     {
       "name": "se-theory-identity-regimes",
       "folder": "se-theory/se-theory-identity-regimes",
+      "url": "https://github.com/structural-explainability/se-theory-identity-regimes",
       "version": "v0.11.0",
       "group": 3,
       "usedBy": [
@@ -113,6 +124,7 @@
     {
       "name": "se-theory-individuation",
       "folder": "se-theory/se-theory-individuation",
+      "url": "https://github.com/structural-explainability/se-theory-individuation",
       "version": "v0.6.0",
       "group": 3,
       "usedBy": [
@@ -122,6 +134,7 @@
     {
       "name": "se-theory-operational-identity",
       "folder": "se-theory/se-theory-operational-identity",
+      "url": "https://github.com/structural-explainability/se-theory-operational-identity",
       "version": "v0.4.0",
       "group": 3,
       "usedBy": [
@@ -131,6 +144,7 @@
     {
       "name": "se-theory-transformation-persistence",
       "folder": "se-theory/se-theory-transformation-persistence",
+      "url": "https://github.com/structural-explainability/se-theory-transformation-persistence",
       "version": "v0.5.0",
       "group": 3,
       "usedBy": []
@@ -138,13 +152,15 @@
     {
       "name": "se-theory-structural-explainability",
       "folder": "se-theory/se-theory-structural-explainability",
-      "version": "v0.5.0",
+      "url": "https://github.com/structural-explainability/se-theory-structural-explainability",
+      "version": "v0.6.0",
       "group": 4,
       "usedBy": []
     },
     {
       "name": "se-verification-self-similarity",
       "folder": "se-verifications/se-verification-self-similarity",
+      "url": "https://github.com/structural-explainability/se-verification-self-similarity",
       "version": "v0.1.0",
       "group": 4,
       "usedBy": []

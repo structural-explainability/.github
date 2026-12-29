@@ -137,6 +137,95 @@ may be part of the next release.
 Most projects are set up for international support on documentation.
 Translation contributions are welcome.
 
+## Release Procedure (Maintainers)
+
+Follow these steps exactly when creating a new release of a theory (`se-theory-*`).
+Other repositories keep their release steps in their own `CHANGELOG.md`.
+
+Release a theory when it has new content, or when another repository needs the update.
+Otherwise, commit and push. The change goes out with the next release.
+
+The commands use PowerShell 7.3 or later. This repository (`.github`) and the
+`se-theory` folder must be in the same parent folder.
+`se-theory-coreference` is the example. Use the name of the theory being released.
+
+### Task 1. Update Release Metadata (manual edits)
+
+1.1. `CITATION.cff`: update version and date-released
+1.2. `lakefile.toml`: update version
+1.3. `CHANGELOG.md`: add section, move unreleased entries, update links
+1.4. `pyproject.toml`: update version, or `fallback-version` if the file uses one
+
+### Task 2. Set Up and Validate
+
+Recommended on Windows. Keep tools updated.
+
+```shell
+git update-git-for-windows
+uv self update
+```
+
+Required. From the parent folder, run every release check. It takes a few minutes,
+and it stops at the first problem.
+
+```shell
+./.github/tools/release.ps1 se-theory/se-theory-coreference Prepare
+```
+
+Prepare one theory at a time.
+Review all generated and modified files before committing.
+
+### Task 3. Commit and Push
+
+From the theory's folder:
+
+```shell
+git add -A
+git commit -m "Prep X.Y.Z"
+git push -u origin main
+```
+
+### Task 4. Tag and Verify
+
+From the parent folder:
+
+```shell
+./.github/tools/release.ps1 se-theory/se-theory-coreference Tag
+```
+
+This waits until every workflow except Docs Deploy succeeds on GitHub.
+Then it tags, pushes the tag, checks that the versions agree, and confirms the release.
+
+Tags that end in `.0` publish a GitHub Release, which Zenodo archives.
+Other tags stay tags.
+
+### Task 5. Look at the Documentation
+
+Look at Docs Deploy when it finishes, and fix any problem in a later commit.
+Releases do not wait for it, because it publishes pages and does not check the theory.
+
+### Only As Needed (delete a tag)
+
+From the theory's folder:
+
+```shell
+git tag -d vX.Y.Z
+git push origin :refs/tags/vX.Y.Z
+```
+
+### One-Time Zenodo Authorization
+
+1. Sign in to Zenodo.
+2. Open your profile menu in the upper-right.
+3. Select GitHub.
+4. Click Sync now.
+5. Find the repository under `structural-explainability/`.
+6. Turn on the repository toggle/slider.
+7. Refresh the page and confirm it appears as enabled.
+
+For the scripts and the monthly update, see
+[Maintenance Tools](https://github.com/structural-explainability/.github/blob/main/tools/README.md).
+
 ## License
 
 Any contributions you make to the project will fall
