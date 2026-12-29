@@ -251,7 +251,8 @@ Persistence, Structural Assurability, and Transformation Persistence.
 
 - **Generated equivalence.** PS-1, OI-2, and IK-3 each compute the smallest
   equivalence relation that contains given pairs.
-  Persistence owns the definition, `Generated`.
+  Persistence owns the name `Generated`. Its definition is `EqvGen` in
+  `mathlib-mini`, which is proved to agree with Mathlib's.
   PS-6 computes it and could serve as a reference for all three.
 - **Separate implementations have value.** The differential tests in OI-2 and IK-2
   depend on independence. Shared code would remove that support.
