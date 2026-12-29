@@ -80,9 +80,18 @@ of every Lean repository. Each repository has a short file that calls it.
   its site. Then update the others.
 - It uses no caches, on purpose. The reasons are in the file.
 
+## Check Many Repositories
+
+`pup-check` can check every repository under a folder:
+
+```shell
+uvx pup-check@latest --recursive --root C:\Repos\se
+```
+
 ## Not Covered
 
-- `se-identity-ops` has a frozen research environment. Update it by hand.
+- PyPI publishing. `update-stack.ps1` does not add it to a repository that does not
+  have it.
 - `mathlib-mini` belongs to another organization and has its own release steps.
 - Repositories that are not theories keep the release steps in their own
   `CHANGELOG.md`.

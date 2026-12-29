@@ -14,7 +14,7 @@ REQ: Each repository MUST have no uncommitted changes and be level with GitHub.
 OBS: This script changes files only. It never stages, commits, pushes, or tags.
 OBS: pup-up keeps any file with CUSTOM on its file name line.
 OBS: Versions come from stack-versions.json. Run list-versions.ps1 first.
-OBS: It stops at a frozen repository. See $Frozen below.
+OBS: It does not add PyPI publishing to a repository. A maintainer decides that.
 
 STEPS FOR EACH REPOSITORY:
   1. Stop if there is uncommitted work.
@@ -54,11 +54,6 @@ param(
 $ErrorActionPreference = 'Stop'
 $root = Split-Path (Split-Path $PSScriptRoot)
 $stack = Get-Content (Join-Path $PSScriptRoot 'stack-versions.json') -Raw | ConvertFrom-Json
-
-# CUSTOM: Repositories that this script must not change.
-# WHY: The research environment of Identity Ops is frozen, and pup-up would add
-#      a sit.ps1 that updates it.
-$Frozen = 'se-identity-ops'
 
 # ============================================================
 # === HELPERS ===
@@ -154,17 +149,22 @@ if ($LASTEXITCODE -ne 0) { throw 'The templates were not downloaded.' }
 
 foreach ($name in $Repo) {
     Write-Host "`n=== $name ===" -ForegroundColor Cyan
-    if ((Split-Path $name -Leaf) -in $Frozen) { throw "$name is frozen. Update it by hand." }
     Push-Location (Join-Path $root $name)
     try {
         if (git status --porcelain) { throw "$name has uncommitted changes." }
         git fetch --quiet
         if ((git rev-parse HEAD) -ne (git rev-parse '@{u}')) { throw "$name is not level with GitHub." }
 
+        $publishes = Test-Path '.github/workflows/release-pypi.yml'
         uvx pup-clean@latest --delete | Out-Null
         if ($LASTEXITCODE -ne 0) { throw 'pup-clean did not finish.' }
         uvx pup-up@latest --write --templates-path $templates
         if ($LASTEXITCODE -ne 0) { throw 'pup-up did not finish.' }
+        # WHY: pup-up adds these to any repository that builds a Python package, and
+        #      the first one publishes to PyPI on the next tag.
+        if (-not $publishes) {
+            Remove-Item '.github/workflows/release-pypi.yml', '.github/workflows/pre-release.yml' -ErrorAction Ignore
+        }
 
         # WHY: Pin each action to the exact commit of its newest release.
         if (Test-Path '.github/workflows') {

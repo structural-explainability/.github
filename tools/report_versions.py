@@ -92,8 +92,14 @@ def look(
     if shared.returncode != 0:
         files = "not checked"
     else:
+        # OBS: A maintainer decides whether to publish to PyPI, so do not count
+        #      those two workflows when a repository does not have them.
+        found = re.findall(r"^WOULD (?:CHANGE|ADD) .*$", shared.stdout, re.MULTILINE)
         files = str(
-            len(re.findall(r"^WOULD (?:CHANGE|ADD)", shared.stdout, re.MULTILINE))
+            sum(
+                not re.search(r"ADD .*(release-pypi|pre-release)", line)
+                for line in found
+            )
         )
 
     check = run("uvx", "pup-check@latest", "--root", str(folder))
