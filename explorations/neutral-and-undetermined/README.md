@@ -45,6 +45,49 @@ A formula is contingent when logic alone does not settle it.
 - The mathematics is elementary. Whether it is already known was not checked.
 - Whether the converse holds for infinite vocabularies was not examined.
 
+The [capability map](../../docs/en/research/capabilities.md) shows how these results
+connect with neutrality in Neutral Substrate, and the conditions for reading them.
+
+## Proposed Theorem (Not Established)
+
+**This is a proposal. No theory in this organization states or proves it.**
+
+It would join two proved results: `neutral_of_neutralOn` in Common Ground and
+`neutralOn_iff_undeterminedAt` in Structural Explainability.
+
+Assume classical propositional logic, a finite vocabulary, and a substrate whose
+commitments are satisfiable and lie in that vocabulary. Suppose that every admissible framework:
+
+- is satisfiable, and
+- leaves undetermined every contingent formula over the vocabulary,
+  before any evidence is observed.
+
+Then the substrate is neutral.
+
+This would connect Structural Assurability with substrate neutrality directly.
+Lean accepted an unsaved scratch draft, so the statement appears to be right.
+It stays a proposal until it is reviewed and proved in a theory.
+
+## Observations About Method
+
+The maintainer and Claude proposed interpretations of these results, compared them with
+the theorems, and corrected them. These observations came from that work.
+
+- **The formal theory is the authority.** "Our interpretations remain accountable to it."
+- **Integration comes through proved relationships, not through one shared definition.**
+  Each notion of neutrality keeps its own meaning, scope, and formal setting.
+  This is a deliberate choice, and it is not claimed as a new method.
+- **Lean checks proofs, not the words around them.** The interpretations were corrected
+  because someone went back and read the theorems.
+
+Two corrections show why this matters:
+
+- "Neutrality implies common ground" was first read as a link between Neutral Substrate
+  and the Common Ground theory. The theorem is about `ReferentialCommonGround`,
+  an assumption within Neutral Substrate.
+- The first draft of the proof defined "contingent" as a new concept.
+  The theory did not need it, so the released version writes the condition out.
+
 ## In the Theory
 
 The results are part of `se-theory-structural-explainability` from version 0.7.0, in

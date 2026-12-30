@@ -173,6 +173,54 @@ There is no operational implementation.
   [Operational Identity](https://github.com/structural-explainability/se-theory-structural-explainability/blob/main/SE/StructuralExplainability/OperationalIdentityAssurability.lean), and
   [Common Ground](https://github.com/structural-explainability/se-theory-structural-explainability/blob/main/SE/StructuralExplainability/CommonGroundAssurability.lean).
 
+#### How the Neutrality Results Connect
+
+The word "neutral" has two meanings here, at two levels.
+In Neutral Substrate, a substrate is neutral relative to its admissible frameworks.
+In Common Ground, a framework is neutral on a vocabulary.
+Each meaning is kept, and theorems connect them.
+
+```mermaid
+flowchart TB
+    ES["Extension stability"]
+    SN["Substrate neutrality,<br/>relative to frameworks"]
+    FN["Framework neutrality<br/>on a vocabulary"]
+    UN["Every contingent formula over the vocabulary<br/>is undetermined, before any evidence"]
+    ES <-->|"1"| SN
+    FN -->|"2"| SN
+    FN <-->|"3"| UN
+```
+
+The diagram shows proved relationships between ideas.
+It does not show which repositories depend on each other.
+Every relationship is proved in Lean.
+
+1. **Within-theory equivalence**, in Neutral Substrate
+   ([`neutral_iff_extensionStability`](https://github.com/structural-explainability/se-theory-neutral-substrate/blob/main/SE/NeutralSubstrate/Neutrality/PropertyRelation.lean)).
+   A substrate is neutral exactly when it satisfies extension stability.
+   This holds for every consequence system that Neutral Substrate allows.
+2. **Cross-theory implication**, in Common Ground
+   ([`neutral_of_neutralOn`](https://github.com/structural-explainability/se-theory-common-ground/blob/main/SE/CommonGround/Result/Neutrality.lean)).
+   A substrate is neutral when its commitments are satisfiable and lie in a vocabulary,
+   and every admissible framework is neutral on that vocabulary.
+3. **Cross-theory equivalence**, in Structural Explainability
+   ([`neutralOn_iff_undeterminedAt`](https://github.com/structural-explainability/se-theory-structural-explainability/blob/main/SE/StructuralExplainability/CommonGroundAssurability.lean)).
+   For a finite vocabulary and a satisfiable framework, the framework is neutral on the
+   vocabulary exactly when every contingent formula over it is undetermined.
+
+When reading these results:
+
+- Say which meaning of "neutral" is intended: a substrate, or a framework on a vocabulary.
+- Results 2 and 3 are for classical propositional logic.
+- Result 2 goes one way. Its converse is not proved.
+- Result 3 is about all contingent formulas over the vocabulary together.
+  One undetermined claim does not make a framework neutral.
+- A formula is contingent when it is true under some valuation and false under another.
+- For an infinite vocabulary, only one direction of result 3 is proved:
+  neutrality leaves every contingent formula undetermined.
+- None of these results is about the Neutral Substrate assumption `ReferentialCommonGround`,
+  which is a different idea from the Common Ground theory.
+
 ### Structural Assurability
 
 | ID   | Capability                                     | Declarations                                  | Implementation                                                                                                                          | Relationship  | Support                                 | CI  |
