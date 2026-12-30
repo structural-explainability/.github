@@ -2,10 +2,43 @@
 
 > Which results of the theories can be run today, and what supports each one?
 
+<!-- BEGIN GENERATED CARDS: tools/capability_cards.py -->
+
+<div class="grid cards" markdown>
+
+- **35**{ style="font-size: 2.4em" }
+
+    **[Cataloged capabilities](#capabilities-by-theory)**
+
+    26 related to theories and 9 for the supply chain.
+
+- **29**{ style="font-size: 2.4em" }
+
+    **[Capabilities supported in CI](#capabilities-by-theory)**
+
+    Their named support runs automatically.
+
+- **7**{ style="font-size: 2.4em" }
+
+    **[Theories with formal models checked in CI](#shared-tools)**
+
+    The models are written in Alloy and Refinery.
+
+- **8,386**{ style="font-size: 2.4em" }
+
+    **[Component occurrences compared](#freeze-04-and-identityops)**
+
+    Both arms of the Freeze 04 experiment agreed on every one.
+
+</div>
+
+<!-- END GENERATED CARDS -->
+
 This page connects declarations in the Structural Explainability theories
 to the programs that carry them out.
 It was written from the source of each repository on 2026-12-27.
 PS-6, PS-7, and the compiled vectors of OI-3 were added the same day.
+Versions were checked on 2026-12-29.
 
 It records what exists.
 It does not authorize new repositories, components, or experiments.
@@ -62,7 +95,7 @@ It is not a proof about either one.
 | ID   | Capability                                                         | Declarations                                                              | Implementation                                                                                                         | Relationship                  | Support                                                                               | CI  |
 | ---- | ------------------------------------------------------------------ | ------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------- | ------------------------------------------------------------------------------------- | --- |
 | PS-1 | Status of a pair under recorded commitments                        | `Consistent`, `Required`, `Forbidden`, `Undetermined`                     | [se-identity-ops](https://github.com/structural-explainability/se-identity-ops): `src/se_identity_ops/relation.py`     | Reimplemented                 | Exhaustive test for 3 and 4 items, also against PS-7; sampled test for 5 and 6        | Yes |
-| PS-2 | Meaning of a program that judges, proposes, and applies            | The declarations of PS-1, with `Extend`                                   | [se-identity-ops](https://github.com/structural-explainability/se-identity-ops): `SE/IdentityOps/Semantics.lean`       | Imported, Persistence v0.10.0 | General proof about the semantics; `step` and `run` cannot be run                     | Yes |
+| PS-2 | Meaning of a program that judges, proposes, and applies            | The declarations of PS-1, with `Extend`                                   | [se-identity-ops](https://github.com/structural-explainability/se-identity-ops): `SE/IdentityOps/Semantics.lean`       | Imported, Persistence v0.11.0 | General proof about the semantics; `step` and `run` cannot be run                     | Yes |
 | PS-3 | Program interpreter with explanations                              | None directly; follows PS-2                                               | [se-identity-ops](https://github.com/structural-explainability/se-identity-ops): `src/se_identity_ops/interpreter.py`  | Reimplemented                 | Sampled test; exhaustive test end to end for 3 items                                  | Yes |
 | PS-4 | Status by satisfiability, with an optional limit on classes        | The declarations of PS-1, with `AdmitsClasses`                            | [se-theory-persistence](https://github.com/structural-explainability/se-theory-persistence): `models/z3/encoding.py`   | Reimplemented                 | Bounded model                                                                         | Yes |
 | PS-5 | Search for examples and counterexamples                            | Commitment and status declarations                                        | [se-theory-persistence](https://github.com/structural-explainability/se-theory-persistence): Alloy and Refinery models | Reimplemented                 | Bounded model                                                                         | Yes |
@@ -131,7 +164,7 @@ There is no operational implementation.
   Looking at the values of any chosen records is guaranteed to resolve sameness
   exactly when the commitments do not leave it undetermined
   (`claimResolvedBy_values_iff_not_undetermined`).
-- These are general proofs, not programs, in Structural Explainability v0.5.0:
+- These are general proofs, not programs, in Structural Explainability v0.6.0:
   [Persistence](https://github.com/structural-explainability/se-theory-structural-explainability/blob/main/SE/StructuralExplainability/PersistenceAssurability.lean) and
   [Operational Identity](https://github.com/structural-explainability/se-theory-structural-explainability/blob/main/SE/StructuralExplainability/OperationalIdentityAssurability.lean).
 
@@ -230,8 +263,8 @@ Persistence, Structural Assurability, and Transformation Persistence.
 - **Direct and indirect sharing.** SC-3 and SC-6 require a direct shared hash.
   PS-1 also joins items through intermediate items.
   These are different relations, and results should not be exchanged between them.
-- **Older versions.** Self Similarity uses Persistence v0.5.0.
-  The current version is v0.10.0.
+- **Older versions.** OI-3 compiles against Operational Identity v0.2.0.
+  The current version is v0.4.0.
 - **Renamed modules.** OI-4 uses module names from v0.1.0 of OI-2.
   Those modules have since been renamed.
 
@@ -268,5 +301,6 @@ Persistence, Structural Assurability, and Transformation Persistence.
 
 Update a row when its declaration, implementation, or support changes.
 Name the kind of support that was observed.
+Then run `uv run python tools/capability_cards.py --write` to update the cards.
 An unbuilt proof, a test that does not run in CI,
 and a planned component are recorded as such.

@@ -90,3 +90,7 @@ jobs:
       - name: B1) Validate pyproject.toml schema
         run: uvx "validate-pyproject[all]" pyproject.toml
         # WHY: Catch malformed project metadata before downstream CI or release work.
+
+      - name: B2) Check the capability map cards
+        run: uv run python tools/capability_cards.py
+        # WHY: The cards repeat numbers from the page below them.

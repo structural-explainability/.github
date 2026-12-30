@@ -23,6 +23,8 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
   of each Lean repository. It uses no caches.
 - `tools/`: maintenance scripts and a generated list of versions.
 - `CONTRIBUTING.md`: one release procedure for every theory.
+- Four cards at the top of the capability map. `tools/capability_cards.py` counts them
+  from the map, and CI checks that they match.
 - `monthly-report.yml`: an issue on day 4 of each month that lists which
   repositories are behind.
 
