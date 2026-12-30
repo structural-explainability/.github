@@ -16,7 +16,7 @@ It was committed in `9b00e63`, before this page was written.
   The diagnosis and its proofs did not change. Answers now also name the atoms outside
   the vocabulary, which here can only be `same` and `q`. Any other name is a mistake.
 - Both source documents were opened and verified.
-- The maintainer's decisions were added.
+- The maintainer's decisions were added, with the kinds of support and the working hypothesis.
 
 ## What This Case Can Show
 
@@ -35,6 +35,32 @@ The maintainer decided on 2026-12-30:
 which already gives results for similar frameworks. Correct expectations would therefore
 be weak evidence. The answers are proved to follow from the inputs, so the real question
 is whether the inputs say what the evidence and the parties say.
+
+### Three Kinds of Support
+
+None of these replaces another.
+
+| Kind                      | What it can establish                                                                                   | State               |
+| ------------------------- | ------------------------------------------------------------------------------------------------------- | ------------------- |
+| Formal proof              | The diagnosis follows from the definition of neutrality. Reading and printing are tested, not proved.   | Done                |
+| Constructed demonstration | The check can show how commitments depend on an open identity question.                                 | This page; not run  |
+| Real-world case           | Such dependence occurs, and matters, in problems that nobody constructed.                               | None yet            |
+
+### Working Hypothesis
+
+**This is a hypothesis, not a finding.**
+
+> When two parties seem to disagree, and it is not settled that they mean the same thing,
+> whether they conflict may itself be undetermined.
+
+If so, settling identity changes more than what is known about a component.
+It changes which commitments can hold together. The useful question for an engineer
+is then "What would settle this?", because it says which evidence to look for next.
+
+The frameworks below were written so that identity decides the conflict.
+An expected result would show that the check can detect that pattern.
+It would not show that the pattern occurs in practice. That needs naturally occurring
+cases, and a comparison with existing methods.
 
 ## Statements
 
