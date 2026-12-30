@@ -283,13 +283,13 @@ foundations and reusable computational mechanisms
 while retaining their own evidence semantics,
 experimental designs, and scientific records.
 
-| Repository                                                                                                      | Research domain                                              |
-| --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| [se-identity-preservation-sbom](https://github.com/structural-explainability/se-identity-preservation-sbom)     | Software bills of materials and supply-chain transformations |
-| [se-identity-preservation-cbom](https://github.com/structural-explainability/se-identity-preservation-cbom)     | Cryptographic inventories and migration                      |
-| [se-identity-preservation-data](https://github.com/structural-explainability/se-identity-preservation-data)     | Data transformations and migrations                          |
-| [se-identity-preservation-models](https://github.com/structural-explainability/se-identity-preservation-models) | Scientific and computational model transformations           |
-| [se-identity-preservation-proofs](https://github.com/structural-explainability/se-identity-preservation-proofs) | Formal mathematical representations and translations         |
+| Repository                      | Research domain                                              |
+| ------------------------------- | ------------------------------------------------------------ |
+| se-identity-preservation-sbom   | Software bills of materials and supply-chain transformations |
+| se-identity-preservation-cbom   | Cryptographic inventories and migration                      |
+| se-identity-preservation-data   | Data transformations and migrations                          |
+| se-identity-preservation-models | Scientific and computational model transformations           |
+| se-identity-preservation-proofs | Formal mathematical representations and translations         |
 
 SBOM, CBOM, and Data constitute the initial
 Identity Preservation investigation domains.
