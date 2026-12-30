@@ -27,6 +27,8 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
   from the map, and CI checks that they match.
 - `monthly-report.yml`: an issue on day 4 of each month that lists which
   repositories are behind.
+- `explorations/census-theory-map/`: how much of the theory map can be rediscovered
+  from commits and clones alone.
 
 ---
 
