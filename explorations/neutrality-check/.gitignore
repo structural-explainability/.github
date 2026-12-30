@@ -1,0 +1,5 @@
+# Build output, and the files that compare.py uses.
+.lake/
+__pycache__/
+cases.txt
+answers.txt

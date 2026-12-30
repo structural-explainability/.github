@@ -1,0 +1,16 @@
+# lakefile.toml (explorations/neutrality-check)
+#
+# WHY: Lake finds the theory that Check.lean imports, and builds a fast program.
+# OBS: This is an exploration. CI does not build it.
+
+name = "neutrality-check"
+defaultTargets = ["check"]
+
+[[require]]
+name = "se-theory-common-ground"
+git = "https://github.com/structural-explainability/se-theory-common-ground"
+rev = "v0.4.0"
+
+[[lean_exe]]
+name = "check"
+root = "Check"

@@ -38,6 +38,8 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
   observations about method.
 - `explorations/infinite-vocabularies/`: the neutrality results hold for any vocabulary,
   finite or infinite, and how they relate to conservative extensions.
+- `explorations/neutrality-check/`: a small check, proved correct, that says whether a
+  framework is inconsistent, neutral, or not neutral, with evidence.
 
 ---
 
