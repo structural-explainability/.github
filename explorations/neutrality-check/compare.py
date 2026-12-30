@@ -27,6 +27,7 @@ from pathlib import Path
 SEED = 20261230
 CASES = 3000
 ATOMS = "abcde"
+OPERATIONS = ("~", "&", "!")
 
 
 def random_formula(rng: random.Random, atoms: str, depth: int) -> str:
@@ -73,9 +74,10 @@ def holds(words: list[str], world: dict[str, bool]) -> bool:
 def satisfying(line: str) -> tuple[list[str], list[dict[str, bool]]]:
     """Return the vocabulary and every satisfying valuation."""
     vocabulary, *statements = (part.split() for part in line.split(";"))
+    atoms = list(dict.fromkeys([*vocabulary, *outside(line)]))
     worlds = [
-        dict(zip(ATOMS, values, strict=True))
-        for values in product((False, True), repeat=len(ATOMS))
+        dict(zip(atoms, values, strict=True))
+        for values in product((False, True), repeat=len(atoms))
     ]
     return vocabulary, [w for w in worlds if all(holds(s, w) for s in statements)]
 
@@ -111,7 +113,9 @@ def evidence_problem(line: str, parts: list[str]) -> str | None:
 def outside(line: str) -> list[str]:
     """List the atoms that the statements use and the vocabulary does not hold."""
     vocabulary, *statements = (part.split() for part in line.split(";"))
-    used = [word for statement in statements for word in statement if word.isalnum()]
+    used = [
+        word for statement in statements for word in statement if word not in OPERATIONS
+    ]
     return [atom for atom in dict.fromkeys(used) if atom not in vocabulary]
 
 
