@@ -1,4 +1,4 @@
-# SBOM Neutrality Case: Expected Results
+# SBOM Neutrality Case: A Constructed Demonstration
 
 > What do we expect the neutrality check to say about the preserved SBOM evidence,
 > and what would surprise us?
@@ -6,8 +6,17 @@
 **Status: registered, not run.** The expected answers were worked out by hand
 on 2026-12-30. No line of [inputs.txt](inputs.txt) has been diagnosed.
 
-The check is the one in [Neutrality Check](../neutrality-check/README.md),
-as committed in `9b00e63`, before this page was written.
+The check is the one in [Neutrality Check](../neutrality-check/README.md).
+It was committed in `9b00e63`, before this page was written.
+
+**Changes since the registration, made before any run.** The expected answers and
+`inputs.txt` are unchanged since `f22486c`.
+
+- A review of the check changed how it reads and prints, in `c25c6eb`.
+  The diagnosis and its proofs did not change. Answers now also name the atoms outside
+  the vocabulary, which here can only be `same` and `q`. Any other name is a mistake.
+- Both source documents were opened and verified.
+- The maintainer's decisions were added.
 
 ## What This Case Can Show
 
@@ -15,6 +24,12 @@ It is a demonstration of the method. It is not Case 1 of the
 [Neutral Substrate Investigation](../../docs/en/research/investigation-neutral-substrate.md)
 as planned, because that case needs two documented, opposed judgments of one claim,
 and only one has been found. The second judgment here is constructed.
+
+The maintainer decided on 2026-12-30:
+
+- A constructed second party is acceptable, identified as a constructed demonstration.
+- This demonstration is not the original Case 1, and no result from it answers Case 1.
+- Case 1 stays open until there are two independently documented, opposed judgments.
 
 **These expectations are not blind.** The author had read the investigation's small model,
 which already gives results for similar frameworks. Correct expectations would therefore
@@ -24,7 +39,7 @@ is whether the inputs say what the evidence and the parties say.
 ## Statements
 
 The first four are the vocabulary: what the shared record can say.
-The facts come from the investigation page. The documents were not opened again.
+The facts were checked in both documents, as described below.
 
 | Atom   | Statement                                                                                                                            | Source                                       |
 | ------ | ------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------- |
@@ -34,6 +49,23 @@ The facts come from the investigation page. The documents were not opened again.
 | `b`    | A second party says that the CVE applies to the component as used in the product.                                                    | **Constructed.** No such source was found.   |
 | `same` | The linked entry and `/components/0` are the same component.                                                                         | Undetermined. Not a record statement.        |
 | `q`    | CVE-2020-25649 applies to the component as used in the product.                                                                      | The claim itself. Not a record statement.    |
+
+## Source Documents
+
+Verified on 2026-12-30, before any run:
+
+| Fact                                                                                        | Result                                            |
+| ------------------------------------------------------------------------------------------- | ------------------------------------------------- |
+| SHA-256 of the preserved SBOM and of the public statement, at the recorded upstream commit  | Both match                                        |
+| `/components/0` is `jackson-databind` 2.10.0, with eight hashes                             | Confirmed                                         |
+| The SBOM has no vulnerability entry                                                         | Confirmed                                         |
+| The statement covers CVE-2020-25649 with the state `not_affected`                           | Confirmed. Its justification is `code_not_reachable`. |
+| The statement links to serial number `3e671687-...`, and the SBOM is `5f0f0da9-...`         | Confirmed. They differ.                           |
+
+**One new finding:** the statement does not say who made it. It has no metadata,
+and so no author or supplier. The record can say what the document states.
+It cannot name the party that asserts it, which a permitted attribution requires.
+This does not change the demonstration, and it is one more thing that Case 1 needs.
 
 ## Expected: Is Each Framework Neutral?
 
@@ -86,8 +118,7 @@ The last one is the most likely unfavorable result, because the case is so small
 ## Before It Is Run
 
 1. The maintainer reviews the statements, the frameworks, and these expectations.
-2. Someone opens both documents again and confirms `r`, `s`, and `t`.
-3. The maintainer decides whether a constructed second party is acceptable,
-   or whether to wait for a real one.
+2. The maintainer authorizes the run.
 
+The documents are verified, and the constructed second party is accepted.
 After it is run, this page stays as it is. Results go on a separate page.
