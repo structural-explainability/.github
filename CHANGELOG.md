@@ -44,6 +44,8 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
   registered before the run, and the results of a constructed demonstration.
 - `explorations/natural-cases/`: a screening of naturally occurring disagreements
   against the requirements of Case 1. None meets them yet.
+- `explorations/cross-domain-screening/`: two literature reviews and their outcome. A practical
+  advantage for Structural Explainability has not been demonstrated.
 
 ---
 
