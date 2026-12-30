@@ -9,3 +9,5 @@ a b; ~ & ~ a ~ b; ~ & a b
 a b c; ~ & a b
 ; a
 a b; & a
+a b; ~ & a B
+a, b; a

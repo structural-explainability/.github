@@ -19,6 +19,7 @@ OBS: Evidence is not unique, so it is checked, not compared: the framework must
 """
 
 import random
+import re
 import sys
 from itertools import product
 from pathlib import Path
@@ -107,18 +108,28 @@ def evidence_problem(line: str, parts: list[str]) -> str | None:
     return None
 
 
+def outside(line: str) -> list[str]:
+    """List the atoms that the statements use and the vocabulary does not hold."""
+    vocabulary, *statements = (part.split() for part in line.split(";"))
+    used = [word for statement in statements for word in statement if word.isalnum()]
+    return [atom for atom in dict.fromkeys(used) if atom not in vocabulary]
+
+
 def problems(cases: list[str], answers: list[str]) -> list[str]:
     """List every disagreement."""
     if len(cases) != len(answers):
         return [f"{len(cases)} cases, but {len(answers)} answers"]
     found = []
     for line, answer in zip(cases, answers, strict=True):
-        kind, *parts = answer.split()
+        diagnosis, _, named = answer.partition("; outside the vocabulary: ")
+        kind, *parts = diagnosis.split()
         expected = verdict(line)
         if kind != expected:
             found.append(f"{line!r}: expected {expected}, got {answer}")
         elif kind == "notNeutral" and (problem := evidence_problem(line, parts)):
             found.append(f"{line!r}: the evidence {problem}: {answer}")
+        elif named.split() != outside(line):
+            found.append(f"{line!r}: wrong atoms outside the vocabulary: {answer}")
     return found
 
 
@@ -172,16 +183,22 @@ def main() -> int:
         return 1
     print(*found[:10], sep="\n", end="\n" if found else "")
     for kind in ("inconsistent", "neutral", "notNeutral"):
-        print(f"{kind}: {sum(a.split()[0] == kind for a in answers)}")
+        print(f"{kind}: {sum(re.match(r'\w+', a)[0] == kind for a in answers)}")
     print(f"cases: {len(cases)}, disagreements: {len(found)}")
     # WHY: A comparison that cannot fail shows nothing, so try wrong checks too.
     caught = True
     for wrong in (one_atom_at_a_time, hides_inconsistency, untrimmed):
-        count = len(
-            problems(cases, [wrong(*pair) for pair in zip(cases, answers, strict=True)])
-        )
+        wrong_answers = []
+        for line, answer in zip(cases, answers, strict=True):
+            # Keep the note about outside atoms, so that only the mistake is counted.
+            diagnosis, separator, named = answer.partition(";")
+            wrong_answers.append(wrong(line, diagnosis) + separator + named)
+        count = len(problems(cases, wrong_answers))
         print(f"wrong check {wrong.__name__}: {count} disagreements")
         caught = caught and count > 0
+    count = len(problems(cases, [answer.partition(";")[0] for answer in answers]))
+    print(f"wrong check that hides outside atoms: {count} disagreements")
+    caught = caught and count > 0
     return 0 if caught and not found else 1
 
 

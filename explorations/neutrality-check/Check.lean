@@ -86,7 +86,15 @@ def diagnose (vocabulary : List Atom) (framework : List (Formula Atom)) : Diagno
 Each input line holds a vocabulary and then the statements, separated by semicolons:
 `a b; ~ & a b` is the vocabulary `a b` and the statement "not both a and b".
 Statements put the operation first: `~` for not, `&` for and, and `!` for the contradiction.
+Atoms are written with letters, digits, `_`, and `-`.
+
+The answer names each atom that a statement uses and the vocabulary does not hold.
+Such atoms are allowed, but a misspelled one could make a framework look neutral.
 -/
+
+/-- Whether a word can name an atom. -/
+def isName (s : String) : Bool :=
+  s ≠ "" && s.all fun c => c.isAlphanum || c = '_' || c = '-'
 
 /-- Read one formula, and return it with the unread words. -/
 def readFormula : Nat → List String → Option (Formula String × List String)
@@ -98,11 +106,15 @@ def readFormula : Nat → List String → Option (Formula String × List String)
     let (f, rest) ← readFormula n rest
     let (g, rest) ← readFormula n rest
     return (.conj f g, rest)
-  | _ + 1, a :: rest => some (.atom a, rest)
+  | _ + 1, a :: rest => if isName a then some (.atom a, rest) else none
 
 /-- The words of a line. -/
 def words (s : String) : List String :=
-  (s.splitOn " ").filter (· ≠ "")
+  ((s.replace "\t" " ").splitOn " ").filter (· ≠ "")
+
+/-- The atoms that the statements use and the vocabulary does not hold. -/
+def outside (vocabulary : List String) (framework : List (Formula String)) : List String :=
+  ((framework.flatMap atomsOf).filter (· ∉ vocabulary)).eraseDups
 
 /-- Diagnose one input line. A line that cannot be read gives `unreadable`. -/
 def answer (line : String) : String :=
@@ -113,14 +125,17 @@ def answer (line : String) : String :=
       match readFormula (words s).length (words s) with
       | some (f, []) => some f
       | _ => none
-    match statements.mapM read with
-    | none => "unreadable"
-    | some framework =>
-      match diagnose (words vocabulary) framework with
-      | .inconsistent => "inconsistent"
-      | .neutral => "neutral"
-      | .notNeutral evidence =>
-        "notNeutral" ++ String.join (evidence.map fun (a, b) => s!" {a}={if b then 1 else 0}")
+    match (words vocabulary).all isName, statements.mapM read with
+    | true, some framework =>
+      let diagnosis := match diagnose (words vocabulary) framework with
+        | .inconsistent => "inconsistent"
+        | .neutral => "neutral"
+        | .notNeutral evidence =>
+          "notNeutral" ++ String.join (evidence.map fun (a, b) => s!" {a}={if b then 1 else 0}")
+      match outside (words vocabulary) framework with
+      | [] => diagnosis
+      | atoms => s!"{diagnosis}; outside the vocabulary: {" ".intercalate atoms}"
+    | _, _ => "unreadable"
 
 /-! ## What the answers mean -/
 
@@ -359,7 +374,11 @@ theorem exists_diagnose_eq_notNeutral_iff (vocabulary : List Atom)
 end Exploration.NeutralityCheck
 
 /-- Diagnose each line of a file. -/
-def main (arguments : List String) : IO Unit := do
+def main (arguments : List String) : IO UInt32 := do
+  if arguments.isEmpty then
+    IO.eprintln "Name one or more files to check."
+    return 2
   for file in arguments do
     for line in ← IO.FS.lines file do
       IO.println (Exploration.NeutralityCheck.answer line)
+  return 0
