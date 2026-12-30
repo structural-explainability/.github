@@ -1,0 +1,15 @@
+r s t b
+r s t b; ~ & & s same q
+r s t b; ~ & b ~ q
+r s t b; ~ & t same
+r s t b; ~ & s q; ~ & b ~ q
+r s t b; ~ & & s same q; ~ & b ~ q
+r s t b; ~ & & s same q; ~ & b ~ q; same
+r s t b; ~ & & s same q; same; q
+r s t b; ~ s
+r s t b; q; ~ q
+; r; s; t; b; ~ & s q; ~ & b ~ q
+; r; s; t; b; ~ & & s same q; ~ & b ~ q
+; r; s; t; b; ~ & & s same q; ~ & b ~ q; same
+; r; s; t; b; q; ~ & & s same q
+; r; s; t; b; q; ~ & & s same q; same
