@@ -1,0 +1,15 @@
+neutral
+neutral; outside the vocabulary: same q
+neutral; outside the vocabulary: q
+neutral; outside the vocabulary: same
+notNeutral s=1 b=1; outside the vocabulary: q
+neutral; outside the vocabulary: same q
+notNeutral s=1 b=1; outside the vocabulary: same q
+notNeutral s=1; outside the vocabulary: same q
+notNeutral s=1
+inconsistent; outside the vocabulary: q
+inconsistent; outside the vocabulary: r s t b q
+neutral; outside the vocabulary: r s t b same q
+inconsistent; outside the vocabulary: r s t b same q
+neutral; outside the vocabulary: r s t b q same
+inconsistent; outside the vocabulary: r s t b q same

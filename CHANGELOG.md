@@ -41,7 +41,7 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 - `explorations/neutrality-check/`: a small check, proved correct, that says whether a
   framework is inconsistent, neutral, or not neutral, with evidence.
 - `explorations/sbom-neutrality-case/`: expected results for the preserved SBOM evidence,
-  registered before the check is run on it.
+  registered before the run, and the results of a constructed demonstration.
 
 ---
 
