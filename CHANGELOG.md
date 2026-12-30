@@ -29,6 +29,8 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
   repositories are behind.
 - `explorations/census-theory-map/`: how much of the theory map can be rediscovered
   from commits and clones alone.
+- `explorations/neutral-and-undetermined/`: for finite vocabularies, neutrality in Common
+  Ground matches undetermined claims in Structural Assurability.
 
 ---
 
