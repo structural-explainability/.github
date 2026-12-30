@@ -42,6 +42,8 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
   framework is inconsistent, neutral, or not neutral, with evidence.
 - `explorations/sbom-neutrality-case/`: expected results for the preserved SBOM evidence,
   registered before the run, and the results of a constructed demonstration.
+- `explorations/natural-cases/`: a screening of naturally occurring disagreements
+  against the requirements of Case 1. None meets them yet.
 
 ---
 
