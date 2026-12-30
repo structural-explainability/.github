@@ -14,6 +14,20 @@ Common Ground to Structural Explainability. There was no such dependency,
 so the question was whether the two theories share anything.
 The guess came from commits and clones. It is not evidence for the connection.
 
+## Discovery Sequence
+
+The maintainer asked to preserve this sequence, as an early example of
+Reactive Research.
+
+1. The repository census led to a wrong guess: an arrow between two theories.
+2. The mistake became a question: do the two theories share anything?
+3. The proposed relationship was investigated formally, in Lean.
+4. It was proved, with explicit conditions and a counterexample.
+5. The formal theory was extended, in Structural Explainability 0.7.0.
+6. The new dependency is a real arrow for the theory map.
+
+The wrong guess was not evidence for the theorem. It was a stimulus for discovery.
+
 ## Results
 
 The worlds are the valuations that satisfy a framework, and no evidence is observed.
@@ -31,10 +45,10 @@ A formula is contingent when logic alone does not settle it.
 - The mathematics is elementary. Whether it is already known was not checked.
 - Whether the converse holds for infinite vocabularies was not examined.
 
-## Next Step
+## In the Theory
 
-The results are proposed for `se-theory-structural-explainability`, as
-`CommonGroundAssurability.lean`.
+The results are part of `se-theory-structural-explainability` from version 0.7.0, in
+[CommonGroundAssurability.lean](https://github.com/structural-explainability/se-theory-structural-explainability/blob/main/SE/StructuralExplainability/CommonGroundAssurability.lean).
 That version adds no new concept: it states "contingent" in full each time.
 
 `Bridge.lean` is the first draft, kept as a record. It is not built in CI.

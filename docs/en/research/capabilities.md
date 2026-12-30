@@ -164,9 +164,14 @@ There is no operational implementation.
   Looking at the values of any chosen records is guaranteed to resolve sameness
   exactly when the commitments do not leave it undetermined
   (`claimResolvedBy_values_iff_not_undetermined`).
-- These are general proofs, not programs, in Structural Explainability v0.6.0:
-  [Persistence](https://github.com/structural-explainability/se-theory-structural-explainability/blob/main/SE/StructuralExplainability/PersistenceAssurability.lean) and
-  [Operational Identity](https://github.com/structural-explainability/se-theory-structural-explainability/blob/main/SE/StructuralExplainability/OperationalIdentityAssurability.lean).
+- It proves that neutrality in Common Ground and undetermined claims in Structural
+  Assurability correspond, for finite vocabularies and satisfiable frameworks
+  (`neutralOn_iff_undeterminedAt`). Leaving each atom undetermined is not enough for
+  neutrality (`exists_undeterminedAt_atoms_and_not_neutralOn`).
+- These are general proofs, not programs, in Structural Explainability v0.7.0:
+  [Persistence](https://github.com/structural-explainability/se-theory-structural-explainability/blob/main/SE/StructuralExplainability/PersistenceAssurability.lean),
+  [Operational Identity](https://github.com/structural-explainability/se-theory-structural-explainability/blob/main/SE/StructuralExplainability/OperationalIdentityAssurability.lean), and
+  [Common Ground](https://github.com/structural-explainability/se-theory-structural-explainability/blob/main/SE/StructuralExplainability/CommonGroundAssurability.lean).
 
 ### Structural Assurability
 

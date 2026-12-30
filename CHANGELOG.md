@@ -31,6 +31,7 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
   from commits and clones alone.
 - `explorations/neutral-and-undetermined/`: for finite vocabularies, neutrality in Common
   Ground matches undetermined claims in Structural Assurability.
+- The capability map lists that result, from Structural Explainability v0.7.0.
 
 ---
 
