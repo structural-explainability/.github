@@ -43,14 +43,15 @@ A formula is contingent when logic alone does not settle it.
 
 - The results cover Common Ground's classical propositional logic.
 - The mathematics is elementary. Whether it is already known was not checked.
-- Whether the converse holds for infinite vocabularies was not examined.
+- This exploration did not examine infinite vocabularies.
+  [Infinite Vocabularies](../infinite-vocabularies/README.md) does.
 
 The [capability map](../../docs/en/research/capabilities.md) shows how these results
 connect with neutrality in Neutral Substrate, and the conditions for reading them.
 
-## Proposed Theorem (Not Established)
+## Proposed Theorem (Later Proved)
 
-**This is a proposal. No theory in this organization states or proves it.**
+This section keeps the proposal as it was made. What happened next is below it.
 
 It would join two proved results: `neutral_of_neutralOn` in Common Ground and
 `neutralOn_iff_undeterminedAt` in Structural Explainability.
@@ -65,8 +66,20 @@ commitments are satisfiable and lie in that vocabulary. Suppose that every admis
 Then the substrate is neutral.
 
 This would connect Structural Assurability with substrate neutrality directly.
-Lean accepted an unsaved scratch draft, so the statement appears to be right.
-It stays a proposal until it is reviewed and proved in a theory.
+
+### What Happened Next
+
+The theorem is `neutral_of_undeterminedAt` in Structural Explainability,
+in `NeutralSubstrateAssurability.lean`. It is in the changelog under Unreleased,
+and the maintainer has not reviewed it yet. Proving it changed the proposal:
+
+- **One assumption was not needed.** An admissible framework is consistent by definition,
+  and in this logic that means satisfiable.
+- **The condition is exact for the vocabulary as a whole.** It holds exactly when every
+  substrate with satisfiable commitments over the vocabulary is neutral.
+- **It is not necessary for one substrate.** A substrate that says "A or B" is neutral
+  relative to a framework that says A.
+- **Leaving each atom undetermined is still not enough.**
 
 ## Observations About Method
 
