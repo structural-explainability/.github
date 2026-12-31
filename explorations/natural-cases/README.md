@@ -25,14 +25,14 @@ the investigation, and that is the maintainer's decision.
 
 ## Redis and Valkey: CVE-2025-49844
 
-| Date       | Source                                                                                                     | What it says                                                                                            |
-| ---------- | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| 2025-10-03 | [Valkey advisory](https://github.com/valkey-io/valkey/security/advisories/GHSA-9rfg-jx7v-52p6)             | Valkey 8.1.3 and below are affected. 8.1.4 is patched.                                                  |
-| 2025-10-03 | [Redis advisory](https://github.com/redis/redis/security/advisories/GHSA-4789-qfc9-5f9q)                   | All Redis versions are affected. It lists patched versions, and none is 8.1.x.                          |
-| 2025-10-06 | [NVD record](https://nvd.nist.gov/vuln/detail/CVE-2025-49844)                                              | Lists affected Redis ranges. None holds 8.1.4.                                                          |
-| 2025-10-16 | NVD record, reanalysis                                                                                     | Adds Valkey. The 8.1 range ends before 8.1.4.                                                           |
-| 2025-12-24 | [Grype issue 3134](https://github.com/anchore/grype/issues/3134)                                           | Grype reported `redis` 8.1.4 as affected. The file was `valkey-server`, reached through `redis-server`. |
-| 2026-01-05 | [Syft pull request 4509](https://github.com/anchore/syft/pull/4509)                                        | Adds a Valkey classifier. A contributor says that this should resolve the issue.                               |
+| Date       | Source                                                                                         | What it says                                                                                            |
+| ---------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| 2025-10-03 | [Valkey advisory](https://github.com/valkey-io/valkey/security/advisories/GHSA-9rfg-jx7v-52p6) | Valkey 8.1.3 and below are affected. 8.1.4 is patched.                                                  |
+| 2025-10-03 | [Redis advisory](https://github.com/redis/redis/security/advisories/GHSA-4789-qfc9-5f9q)       | All Redis versions are affected. It lists patched versions, and none is 8.1.x.                          |
+| 2025-10-06 | [NVD record](https://nvd.nist.gov/vuln/detail/CVE-2025-49844)                                  | Lists affected Redis ranges. None holds 8.1.4.                                                          |
+| 2025-10-16 | NVD record, reanalysis                                                                         | Adds Valkey. The 8.1 range ends before 8.1.4.                                                           |
+| 2025-12-24 | [Grype issue 3134](https://github.com/anchore/grype/issues/3134)                               | Grype reported `redis` 8.1.4 as affected. The file was `valkey-server`, reached through `redis-server`. |
+| 2026-01-05 | [Syft pull request 4509](https://github.com/anchore/syft/pull/4509)                            | Adds a Valkey classifier. A contributor says that this should resolve the issue.                        |
 
 **The identification was wrong, and that may not be the whole story:**
 
@@ -42,21 +42,21 @@ the investigation, and that is the maintainer's decision.
 - The issue shows Grype using the range `>= 8.1.0, < 8.2.2` for Redis. NVD's analysis
   did not have that range on 2025-10-06. Where it came from was not found.
 
-| Requirement     | Met?                                                                                                    |
-| --------------- | ------------------------------------------------------------------------------------------------------- |
-| Known sources   | Yes                                                                                                     |
-| Same claim      | Only if the file is Valkey 8.1.4. One judged a file, and the other judged a release.                    |
-| Opposed         | Only under the same condition                                                                           |
-| Identified item | Partly. The issue names no image and gives no file hash. It has a layer digest.                         |
+| Requirement     | Met?                                                                                 |
+| --------------- | ------------------------------------------------------------------------------------ |
+| Known sources   | Yes                                                                                  |
+| Same claim      | Only if the file is Valkey 8.1.4. One judged a file, and the other judged a release. |
+| Opposed         | Only under the same condition                                                        |
+| Identified item | Partly. The issue names no image and gives no file hash. It has a layer digest.      |
 
 ## Protocol Buffers: CVE-2015-5237
 
-| Date       | Source                                                                                                                                                                        | What it says                                                                                              |
-| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| 2021-04-14 | [Go triage list](https://github.com/golang/vuln/blob/3cd20f4809/triaged-cve-list)                                                                                             | `CVE-2015-5237 false-positive`, with no package or reason                                                 |
-| 2021-12-13 | [Go worker code](https://github.com/golang/vuln/blob/4d719391e6/internal/worker/gen_false_positives.go)                                                                       | Generates records with the state `FalsePositive` from that list                                           |
-| 2021-12-20 | [Grype issue 558](https://github.com/anchore/grype/issues/558)                                                                                                                | Grype matches the CVE to `google.golang.org/protobuf` 1.27.1. The reporter says it is a different project. |
-| 2022-03-28 | [Flux 0.28.4 SBOM](https://github.com/fluxcd/flux2/releases/download/v0.28.4/flux_0.28.4_sbom.spdx.json)                                                                      | Made by Syft 0.41.4. A user reported the same match from it.                                              |
+| Date       | Source                                                                                                   | What it says                                                                                               |
+| ---------- | -------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| 2021-04-14 | [Go triage list](https://github.com/golang/vuln/blob/3cd20f4809/triaged-cve-list)                        | `CVE-2015-5237 false-positive`, with no package or reason                                                  |
+| 2021-12-13 | [Go worker code](https://github.com/golang/vuln/blob/4d719391e6/internal/worker/gen_false_positives.go)  | Generates records with the state `FalsePositive` from that list                                            |
+| 2021-12-20 | [Grype issue 558](https://github.com/anchore/grype/issues/558)                                           | Grype matches the CVE to `google.golang.org/protobuf` 1.27.1. The reporter says it is a different project. |
+| 2022-03-28 | [Flux 0.28.4 SBOM](https://github.com/fluxcd/flux2/releases/download/v0.28.4/flux_0.28.4_sbom.spdx.json) | Made by Syft 0.41.4. A user reported the same match from it.                                               |
 
 **The Go label cannot serve as the opposed judgment.** Two sources define it differently:
 
@@ -80,22 +80,22 @@ one sequence of version numbers.
 
 SHA-256 of the SBOM: `292041145654d1bc2c22838f8720570a09743b3f0c86c793cdf24e6e41c01be7`
 
-| Requirement     | Met?                                                                                       |
-| --------------- | ------------------------------------------------------------------------------------------ |
-| Known sources   | Yes for Grype. The opposite view comes from people who used it, in the issue.              |
-| Same claim      | Yes, between Grype and the people in the issue. No, for the Go record.                     |
-| Opposed         | Yes, between Grype and the people in the issue. No, for the Go record.                     |
-| Identified item | The SBOM entry is identifiable. The hash identifies the SBOM, not the component itself.                                                      |
+| Requirement     | Met?                                                                                    |
+| --------------- | --------------------------------------------------------------------------------------- |
+| Known sources   | Yes for Grype. The opposite view comes from people who used it, in the issue.           |
+| Same claim      | Yes, between Grype and the people in the issue. No, for the Go record.                  |
+| Opposed         | Yes, between Grype and the people in the issue. No, for the Go record.                  |
+| Identified item | The SBOM entry is identifiable. The hash identifies the SBOM, not the component itself. |
 
 ## A Third Pair, Found While Reading
 
 The Go project judged this vulnerability again in 2022, and this record is clearer.
 
-| Date       | Source                                                                                                | What it says about the Go module `github.com/protocolbuffers/protobuf`       |
-| ---------- | ----------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| 2022-06-17 | [GitHub advisory, 2022 version](https://github.com/github/advisory-database/blob/556150059d31192412ce0e7ea80be309c76e66d4/advisories/github-reviewed/2022/05/GHSA-jwvw-v7c5-m82h/GHSA-jwvw-v7c5-m82h.json)                | Affected by CVE-2015-5237 before 3.4.0                                       |
-| 2022-08-10 | [Go issue 768](https://github.com/golang/vulndb/issues/768)                                           | Closed on the day it was opened, as `NOT_A_VULNERABILITY`                    |
-| 2022-08-15 | [Go record GO-2022-0768](https://github.com/golang/vulndb/blob/82175fd7a3/data/excluded/GO-2022-0768.yaml) | Excluded as `NOT_A_VULNERABILITY`. The module name was added on 2022-11-16.  |
+| Date       | Source                                                                                                                                                                                                     | What it says about the Go module `github.com/protocolbuffers/protobuf`      |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| 2022-06-17 | [GitHub advisory, 2022 version](https://github.com/github/advisory-database/blob/556150059d31192412ce0e7ea80be309c76e66d4/advisories/github-reviewed/2022/05/GHSA-jwvw-v7c5-m82h/GHSA-jwvw-v7c5-m82h.json) | Affected by CVE-2015-5237 before 3.4.0                                      |
+| 2022-08-10 | [Go issue 768](https://github.com/golang/vulndb/issues/768)                                                                                                                                                | Closed on the day it was opened, as `NOT_A_VULNERABILITY`                   |
+| 2022-08-15 | [Go record GO-2022-0768](https://github.com/golang/vulndb/blob/82175fd7a3/data/excluded/GO-2022-0768.yaml)                                                                                                 | Excluded as `NOT_A_VULNERABILITY`. The module name was added on 2022-11-16. |
 
 The Go project [defines the reason](https://github.com/golang/vulndb/blob/8075a18e06/doc/format.md)
 as "there is no known vulnerability associated with it."
@@ -104,12 +104,12 @@ It had a separate reason, `NOT_GO_CODE`, and did not choose it.
 The [current advisory](https://github.com/advisories/GHSA-jwvw-v7c5-m82h) has changed since 2022,
 so the table links to the version that was live when the Go project decided.
 
-| Requirement     | Met?                                                                                        |
-| --------------- | ------------------------------------------------------------------------------------------- |
-| Known sources   | Yes. Both are organizations, and both records are public and dated.                         |
-| Same claim      | Apparently. Both name the same vulnerability and the same module.                           |
-| Opposed         | Potentially. One asserts affectedness; the other records no known vulnerability. The judgments are not necessarily logical negations.     |
-| Identified item | The module, but not a file, a version in use, or a product                                  |
+| Requirement     | Met?                                                                                                                                  |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Known sources   | Yes. Both are organizations, and both records are public and dated.                                                                   |
+| Same claim      | Apparently. Both name the same vulnerability and the same module.                                                                     |
+| Opposed         | Potentially. One asserts affectedness; the other records no known vulnerability. The judgments are not necessarily logical negations. |
+| Identified item | The module, but not a file, a version in use, or a product                                                                            |
 
 Four limits apply:
 
@@ -126,10 +126,10 @@ Four limits apply:
 
 The screening looked for one kind and found two. Neither should be forced into the other's investigation.
 
-| Disagreement                             | Concerns                                            | Candidates                          |
-| ---------------------------------------- | --------------------------------------------------- | ----------------------------------- |
-| Which component a judgment is about      | Identity and correspondence                         | Valkey, and the Flux SBOM entry     |
-| The judgment about an agreed component   | Neutrality, and whether commitments are compatible  | The third pair                      |
+| Disagreement                           | Concerns                                           | Candidates                      |
+| -------------------------------------- | -------------------------------------------------- | ------------------------------- |
+| Which component a judgment is about    | Identity and correspondence                        | Valkey, and the Flux SBOM entry |
+| The judgment about an agreed component | Neutrality, and whether commitments are compatible | The third pair                  |
 
 ## What This Says About the Working Hypothesis
 
